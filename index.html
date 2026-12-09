@@ -85,7 +85,11 @@ var RANK = {red:0,yellow:1,green:2,none:3};
 
 function net(ok){ var n=$('net'); n.textContent = ok?'Online':'Sem conexão'; n.className = ok?'':'off'; }
 var TK='ag_t_'+K, SK='ag_s_'+K;
-function tok(){ try{ return localStorage.getItem(TK)||''; }catch(e){ return ''; } }
+var SHARED=['ariane','cozinha'];
+function tok(){ try{ return S.tokTry || localStorage.getItem(TK) || ''; }catch(e){ return ''; } }
+function saveTok(t, role){ try{ localStorage.setItem(TK, t); if(role) localStorage.setItem('gooki_tok_'+role, t); }catch(e){} }
+function dropTok(){ var t=''; try{ t=localStorage.getItem(TK)||''; localStorage.removeItem(TK); SHARED.forEach(function(r){ if(localStorage.getItem('gooki_tok_'+r)===t) localStorage.removeItem('gooki_tok_'+r); }); }catch(e){} S.tokTry=''; }
+function candidates(){ var c=[]; try{ [localStorage.getItem(TK)].concat(SHARED.map(function(r){ return localStorage.getItem('gooki_tok_'+r); })).forEach(function(t){ if(t && c.indexOf(t)<0) c.push(t); }); }catch(e){} return c; }
 function ses(){ try{ return sessionStorage.getItem(SK)||''; }catch(e){ return ''; } }
 function setSes(v){ try{ if(v) sessionStorage.setItem(SK,v); else sessionStorage.removeItem(SK); }catch(e){} }
 function api(action, params){
@@ -95,7 +99,7 @@ function api(action, params){
   return fetch(u, {redirect:'follow', cache:'no-store'}).then(function(r){ return r.json(); }, function(e){ net(false); throw new Error('Sem conexão. Tente de novo.'); })
     .then(function(j){ net(true);
       if(!j.ok){ var er=new Error(j.error||'Erro'); er.code=j.code; er.extra=j.extra;
-        if(j.code==='PAIR' && S.secure){ try{ localStorage.removeItem(TK); }catch(x){} setSes(''); S.paired=false; S.tela='pair'; render(); }
+        if(j.code==='PAIR' && S.secure && !S.tokTry){ dropTok(); setSes(''); S.paired=false; S.tela='pair'; render(); }
         if(j.code==='PIN' && S.secure){ setSes(''); }
         throw er; }
       return j.result; });
@@ -111,10 +115,20 @@ function start(){
   if(!EXEC){ $('main').innerHTML='<h2>App ainda não ligado</h2><p class="note">Falta publicar a API. Avise a Ariane.</p>'; net(false); return; }
   if(!K){ invalid(); return; }
   try{ var c = JSON.parse(localStorage.getItem('ag_itens_'+K)||'null'); if(c) S.itens=c; }catch(e){}
-  api('hello').then(function(r){
+  // tenta o token deste link e os tokens compartilhados (o mesmo aparelho liberado nos Pedidos vale aqui)
+  var cands=candidates(), ci=0;
+  function tryHello(){
+    S.tokTry = cands[ci] || '';
+    return api('hello').then(function(r){
+      if(r.secure && !r.paired && ++ci<cands.length) return tryHello();
+      if(r.secure && r.paired && S.tokTry){ saveTok(S.tokTry, r.perfil); }
+      S.tokTry=''; return r;
+    }, function(e){ S.tokTry=''; throw e; });
+  }
+  tryHello().then(function(r){
     S.perfil=r.perfil; S.pedidosUrl=r.pedidosUrl||''; S.secure=!!r.secure; S.paired=!S.secure||!!r.paired; S.pinSet=!!r.pinSet;
     document.title = S.perfil==='ariane' ? 'App Gooki – Ariane' : 'App Gooki';
-    if(!S.paired){ S.itens=[]; try{ localStorage.removeItem('ag_itens_'+K); localStorage.removeItem(TK); }catch(e){} S.tela='pair'; render(); return; }
+    if(!S.paired){ S.itens=[]; try{ localStorage.removeItem('ag_itens_'+K); }catch(e){} S.tela='pair'; render(); return; }
     S.tela = S.perfil==='ariane' ? 'inicio' : 'home';
     render(); return load();
   }).catch(function(e){ if(/negado/i.test(e.message)) invalid(); else { $('main').innerHTML='<div class="banner err">'+esc(e.message)+'</div><div class="row"><button class="pill pri" onclick="location.reload()">Tentar de novo</button></div>'; } });
@@ -257,7 +271,7 @@ function doPair(){
   var c=(($('pairCode')||{}).value||'').replace(/\D/g,''), m=$('pairMsg'), b=$('btnPair');
   if(c.length<6){ m.textContent='Digite os números do código.'; return; }
   b.disabled=true; b.textContent='Liberando…';
-  api('pair',{code:c}).then(function(r){ try{ localStorage.setItem(TK, r.token); }catch(e){} S.paired=true; return api('hello'); })
+  api('pair',{code:c}).then(function(r){ saveTok(r.token, r.perfil); S.paired=true; return api('hello'); })
     .then(function(r){ S.pedidosUrl=r.pedidosUrl||''; S.pinSet=!!r.pinSet; S.tela=S.perfil==='ariane'?'inicio':'home'; setMsg({text:'✓ Aparelho liberado: '+(r.apelido||''), keep:true}); render(); setTimeout(function(){ if(S.msg&&S.msg.keep){S.msg=null;render();} },5000); return load(); })
     .catch(function(e){ b.disabled=false; b.textContent='🔓 Liberar este aparelho'; m.textContent=e.message; });
 }
@@ -275,7 +289,7 @@ function doPin(){
 function loadDevs(){ S.devs=null; api('devices').then(function(r){ S.devs=r; if(S.tela==='aparelhos') render(); }).catch(function(e){ if(e.code==='PIN'){ S.pinNext='aparelhos'; S.pinMode='enter'; S.tela='pin'; render(); } else toast(e.message); }); }
 function aparelhosHtml(){
   var h='<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h2 style="margin:0">Aparelhos</h2><span class="lock">🔒 só Ariane</span></div>'+
-    '<p class="note" style="margin-top:8px">Só aparelhos liberados abrem o app, mesmo com o link.</p>'+
+    '<p class="note" style="margin-top:8px">Só aparelhos liberados abrem o app e o painel de pedidos, mesmo com o link. Para o tablet da cozinha e o celular da equipe, use “Cozinha / equipe” e escreva o nome do aparelho.</p>'+
     '<div class="box"><div style="font-size:24px;font-weight:700;margin-bottom:10px">➕ Liberar aparelho</div>';
   if(S.novoCod){ var c=S.novoCod;
     h+='<div class="center"><div style="font-size:20px">Código para <b>'+esc(c.nick)+'</b>:</div><div id="novoCod" style="font-size:56px;font-weight:700;letter-spacing:8px;margin:8px 0">'+esc(c.code.slice(0,3)+' '+c.code.slice(3))+'</div>'+
@@ -283,7 +297,7 @@ function aparelhosHtml(){
       '<div class="row"><button class="pill" data-act="novoOk">✓ Pronto</button></div></div>';
   } else {
     h+='<input class="txt" id="nick" maxlength="40" placeholder="Nome do aparelho (opcional)" style="margin-bottom:12px">'+
-      '<div class="row" style="justify-content:flex-start;margin-top:0"><button class="pill pri" data-act="newcode" data-role="cozinha">📱 Tablet da cozinha</button><button class="pill" data-act="newcode" data-role="ariane">📱 Celular da Ariane</button></div>';
+      '<div class="row" style="justify-content:flex-start;margin-top:0"><button class="pill pri" data-act="newcode" data-role="cozinha">📱 Cozinha / equipe</button><button class="pill" data-act="newcode" data-role="ariane">📱 Celular da Ariane</button></div>';
   }
   h+='</div>';
   if(!S.devs) h+='<p class="note" style="margin-top:16px">Carregando aparelhos…</p>';
