@@ -150,11 +150,12 @@
   .nota-status.nao { background: var(--rosa); color: var(--branco); border-color: var(--rosa); }
   .nota-status.emitida { background: var(--laranja-claro); color: var(--preto); border-color: var(--laranja); }
   .rel-meio { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-  .rel-cont { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; flex: 1; min-width: 200px; }
+  .rel-cont { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; flex: 1 1 100%; min-width: 0; }
   .rc { border-radius: 14px; padding: 8px 6px; background: var(--neutro); text-align: center; display: flex; flex-direction: column; }
   .rc b { font-size: 26px; font-weight: 800; }
   .rc span { font-size: 18px; font-weight: 600; }
-  .rc b, .rc span { overflow-wrap: anywhere; hyphens: manual; }
+  .rc b, .rc span { overflow-wrap: break-word; }
+  @media (max-width: 430px) { .rel-cont { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .rc span { line-height: 1.15; }
   .rc.ok { background: var(--laranja-claro); color: var(--preto); }
   .rc.amarelo { background: var(--amarelo); color: var(--preto); }
