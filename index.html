@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>App Gooki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&display=swap">
+<script src="config.js"></script>
+<style>
+:root{--or:#F58444;--am:#F2B140;--rosa:#D41B62;--verde:#ABC743;--tq:#0B9A9D;--red:#B71C1C;--ink:#000;--paper:#FFFBF6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'Josefin Sans','Century Gothic','Trebuchet MS',sans-serif;font-size:18px;line-height:1.35}
+header{background:var(--or);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:30px;font-weight:700}
+#net{font-size:18px;font-weight:700;background:#fff;border:2px solid #000;border-radius:999px;padding:4px 12px}
+#net.off{background:var(--red);color:#fff;border-color:var(--red)}
+nav{display:none;gap:10px;flex-wrap:wrap;padding:12px 14px;background:var(--am)}
+main{padding:18px;max-width:1100px;margin:0 auto}
+h2{font-size:32px;margin:4px 0 8px;font-weight:700}
+.note{font-size:18px;color:#333;margin:0 0 14px}
+button{font-family:inherit;color:#000}
+.pill{min-height:56px;padding:12px 26px;border-radius:999px;font-size:20px;font-weight:700;cursor:pointer;line-height:1.2;background:#fff;border:3px solid var(--or)}
+.pill.pri{background:var(--or)}
+.pill.on{background:var(--or);border-color:#000}
+.pill.dng{border-color:#000}
+.pill:disabled{opacity:.55;cursor:not-allowed}
+.big{min-height:120px;font-size:34px;width:100%}
+.home{max-width:560px;margin:30px auto 0;display:flex;flex-direction:column;gap:22px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.item{min-height:110px;border-radius:24px;font-size:22px;font-weight:700;background:#fff;border:3px solid var(--or);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:10px;cursor:pointer}
+.item.sel{background:var(--am);border:4px solid #000}
+.un{display:inline-block;background:#fff;border:2px solid #000;border-radius:12px;padding:2px 10px;font-size:18px;font-weight:700}
+.box{background:#fff;border-radius:24px;padding:18px;border:3px solid var(--or)}
+.step{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
+.step .pill{width:84px;height:84px;font-size:44px;padding:0}
+.qv{min-width:200px;text-align:center}
+.qv input{width:190px;font-size:56px;font-weight:700;text-align:center;border:3px solid #000;border-radius:16px;font-family:inherit;padding:4px;background:#fff;color:#000}
+.qv .u{display:inline-block;margin-top:8px;background:var(--am);border:3px solid #000;border-radius:14px;padding:4px 16px;font-size:26px;font-weight:700}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.banner{margin-top:18px;background:var(--verde);border-radius:16px;padding:14px;font-size:20px;font-weight:700;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
+.banner.err{background:var(--red);color:#fff}
+.banner.neutro{background:#fff;border:3px solid #000}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.chip{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:10px 16px;font-size:20px;font-weight:700;border:2px solid #ccc}
+.dot{display:inline-block;width:26px;height:26px;border-radius:50%;border:2px solid rgba(0,0,0,.35);flex-shrink:0}
+.s-red{background:var(--red)}.s-yellow{background:var(--am)}.s-green{background:var(--verde)}.s-none{background:#ddd}
+.card{min-height:140px;text-align:left;background:#fff;border:3px solid #e6e0d8;border-radius:20px;padding:14px;cursor:pointer;font-family:inherit}
+.card .n{font-size:22px;font-weight:700;margin-bottom:6px}
+.card .v{font-size:30px;font-weight:700}
+.badge{display:inline-flex;gap:6px;align-items:center;border-radius:999px;padding:4px 14px;font-size:18px;font-weight:700}
+.badge.s-red{color:#fff}
+.legend{margin-top:18px;background:#fff;border-radius:16px;padding:14px;border:2px dashed #bbb}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal .in{background:#fff;border-radius:24px;padding:22px;max-width:480px;width:100%;max-height:90vh;overflow:auto}
+.grp{margin-top:14px;background:#fff;border-radius:20px;border:3px solid #e6e0d8;overflow:hidden}
+.grp .gh{background:var(--am);padding:10px 16px;font-size:24px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.grp .li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-top:2px solid #eee;flex-wrap:wrap;font-size:20px}
+.pre{margin-top:12px;background:#fff;border:2px dashed #bbb;border-radius:16px;padding:14px;white-space:pre-wrap}
+input.txt{min-height:60px;font-size:22px;border:3px solid #000;border-radius:16px;padding:8px 14px;font-family:inherit;width:100%;max-width:520px}
+.lock{background:var(--rosa);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:18px}
+.hide{display:none!important}
+.center{text-align:center}
+@media (max-width:600px){.grid{grid-template-columns:1fr 1fr}.item{font-size:20px}header h1{font-size:26px}.big{font-size:28px}}
+</style>
+</head>
+<body>
+<header><h1>App Gooki</h1><span id="net">…</span></header>
+<nav id="nav"></nav>
+<main id="main"><p class="center">Carregando…</p></main>
+<div class="modal" id="modal"><div class="in" id="modalIn"></div></div>
+<script>
+(function(){
+var EXEC = window.GOOKI_EXEC || (window.APP_GOOKI_CONFIG && window.APP_GOOKI_CONFIG.exec) || '';
+var K = new URLSearchParams(location.search).get('k') || '';
+var S = { perfil:null, pedidosUrl:'', itens:[], tela:'home', sel:null, q:1, entSel:null, filtro:'', last:null, undoUntil:0, undoTimer:null, msg:null };
+var $ = function(id){return document.getElementById(id)};
+var esc = function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var fmt = function(n){ if(n==null||n==='') return '–'; return String(Math.round(+n*1000)/1000).replace('.',','); };
+var LBL = {red:'Acabando',yellow:'Atenção',green:'Ok',none:'Sem mínimo'};
+var EMO = {red:'🔴',yellow:'🟡',green:'🟢',none:'⚪'};
+var RANK = {red:0,yellow:1,green:2,none:3};
+
+function net(ok){ var n=$('net'); n.textContent = ok?'Online':'Sem conexão'; n.className = ok?'':'off'; }
+function api(action, params){
+  var u = EXEC + '?action=' + encodeURIComponent(action) + '&k=' + encodeURIComponent(K);
+  Object.keys(params||{}).forEach(function(k){ u += '&' + k + '=' + encodeURIComponent(params[k]); });
+  return fetch(u, {redirect:'follow', cache:'no-store'}).then(function(r){ return r.json(); }, function(e){ net(false); throw new Error('Sem conexão. Tente de novo.'); })
+    .then(function(j){ net(true); if(!j.ok) throw new Error(j.error||'Erro'); return j.result; });
+}
+function rid(){ return 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+function unitOf(it){ return it.unidade || 'unid.'; }
+function stepOf(it){ return /^g$|gramas?/i.test(it.unidade||'') ? 50 : 1; }
+function sorted(){ return S.itens.slice().sort(function(a,b){ return a.nome.localeCompare(b.nome,'pt-BR'); }); }
+function byId(id){ for(var i=0;i<S.itens.length;i++) if(S.itens[i].id===id) return S.itens[i]; return null; }
+
+// ------------------------------------------------ inicialização
+function start(){
+  if(!EXEC){ $('main').innerHTML='<h2>App ainda não ligado</h2><p class="note">Falta publicar a API. Avise a Ariane.</p>'; net(false); return; }
+  if(!K){ invalid(); return; }
+  try{ var c = JSON.parse(localStorage.getItem('ag_itens_'+K)||'null'); if(c) S.itens=c; }catch(e){}
+  api('hello').then(function(r){
+    S.perfil=r.perfil; S.pedidosUrl=r.pedidosUrl||'';
+    document.title = S.perfil==='ariane' ? 'App Gooki – Ariane' : 'App Gooki';
+    S.tela = S.perfil==='ariane' ? 'inicio' : 'home';
+    render(); return load();
+  }).catch(function(e){ if(/negado/i.test(e.message)) invalid(); else { $('main').innerHTML='<div class="banner err">'+esc(e.message)+'</div><div class="row"><button class="pill pri" onclick="location.reload()">Tentar de novo</button></div>'; } });
+  setInterval(function(){ if(S.perfil && !S.sel && !S.entSel && document.visibilityState==='visible') load(); }, 60000);
+}
+function invalid(){ $('main').innerHTML='<div class="center"><h2>Link inválido</h2><p class="note">Peça o link atualizado para a Ariane.</p></div>'; $('net').textContent=''; }
+function load(){
+  return api('list').then(function(r){ S.itens=r.itens; try{ localStorage.setItem('ag_itens_'+K, JSON.stringify(r.itens)); }catch(e){} render(); })
+    .catch(function(e){ toast(e.message); });
+}
+
+// ------------------------------------------------ telas
+function nav(){
+  var n=$('nav');
+  if(S.perfil!=='ariane'){ n.style.display='none'; return; }
+  n.style.display='flex';
+  var tabs=[['inicio','🏠 Início'],['entrada','⬅️ Entrada'],['comprar','🛒 Comprar'],['saida','➡️ Saída']];
+  n.innerHTML = tabs.map(function(t){ return '<button class="pill'+(S.tela===t[0]?' on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>'; }).join('');
+}
+function render(){
+  nav();
+  var m=$('main'), t=S.tela, h='';
+  if(t==='home') h=homeHtml();
+  else if(t==='saida') h=saidaHtml();
+  else if(S.perfil==='ariane' && t==='inicio') h=inicioHtml();
+  else if(S.perfil==='ariane' && t==='entrada') h=entradaHtml();
+  else if(S.perfil==='ariane' && t==='comprar') h=comprarHtml();
+  m.innerHTML=h;
+  var f=$('filtro'); if(f){ f.value=S.filtro; }
+}
+function bannerHtml(){
+  var b=S.msg; if(!b) return '';
+  var undo = b.undo && Date.now()<S.undoUntil;
+  if(b.undo && !undo && !b.keep) return '';
+  return '<div class="banner '+(b.cls||'')+'" id="banner"><span>'+esc(b.text)+'</span>'+(undo?'<button class="pill dng" style="background:#fff" data-act="undo">↩ Desfazer</button>':'')+'</div>';
+}
+function homeHtml(){
+  return '<div class="home"><h2>O que você vai fazer?</h2>'+
+    '<button class="pill pri big" data-act="goSaida">⬇️ Baixar estoque</button>'+
+    '<button class="pill big" data-act="pedidos">📋 Pedidos dos clientes</button></div>'+ bannerHtml();
+}
+function itemBtn(it, sel, act){
+  return '<button class="item'+(sel?' sel':'')+'" data-act="'+act+'" data-id="'+esc(it.id)+'"><span>'+esc(it.nome)+'</span><span class="un">'+esc(unitOf(it))+'</span></button>';
+}
+function filtroHtml(){ return S.itens.length>12 ? '<input class="txt" id="filtro" placeholder="🔎 Procurar item" autocomplete="off" style="margin-bottom:14px">' : ''; }
+function filtrados(){ var f=S.filtro.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); return sorted().filter(function(i){ return !f || i.nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').indexOf(f)>=0; }); }
+function saidaHtml(){
+  var head='<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2>Saída Cozinha</h2>'+(S.perfil!=='ariane'?'<button class="pill" data-act="home">← Voltar ao início</button>':'')+'</div>';
+  var it=S.sel && byId(S.sel);
+  if(!it){
+    if(!S.itens.length) return head+'<p class="note">Carregando itens…</p>';
+    return head+'<p class="note">Toque no item que você pegou do armário.</p>'+filtroHtml()+'<div class="grid" id="lista">'+filtrados().map(function(i){return itemBtn(i,false,'pick');}).join('')+'</div>'+bannerHtml();
+  }
+  return head+'<div class="box"><div style="font-size:28px;font-weight:700;text-align:center">'+esc(it.nome)+'</div>'+
+    '<p class="note center" style="margin-top:6px">Quanto você pegou?</p>'+
+    '<div class="step"><button class="pill" aria-label="Diminuir" data-act="menos">−</button>'+
+    '<div class="qv"><input id="qtd" inputmode="decimal" value="'+fmt(S.q)+'" aria-label="Quantidade"><br><span class="u">'+esc(unitOf(it))+'</span></div>'+
+    '<button class="pill pri" aria-label="Aumentar" data-act="mais">+</button></div>'+
+    '<div class="row"><button class="pill dng" data-act="cancel">✕ Cancelar</button><button class="pill pri" style="min-width:220px;font-size:24px" data-act="confSaida" id="btnConf">✓ Confirmar</button></div></div>'+bannerHtml();
+}
+function inicioHtml(){
+  var its=S.itens.slice().sort(function(a,b){ return (RANK[a.status]-RANK[b.status]) || a.nome.localeCompare(b.nome,'pt-BR'); });
+  var c={red:0,yellow:0,green:0,none:0}; its.forEach(function(i){c[i.status]++;});
+  return '<h2>Como está o armário</h2><p class="note">Toque num cartão para ver os detalhes. Os vermelhos aparecem primeiro.</p>'+
+    '<div class="chips">'+['red','yellow','green'].concat(c.none?['none']:[]).map(function(s){return '<div class="chip"><span class="dot s-'+s+'"></span>'+c[s]+' '+LBL[s].toLowerCase()+'</div>';}).join('')+'</div>'+
+    '<div class="grid">'+its.map(function(i){ return '<button class="card" data-act="det" data-id="'+esc(i.id)+'" style="border-top:12px solid '+({red:'#B71C1C',yellow:'#F2B140',green:'#ABC743',none:'#ddd'})[i.status]+'">'+
+      '<div class="n">'+esc(i.nome)+'</div><div class="v">'+fmt(i.saldo)+' <span style="font-size:20px">'+esc(unitOf(i))+'</span></div>'+
+      '<div style="margin-top:8px"><span class="badge s-'+i.status+'">'+EMO[i.status]+' '+LBL[i.status]+'</span></div></button>'; }).join('')+'</div>'+
+    '<div class="legend"><b>Legenda:</b> 🔴 Acabando = no mínimo ou abaixo · 🟡 Atenção = até 1,5× o mínimo · 🟢 Ok. O mínimo vem da planilha.</div>';
+}
+function entradaHtml(){
+  var it=S.entSel && byId(S.entSel);
+  var h='<h2>Entrada – comprei</h2><p class="note">Escolha o item e digite quanto chegou.</p>';
+  if(!it) return h+filtroHtml()+'<div class="grid" id="lista">'+filtrados().map(function(i){return itemBtn(i,false,'entPick');}).join('')+'</div>'+bannerHtml()+
+    '<div class="row" style="justify-content:flex-start"><button class="pill" disabled style="border:3px dashed #777">📄 Importar nota (XML)</button><span class="badge" style="background:#0B9A9D">em breve · v1.1</span></div>';
+  return h+'<div class="box"><div style="font-size:26px;font-weight:700">Quantidade recebida de '+esc(it.nome)+'</div>'+
+    '<p class="note" style="margin-top:6px">Saldo agora: '+fmt(it.saldo)+' '+esc(unitOf(it))+'</p>'+
+    '<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px"><input id="entQtd" inputmode="decimal" placeholder="0" style="min-height:72px;width:170px;font-size:36px;font-weight:700;text-align:center;border-radius:16px;border:3px solid #000;font-family:inherit">'+
+    '<span class="u" style="background:#F2B140;border:3px solid #000;border-radius:14px;padding:6px 14px;font-size:24px;font-weight:700">'+esc(unitOf(it))+'</span></div>'+
+    '<div style="margin-top:12px"><input class="txt" id="entObs" placeholder="Observação (opcional: fornecedor, nota)" maxlength="200"></div>'+
+    '<div class="row" style="justify-content:flex-start"><button class="pill dng" data-act="entCancel">✕ Cancelar</button><button class="pill pri" style="font-size:24px" data-act="confEnt" id="btnConf">✓ Confirmar entrada</button></div></div>'+bannerHtml();
+}
+function sug(i){ return Math.max(0, Math.ceil(i.min*2 - i.saldo)); }
+function grupos(){
+  var g={}, its=S.itens.filter(function(i){ return i.status==='red'||i.status==='yellow'; });
+  its.forEach(function(i){ var f=i.fornecedor||'Sem fornecedor'; (g[f]=g[f]||[]).push(i); });
+  return Object.keys(g).sort(function(a,b){ return a==='Sem fornecedor'?1:b==='Sem fornecedor'?-1:a.localeCompare(b,'pt-BR'); }).map(function(f){ return {f:f, itens:g[f].sort(function(a,b){return RANK[a.status]-RANK[b.status]||a.nome.localeCompare(b.nome,'pt-BR');})}; });
+}
+function textoGrupo(g){ return g.f+'\n'+g.itens.map(function(i){ return '• '+i.nome+': '+fmt(sug(i))+' '+unitOf(i); }).join('\n'); }
+function textoTudo(){ return 'Lista de compras Gooki – '+new Date().toLocaleDateString('pt-BR')+'\n\n'+grupos().map(textoGrupo).join('\n\n'); }
+function comprarHtml(){
+  var gs=grupos();
+  var h='<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h2 style="margin:0">Comprar</h2><span class="lock">🔒 só Ariane</span></div>'+
+    '<p class="note" style="margin-top:8px">Itens acabando ou em atenção, por fornecedor. Sugestão = mínimo × 2 − saldo.</p>';
+  if(!gs.length) return h+'<div class="banner">Nada abaixo do mínimo agora. 🎉</div>';
+  h+=gs.map(function(g,ix){ return '<div class="grp"><div class="gh"><span>'+esc(g.f)+'</span><button class="pill" data-act="copy" data-g="'+ix+'">📋 Copiar para WhatsApp</button></div>'+
+    g.itens.map(function(i){ return '<div class="li"><div style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px"><span class="dot s-'+i.status+'"></span>'+esc(i.nome)+'</div><div>Tem '+fmt(i.saldo)+' '+esc(unitOf(i))+' · mín. '+fmt(i.min)+' · <b>Comprar '+fmt(sug(i))+' '+esc(unitOf(i))+'</b></div></div>'; }).join('')+'</div>'; }).join('');
+  h+='<div class="row" style="justify-content:flex-start"><button class="pill pri" style="font-size:22px" data-act="copy" data-g="all">📋 Copiar lista inteira</button></div>'+
+    '<div id="copyMsg" style="margin-top:10px;font-weight:700"></div><div class="pre" id="preTxt">'+esc(textoTudo())+'</div>'+
+    '<p class="note" style="margin-top:8px">O botão só copia o texto. Nada é enviado.</p>';
+  return h;
+}
+function detalhe(id){
+  var i=byId(id); if(!i) return;
+  var mi=$('modalIn');
+  mi.style.border='4px solid '+({red:'#B71C1C',yellow:'#F2B140',green:'#ABC743',none:'#ccc'})[i.status];
+  mi.innerHTML='<div style="font-size:30px;font-weight:700">'+esc(i.nome)+'</div><div style="margin:10px 0"><span class="badge s-'+i.status+'">'+EMO[i.status]+' '+LBL[i.status]+'</span> <span class="un">'+esc(unitOf(i))+'</span></div>'+
+    '<div style="font-size:22px;line-height:1.6"><div>Saldo atual: <b>'+fmt(i.saldo)+' '+esc(unitOf(i))+'</b></div><div>Estoque mínimo: <b>'+(i.min==null?'não definido':fmt(i.min)+' '+esc(unitOf(i)))+'</b></div><div>Fornecedor: <b>'+esc(i.fornecedor||'–')+'</b></div></div>'+
+    '<div style="margin-top:12px"><b>Últimos lançamentos</b><div id="movs">Carregando…</div></div>'+
+    '<div style="margin-top:18px;text-align:right"><button class="pill dng" data-act="fechar">✕ Fechar</button></div>';
+  $('modal').style.display='flex';
+  api('movs',{id:id}).then(function(r){ var d=$('movs'); if(!d) return; d.innerHTML = r.length ? r.map(function(m){ return '<div'+(m.desfeito?' style="text-decoration:line-through;color:#777"':'')+'>'+esc(m.quando)+' · '+esc(m.tipo==='entrada'?'Entrada':'Saída')+' '+fmt(m.qtd)+' '+esc(m.unidade||'')+(m.desfeito?' (desfeito)':'')+'</div>'; }).join('') : 'Nenhum lançamento ainda.'; })
+    .catch(function(e){ var d=$('movs'); if(d) d.textContent=e.message; });
+}
+
+// ------------------------------------------------ ações
+function setMsg(m, undoSec){
+  S.msg=m; clearTimeout(S.undoTimer);
+  if(undoSec){ S.undoUntil=Date.now()+undoSec*1000; S.undoTimer=setTimeout(function(){ S.msg=null; render(); }, undoSec*1000+50); }
+}
+function readQ(id){ var v=($(id)||{}).value||''; v=String(v).trim().replace(',','.'); var n=parseFloat(v); return /^\d+(\.\d+)?$/.test(v)&&n>0 ? n : null; }
+function confirmar(tipo){
+  var isEnt = tipo==='entrada', it = byId(isEnt?S.entSel:S.sel);
+  var q = readQ(isEnt?'entQtd':'qtd');
+  if(!it) return;
+  if(q===null){ toast('Digite uma quantidade maior que zero.'); return; }
+  var b=$('btnConf'); if(b){ b.disabled=true; b.textContent='Salvando…'; }
+  var r = S.pendRid && S.pendKey===(tipo+it.id+q) ? S.pendRid : rid(); S.pendRid=r; S.pendKey=tipo+it.id+q;
+  var p={id:it.id,q:q,rid:r}; if(isEnt){ var o=$('entObs'); if(o&&o.value) p.obs=o.value; }
+  api(isEnt?'entrada':'saida',p).then(function(res){
+    S.pendRid=null; S.last={mid:res.mid};
+    if(res.saldo!=null){ it.saldo=res.saldo; }
+    var txt = '✓ '+(isEnt?'Entrada':'Saída')+' de '+fmt(res.qtd)+' '+unitOf(it)+' de '+it.nome+' registrada.'+(res.saldo!=null?' Saldo: '+fmt(res.saldo)+' '+unitOf(it)+'.':'');
+    if(isEnt) S.entSel=null; else S.sel=null;
+    setMsg({text:txt, undo:true}, 10); render();
+    if(S.perfil==='ariane') load();
+  }).catch(function(e){ if(b){ b.disabled=false; b.textContent=isEnt?'✓ Confirmar entrada':'✓ Confirmar'; } toast(e.message+' Nada foi perdido: toque em Confirmar de novo.'); });
+}
+function desfazer(){
+  if(!S.last) return;
+  var btn=document.querySelector('[data-act="undo"]'); if(btn){ btn.disabled=true; btn.textContent='Desfazendo…'; }
+  api('undo',{mid:S.last.mid}).then(function(){ S.last=null; clearTimeout(S.undoTimer); S.msg={text:'Lançamento desfeito.', cls:'neutro', keep:true}; render(); setTimeout(function(){ if(S.msg&&S.msg.keep){S.msg=null;render();} },5000); if(S.perfil==='ariane') load(); })
+    .catch(function(e){ toast(e.message); render(); });
+}
+function copiar(t){
+  function ok(){ var c=$('copyMsg'); if(c) c.textContent='Texto copiado. Agora cole no WhatsApp. Nada foi enviado.'; }
+  function manual(){ try{ var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); var r=document.execCommand('copy'); document.body.removeChild(ta); if(r){ok();return;} }catch(e){} var c=$('copyMsg'); if(c) c.textContent='Não consegui copiar aqui. Selecione o texto abaixo e copie à mão.'; }
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok,manual); else manual();
+}
+var toastT;
+function toast(t){ var d=$('toast'); if(!d){ d=document.createElement('div'); d.id='toast'; d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#B71C1C;color:#fff;padding:14px 20px;border-radius:16px;font-weight:700;font-size:20px;z-index:20;max-width:92vw;text-align:center'; document.body.appendChild(d); } d.textContent=t; d.style.display='block'; clearTimeout(toastT); toastT=setTimeout(function(){d.style.display='none';},6000); }
+
+document.addEventListener('click', function(ev){
+  var el=ev.target.closest('[data-act],[data-tab]'); if(!el) { if(ev.target.id==='modal') $('modal').style.display='none'; return; }
+  if(el.dataset.tab){ S.tela=el.dataset.tab; S.sel=null; S.entSel=null; S.filtro=''; render(); window.scrollTo(0,0); return; }
+  var a=el.dataset.act, id=el.dataset.id;
+  if(a==='goSaida'){ S.tela='saida'; S.sel=null; S.filtro=''; render(); }
+  else if(a==='home'){ S.tela='home'; S.sel=null; render(); }
+  else if(a==='pedidos'){ if(S.pedidosUrl) location.href=S.pedidosUrl; else toast('Link do painel de pedidos não configurado.'); }
+  else if(a==='pick'){ var it=byId(id); S.sel=id; S.q=stepOf(it); if(S.msg&&!(Date.now()<S.undoUntil)) S.msg=null; render(); window.scrollTo(0,0); }
+  else if(a==='menos'||a==='mais'){ var it2=byId(S.sel), st=stepOf(it2), cur=readQ('qtd')||0; cur = a==='mais'? cur+st : Math.max(0, cur-st); S.q=Math.round(cur*1000)/1000; $('qtd').value=fmt(S.q); }
+  else if(a==='cancel'){ S.sel=null; render(); }
+  else if(a==='confSaida') confirmar('saída');
+  else if(a==='entPick'){ S.entSel=id; render(); window.scrollTo(0,0); setTimeout(function(){ var q=$('entQtd'); if(q) q.focus(); },50); }
+  else if(a==='entCancel'){ S.entSel=null; render(); }
+  else if(a==='confEnt') confirmar('entrada');
+  else if(a==='undo') desfazer();
+  else if(a==='det') detalhe(id);
+  else if(a==='fechar') $('modal').style.display='none';
+  else if(a==='copy'){ var gs=grupos(), g=el.dataset.g; copiar(g==='all'?textoTudo():('Pedido Gooki – '+new Date().toLocaleDateString('pt-BR')+'\n\n'+textoGrupo(gs[+g]))); }
+});
+document.addEventListener('input', function(ev){
+  if(ev.target.id==='filtro'){ S.filtro=ev.target.value; var l=$('lista'); if(l){ var act=S.tela==='entrada'?'entPick':'pick'; l.innerHTML=filtrados().map(function(i){return itemBtn(i,false,act);}).join(''); } }
+});
+window.addEventListener('online',function(){net(true);}); window.addEventListener('offline',function(){net(false);});
+start();
+})();
+</script>
+</body>
+</html>
