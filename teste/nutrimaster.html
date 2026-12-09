@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>App Gooki – Pedidos NutriMaster (versão de teste)</title>
+<style>
+  :root {
+    --laranja: #F58444;
+    --laranja-claro: #FBD9C4;
+    --amarelo: #F2B140;
+    --rosa: #D41B62;
+    --preto: #111111;
+    --branco: #FFFFFF;
+    --papel: #FFFFFF;
+    --papel2: #F6F4F1;
+    --tinta: #1A1A1A;
+    --tinta2: rgba(26,26,26,.62);
+    --borda: rgba(26,26,26,.16);
+    --borda-forte: rgba(26,26,26,.32);
+    --neutro: rgba(26,26,26,.09);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --papel: #141414; --papel2: #1E1E1E; --tinta: #F2F2F2; --tinta2: rgba(242,242,242,.64);
+      --borda: rgba(255,255,255,.16); --borda-forte: rgba(255,255,255,.34); --neutro: rgba(255,255,255,.12);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--papel); color: var(--tinta); font-size: 18px; min-height: 100vh; }
+  button, input, select, textarea { font-family: inherit; }
+  .banner { background: var(--amarelo); color: var(--preto); text-align: center; font-weight: 800; font-size: 18px; padding: 10px 14px; letter-spacing: .3px; }
+  .faixa { background: var(--laranja); color: var(--preto); padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .faixa .esq { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .titulo { font-size: 30px; font-weight: 800; line-height: 1.1; }
+  .subtitulo { font-size: 20px; font-weight: 600; }
+  .logo { display: inline-flex; align-items: center; justify-content: center; background: #FFF; border-radius: 12px; padding: 4px 8px; flex-shrink: 0; }
+  .logo img { display: block; height: 100%; width: auto; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 20px 16px 48px; }
+  .btn { min-height: 56px; padding: 0 24px; border-radius: 9999px; border: 2px solid transparent; font-size: 20px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+  .btn.laranja { background: var(--laranja); color: var(--preto); }
+  .btn.contorno-preto { background: transparent; color: var(--preto); border: 3px solid var(--preto); }
+  .btn.grande { min-height: 64px; padding: 0 32px; font-size: 22px; }
+  .btn.g88 { min-height: 88px; }
+  .inicio-faixa { background: var(--laranja); color: var(--preto); padding: 28px 24px; text-align: center; }
+  .inicio-faixa .titulo { font-size: 44px; }
+  .chip-previa { display: inline-block; margin-top: 12px; background: var(--amarelo); color: var(--preto); border-radius: 9999px; padding: 6px 18px; font-size: 18px; font-weight: 700; }
+  .chip-previa.dir { margin-top: 0; padding: 8px 18px; }
+  .tres { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; padding-top: 20px; }
+  .tres button { flex: 1 1 260px; min-height: 180px; border-radius: 9999px; border: 4px solid var(--laranja); background: var(--laranja); color: var(--preto); font-size: 30px; font-weight: 800; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 20px 28px; }
+  .tres .icone { font-size: 48px; line-height: 1; }
+  .nota { margin-top: 28px; padding: 18px 24px; border-radius: 20px; background: var(--neutro); font-size: 20px; font-weight: 600; text-align: center; }
+  .resumo { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; padding: 20px; border-radius: 24px; border: 2px solid var(--borda); background: var(--papel2); }
+  .resumo .txt { display: flex; flex-direction: column; gap: 10px; flex: 1; min-width: 220px; }
+  .resumo .grande { font-size: 28px; font-weight: 800; }
+  .leg { display: flex; gap: 20px; flex-wrap: wrap; }
+  .leg span.item { display: flex; align-items: center; gap: 8px; font-size: 18px; }
+  .ponto { width: 18px; height: 18px; border-radius: 50%; display: inline-block; }
+  .chip-caixa { display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; background: var(--laranja); color: var(--preto); border-radius: 9999px; padding: 8px 20px; font-size: 22px; font-weight: 800; }
+  .abas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+  .abas button { flex: 1 1 220px; min-height: 64px; border-radius: 9999px; border: 3px solid var(--borda-forte); background: transparent; color: var(--tinta); font-size: 22px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+  .abas button.ativo { border-color: var(--laranja); background: var(--laranja); color: var(--preto); }
+  .aviso { margin-top: 16px; padding: 14px 20px; border-radius: 16px; background: var(--neutro); font-size: 20px; font-weight: 600; }
+  h2.sec { font-size: 26px; font-weight: 800; margin: 24px 0 16px; }
+  .h3 { font-size: 22px; font-weight: 700; margin: 24px 0 12px; }
+  .dica { font-size: 20px; color: var(--tinta2); margin-bottom: 12px; }
+  .form { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-end; padding: 20px; border-radius: 24px; border: 3px solid var(--laranja); }
+  .campo { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 200px; }
+  .campo > span, .rot { font-size: 18px; font-weight: 600; color: var(--tinta2); }
+  .campo input, .campo select { min-height: 64px; border-radius: 16px; border: 2px solid var(--borda-forte); background: var(--papel); color: var(--tinta); font-size: 24px; font-weight: 600; padding: 0 18px; width: 100%; }
+  .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+  .grade.cruz { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+  .card { padding: 20px; border-radius: 24px; border: 2px solid var(--borda); background: var(--papel2); display: flex; flex-direction: column; gap: 12px; }
+  .card .nome { font-size: 22px; font-weight: 800; }
+  .card .qtd { font-size: 40px; font-weight: 800; }
+  .card .st { font-size: 18px; color: var(--tinta2); }
+  .card.sel { border: 3px solid var(--laranja); }
+  .card button.pick { text-align: left; padding: 4px; border: none; background: transparent; color: var(--tinta); cursor: pointer; display: flex; flex-direction: column; gap: 6px; min-height: 100px; }
+  .contador { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 260px; }
+  .contador .linha { display: flex; align-items: center; justify-content: center; gap: 16px; }
+  .contador button { width: 88px; height: 88px; border-radius: 50%; border: none; background: var(--laranja); color: var(--preto); font-size: 48px; font-weight: 800; cursor: pointer; flex-shrink: 0; }
+  .contador .valor { min-width: 140px; text-align: center; font-size: 44px; font-weight: 800; }
+  .contador .valor small { font-size: 24px; }
+  .cz { padding: 20px; border-radius: 24px; border: 2px solid var(--borda); background: var(--papel2); display: flex; flex-direction: column; gap: 14px; }
+  .cz.amarelo { border: 4px solid var(--amarelo); cursor: pointer; }
+  .cz.vermelho { border: 4px solid var(--rosa); cursor: pointer; }
+  .cz .topo { display: flex; align-items: center; gap: 16px; }
+  .cz .topo .nome { font-size: 26px; font-weight: 800; flex: 1; }
+  .tag-un { font-size: 18px; font-weight: 700; border-radius: 9999px; padding: 4px 12px; border: 2px solid var(--borda-forte); }
+  .bolinha { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800; flex-shrink: 0; }
+  .bolinha.ok { background: var(--laranja-claro); color: var(--preto); border: 2px solid var(--laranja); }
+  .bolinha.amarelo { background: var(--amarelo); color: var(--preto); }
+  .bolinha.vermelho { background: var(--rosa); color: var(--branco); }
+  .bolinha.pendente { background: var(--neutro); color: var(--tinta2); border: 2px dashed var(--borda-forte); }
+  .dois { display: flex; gap: 12px; }
+  .dois > div { flex: 1; padding: 12px; border-radius: 16px; background: var(--neutro); }
+  .dois .r { font-size: 18px; color: var(--tinta2); font-weight: 600; }
+  .dois .v { font-size: 30px; font-weight: 800; }
+  .faixa-alerta { border-radius: 16px; padding: 12px 16px; font-size: 22px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .faixa-alerta.amarelo { background: var(--amarelo); color: var(--preto); }
+  .faixa-alerta.vermelho { background: var(--rosa); color: var(--branco); }
+  .faixa-alerta .ver { font-size: 18px; font-weight: 700; }
+  .ok-linha { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .chip-ok { background: var(--laranja-claro); color: var(--preto); border-radius: 9999px; padding: 6px 18px; font-size: 20px; font-weight: 800; }
+  .dif-neutra { font-size: 20px; font-weight: 600; color: var(--tinta2); }
+  .pend { font-size: 20px; font-weight: 600; color: var(--tinta2); }
+  .nacaixa { min-height: 60px; width: 100%; border-radius: 9999px; border: 3px solid var(--borda-forte); background: transparent; color: var(--tinta); font-size: 22px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .nacaixa.on { border-color: var(--laranja); background: var(--laranja); color: var(--preto); }
+  .regra { margin-top: 16px; font-size: 18px; color: var(--tinta2); }
+  .modal-fundo { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; padding: 12px; z-index: 50; }
+  .modal { width: 100%; max-width: 520px; max-height: 100%; display: flex; flex-direction: column; border-radius: 28px; background: var(--papel); color: var(--tinta); overflow: hidden; border: 2px solid var(--borda); }
+  .modal .cab { padding: 14px 20px; display: flex; align-items: center; gap: 12px; font-size: 24px; font-weight: 800; flex-shrink: 0; }
+  .modal .cab.amarelo { background: var(--amarelo); color: var(--preto); }
+  .modal .cab.vermelho { background: var(--rosa); color: var(--branco); }
+  .modal .corpo { padding: 8px 20px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; -webkit-overflow-scrolling: touch; }
+  .modal .exp { font-size: 18px; font-weight: 600; color: var(--tinta2); padding-top: 8px; }
+  .modal .l { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--borda); font-size: 20px; }
+  .modal .l .r { color: var(--tinta2); font-weight: 600; }
+  .modal .l .v { font-weight: 800; font-size: 22px; text-align: right; }
+  .modal .l .v.chip { border-radius: 9999px; padding: 4px 14px; white-space: nowrap; }
+  .modal .l .v.chip.amarelo { background: var(--amarelo); color: var(--preto); }
+  .modal .l .v.chip.vermelho { background: var(--rosa); color: var(--branco); }
+  .modal textarea { border-radius: 16px; border: 2px solid var(--borda-forte); background: var(--papel); color: var(--tinta); font-size: 20px; padding: 14px; resize: vertical; width: 100%; }
+  .modal .acoes { display: flex; justify-content: flex-end; margin-top: 16px; }
+  .oculto { display: none !important; }
+  @media (max-width: 480px) {
+    .titulo { font-size: 26px; }
+    .inicio-faixa .titulo { font-size: 36px; }
+    .tres button { font-size: 26px; min-height: 140px; }
+    .contador button { width: 72px; height: 72px; font-size: 40px; }
+    .contador .valor { font-size: 38px; min-width: 110px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="banner">VERSÃO DE TESTE – dados de exemplo, nada é salvo</div>
+
+<!-- INÍCIO -->
+<div id="tela-inicio">
+  <div class="inicio-faixa">
+    <div class="titulo">App Gooki</div>
+    <div class="chip-previa">Prévia</div>
+  </div>
+  <div class="wrap">
+    <div class="tres">
+      <button type="button" data-outra="Baixar estoque"><span class="icone">📥</span><span>Baixar estoque</span></button>
+      <button type="button" data-outra="Pedidos dos clientes"><span class="icone">📋</span><span>Pedidos dos clientes</span></button>
+      <button type="button" id="abrir-nutri"><span class="logo" style="height:64px"><img src="nutrimaster-logo.png" alt="Logo NutriMaster"></span><span>Pedidos NutriMaster</span></button>
+    </div>
+    <div class="nota oculto" id="nota-outra"></div>
+  </div>
+</div>
+
+<!-- NUTRIMASTER -->
+<div id="tela-nutri" class="oculto">
+  <div class="faixa">
+    <div class="esq">
+      <button type="button" class="btn contorno-preto" id="voltar-inicio">← Início</button>
+      <span class="logo" style="height:56px"><img src="nutrimaster-logo.png" alt="Logo NutriMaster"></span>
+      <div>
+        <div class="titulo">App Gooki</div>
+        <div class="subtitulo">Pedidos NutriMaster</div>
+      </div>
+    </div>
+    <div class="chip-previa dir">Prévia · dados de exemplo</div>
+  </div>
+
+  <div class="wrap">
+    <div class="resumo">
+      <svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Resumo do cruzamento" id="rosca"></svg>
+      <div class="txt">
+        <div class="grande" id="resumo-titulo"></div>
+        <div class="leg" id="resumo-leg"></div>
+        <div class="chip-caixa" id="resumo-caixa"></div>
+      </div>
+    </div>
+
+    <div class="abas" role="tablist">
+      <button type="button" data-aba="ariane">1️⃣ Ariane – lançar</button>
+      <button type="button" data-aba="cozinha">2️⃣ Cozinha – pesar / contar</button>
+      <button type="button" data-aba="cruzamento"><span class="logo" style="height:36px"><img src="nutrimaster-logo.png" alt="Logo NutriMaster"></span><span>Cruzamento</span></button>
+    </div>
+
+    <div class="aviso oculto" id="aviso"></div>
+
+    <!-- ETAPA 1 -->
+    <div id="aba-ariane" class="oculto">
+      <h2 class="sec">Etapa 1 · Pedido arredondado</h2>
+      <div class="form">
+        <label class="campo"><span>Produto</span><select id="produto"></select></label>
+        <div id="lancar-un" class="oculto"></div>
+        <label class="campo" id="lancar-peso"><span>Quantidade (kg)</span><input type="text" inputmode="decimal" id="qtd-kg" value="2"></label>
+        <button type="button" class="btn laranja grande" id="btn-lancar">➕ Lançar pedido</button>
+      </div>
+      <div class="h3">Pedidos lançados</div>
+      <div class="grade" id="lista-lancados"></div>
+    </div>
+
+    <!-- ETAPA 2 -->
+    <div id="aba-cozinha" class="oculto">
+      <h2 class="sec">Etapa 2 · Peso exato ou quantidade recebida</h2>
+      <div class="dica">Toque no item que você conferiu:</div>
+      <div class="grade" id="lista-cozinha"></div>
+      <div class="form oculto" id="registro" style="margin-top:24px">
+        <div id="registro-un" class="oculto"></div>
+        <label class="campo" id="registro-peso"><span id="registro-peso-rot"></span><input type="text" inputmode="numeric" placeholder="ex.: 1960" id="peso-txt" style="font-size:40px;min-height:88px;font-weight:800;text-align:center"></label>
+        <button type="button" class="btn laranja grande g88" id="btn-registrar"></button>
+      </div>
+    </div>
+
+    <!-- CRUZAMENTO -->
+    <div id="aba-cruzamento" class="oculto">
+      <h2 class="sec">Cruzamento · pedido × recebido</h2>
+      <div class="grade cruz" id="lista-cruz"></div>
+      <div class="regra">
+        Regra: o alerta amarelo aparece só quando o recebido é maior que o pedido, em itens por peso ou por unidade.
+        Recebido menor ou igual conta como “confere”. Se a cozinha registrar 0 (0 g ou 0 un), a linha fica vermelha.
+        Item ainda sem registro fica neutro, aguardando. Toque num item amarelo ou vermelho para ver o detalhe.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- POP-UP -->
+<div class="modal-fundo oculto" id="modal-fundo">
+  <div class="modal" role="dialog" aria-modal="true" id="modal">
+    <div class="cab" id="modal-cab"></div>
+    <div class="corpo" id="modal-corpo"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var LARANJA_CLARO = "#FBD9C4", AMARELO = "#F2B140", ROSA = "#D41B62";
+
+  var PRODUTOS_PESO = ["Pão francês","Pão multigrãos","Pão baguete","Pão de hambúrguer","Pão bisnaguinha","Pão brioche","Pão caseiro","Pastel de frango","Cuca de banana","Muffin","Cookie","Brownie de chocolate","Tostex","Pizza"];
+  var PRODUTOS_UN = ["Panetone","Chocotone","Coxinha proteica","Pizza de frango","Pizza vegana","Fatia de bolo recheado"];
+
+  function unidadeDe(p) { return PRODUTOS_UN.indexOf(p) >= 0 ? "un" : "peso"; }
+
+  var itens = [
+    { id: 1, produto: "Cookie", unidade: "peso", pedido: 2000, recebido: 1960, por: "Cozinha (exemplo)", em: "09/12 · 08:40", nota: "", naCaixa: true },
+    { id: 2, produto: "Pão multigrãos", unidade: "peso", pedido: 3000, recebido: 3100, por: "Cozinha (exemplo)", em: "09/12 · 08:45", nota: "", naCaixa: true },
+    { id: 3, produto: "Panetone", unidade: "un", pedido: 10, recebido: 10, por: "Cozinha (exemplo)", em: "09/12 · 08:50", nota: "", naCaixa: true },
+    { id: 4, produto: "Coxinha proteica", unidade: "un", pedido: 20, recebido: 21, por: "Cozinha (exemplo)", em: "09/12 · 08:55", nota: "", naCaixa: false },
+    { id: 5, produto: "Brownie de chocolate", unidade: "peso", pedido: 2000, recebido: null, por: "", em: "", nota: "", naCaixa: false },
+    { id: 6, produto: "Granola", unidade: "peso", pedido: 1000, recebido: 0, por: "Cozinha (exemplo)", em: "09/12 · 09:05", nota: "", naCaixa: false }
+  ];
+
+  var tela = "inicio", aba = "cruzamento", produto = "Cookie", qtdKg = "2", qtdUn = 10;
+  var selId = 5, pesoTxt = "", recUn = 0, modalId = null, aviso = "";
+
+  var nfG = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 });
+  var nfKg = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 3 });
+  var nfPct = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 });
+  function fmtG(g) { return nfG.format(g) + " g"; }
+  function fmtKg(g) { return nfKg.format(g / 1000) + " kg"; }
+  function sinal(n) { return n > 0 ? "+" : n < 0 ? "–" : ""; }
+  function fmtDiffG(d) { return sinal(d) + nfG.format(Math.abs(d)) + " g"; }
+  function fmtDiffUn(d) { return sinal(d) + nfG.format(Math.abs(d)) + " un"; }
+  function fmtPct(p) { return sinal(p) + nfPct.format(Math.abs(p)) + "%"; }
+  function parseNum(s) { var v = Number(String(s).replace(/\s/g, "").replace(",", ".")); return isFinite(v) ? v : NaN; }
+  function agora() { var d = new Date(); function p(n){return String(n).padStart(2,"0");} return p(d.getDate())+"/"+p(d.getMonth()+1)+" · "+p(d.getHours())+":"+p(d.getMinutes()); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  function diff(it) { if (it.recebido === null) return null; var v = it.recebido - it.pedido; return { v: v, pct: it.pedido > 0 ? v / it.pedido * 100 : 0 }; }
+  function statusDe(it) {
+    var d = diff(it);
+    if (d === null) return "pendente";
+    if (it.recebido === 0 && it.pedido > 0) return "zero";
+    return d.v > 0 ? "divergente" : "ok";
+  }
+  function fmtDiferenca(it, d) { return it.unidade === "un" ? fmtDiffUn(d.v) : fmtDiffG(d.v) + " (" + fmtPct(d.pct) + ")"; }
+  function pedidoResumo(it) { return it.unidade === "un" ? it.pedido + " un" : fmtKg(it.pedido); }
+  function recebidoResumo(it) { if (it.recebido === null) return "—"; return it.unidade === "un" ? it.recebido + " un" : fmtG(it.recebido); }
+  function achar(id) { for (var i = 0; i < itens.length; i++) if (itens[i].id === id) return itens[i]; return null; }
+  function $(id) { return document.getElementById(id); }
+
+  function contadorHTML(valor, rotulo, nome) {
+    return '<div class="contador"><span class="rot">' + esc(rotulo) + '</span><div class="linha">' +
+      '<button type="button" aria-label="Menos uma unidade" data-cont="' + nome + '" data-passo="-1">−</button>' +
+      '<div class="valor">' + valor + ' <small>un</small></div>' +
+      '<button type="button" aria-label="Mais uma unidade" data-cont="' + nome + '" data-passo="1">+</button>' +
+      '</div></div>';
+  }
+  function naCaixaHTML(it) {
+    return '<button type="button" class="nacaixa' + (it.naCaixa ? " on" : "") + '" aria-pressed="' + it.naCaixa + '" data-caixa="' + it.id + '">' +
+      (it.naCaixa ? "✓ Na caixa" : "📦 Na caixa") + '</button>';
+  }
+  function bolinhaHTML(st) {
+    var cls = st === "zero" ? "vermelho" : st === "divergente" ? "amarelo" : st;
+    var ic = st === "ok" ? "✓" : st === "divergente" ? "!" : st === "zero" ? "✕" : "⏳";
+    var lab = st === "ok" ? "Confere" : st === "divergente" ? "Recebido acima do pedido" : st === "zero" ? "Nada recebido" : "Aguardando";
+    return '<div class="bolinha ' + cls + '" aria-label="' + lab + '">' + ic + '</div>';
+  }
+
+  function rosca(c) {
+    var total = c.ok + c.div + c.zero + c.pend, r = 44, C = 2 * Math.PI * r, acc = 0;
+    var neutro = getComputedStyle(document.documentElement).getPropertyValue("--borda-forte").trim() || "#999";
+    var partes = [{ v: c.ok, cor: LARANJA_CLARO }, { v: c.div, cor: AMARELO }, { v: c.zero, cor: ROSA }, { v: c.pend, cor: neutro }];
+    var s = '<circle cx="60" cy="60" r="' + r + '" fill="none" stroke="' + (getComputedStyle(document.documentElement).getPropertyValue("--neutro").trim() || "#eee") + '" stroke-width="16" />';
+    partes.forEach(function (p) {
+      var len = total > 0 ? p.v / total * C : 0, off = acc; acc += len;
+      if (p.v === 0) return;
+      s += '<circle cx="60" cy="60" r="' + r + '" fill="none" stroke="' + p.cor + '" stroke-width="16" stroke-dasharray="' + len + ' ' + (C - len) + '" stroke-dashoffset="' + (-off) + '" transform="rotate(-90 60 60)" />';
+    });
+    s += '<text x="60" y="68" text-anchor="middle" font-size="32" font-weight="800" fill="' + (getComputedStyle(document.documentElement).getPropertyValue("--tinta").trim() || "#111") + '">' + total + '</text>';
+    $("rosca").innerHTML = s;
+  }
+
+  function render() {
+    $("tela-inicio").classList.toggle("oculto", tela !== "inicio");
+    $("tela-nutri").classList.toggle("oculto", tela !== "nutrimaster");
+    if (tela !== "nutrimaster") { fecharModal(); return; }
+
+    var c = { ok: 0, div: 0, zero: 0, pend: 0, caixa: 0 };
+    itens.forEach(function (it) {
+      var s = statusDe(it);
+      if (s === "ok") c.ok++; else if (s === "divergente") c.div++; else if (s === "zero") c.zero++; else c.pend++;
+      if (it.naCaixa) c.caixa++;
+    });
+    rosca(c);
+    $("resumo-titulo").textContent = itens.length + (itens.length === 1 ? " item" : " itens") + " · " + (c.div + c.zero) + ((c.div + c.zero) === 1 ? " alerta" : " alertas");
+    $("resumo-leg").innerHTML =
+      '<span class="item"><span class="ponto" style="background:' + LARANJA_CLARO + ';border:2px solid #F58444"></span>' + c.ok + ' confere</span>' +
+      '<span class="item"><span class="ponto" style="background:' + AMARELO + '"></span>' + c.div + ' acima do pedido</span>' +
+      '<span class="item"><span class="ponto" style="background:' + ROSA + '"></span>' + c.zero + ' nada recebido</span>' +
+      '<span class="item"><span class="ponto" style="background:var(--borda-forte)"></span>' + c.pend + ' aguardando</span>';
+    $("resumo-caixa").textContent = "📦 " + c.caixa + " de " + itens.length + " na caixa";
+
+    Array.prototype.forEach.call(document.querySelectorAll(".abas button"), function (b) { b.classList.toggle("ativo", b.getAttribute("data-aba") === aba); });
+    ["ariane", "cozinha", "cruzamento"].forEach(function (a) { $("aba-" + a).classList.toggle("oculto", a !== aba); });
+    var av = $("aviso"); av.textContent = aviso; av.classList.toggle("oculto", aviso === "");
+
+    if (aba === "ariane") renderAriane();
+    if (aba === "cozinha") renderCozinha();
+    if (aba === "cruzamento") renderCruz();
+    renderModal();
+  }
+
+  function renderAriane() {
+    var sel = $("produto");
+    if (!sel.options.length) {
+      var h = '<optgroup label="Por peso (kg)">';
+      PRODUTOS_PESO.forEach(function (p) { h += '<option value="' + esc(p) + '">' + esc(p) + '</option>'; });
+      h += '</optgroup><optgroup label="Por unidade (un)">';
+      PRODUTOS_UN.forEach(function (p) { h += '<option value="' + esc(p) + '">' + esc(p) + '</option>'; });
+      h += '</optgroup>';
+      sel.innerHTML = h;
+    }
+    sel.value = produto;
+    var un = unidadeDe(produto) === "un";
+    $("lancar-un").classList.toggle("oculto", !un);
+    $("lancar-peso").classList.toggle("oculto", un);
+    if (un) $("lancar-un").innerHTML = contadorHTML(qtdUn, "Quantidade (unidades inteiras)", "lancar");
+    var h2 = "";
+    itens.forEach(function (it) {
+      h2 += '<div class="card"><div class="nome">' + esc(it.produto) + '</div><div class="qtd">' + pedidoResumo(it) + '</div><div class="st">' +
+        (it.recebido === null ? "⏳ Aguardando a cozinha" : it.unidade === "un" ? "🔢 Já contado" : "⚖️ Já pesado") + '</div></div>';
+    });
+    $("lista-lancados").innerHTML = h2;
+  }
+
+  function renderCozinha() {
+    var h = "";
+    itens.forEach(function (it) {
+      var ativo = it.id === selId;
+      h += '<div class="card' + (ativo ? " sel" : "") + '"><button type="button" class="pick" data-sel="' + it.id + '">' +
+        '<div class="nome">' + (ativo ? "▶ " : "") + esc(it.produto) + '</div>' +
+        '<div style="font-size:20px">Pedido: ' + pedidoResumo(it) + '</div>' +
+        '<div class="st" style="font-size:20px">' + (it.recebido === null ? "⏳ Sem registro" : (it.unidade === "un" ? "Recebido: " : "Pesado: ") + recebidoResumo(it)) + '</div>' +
+        '</button>' + naCaixaHTML(it) + '</div>';
+    });
+    $("lista-cozinha").innerHTML = h;
+    var sel = selId === null ? null : achar(selId);
+    var reg = $("registro");
+    reg.classList.toggle("oculto", sel === null);
+    if (sel !== null) {
+      var un = sel.unidade === "un";
+      $("registro-un").classList.toggle("oculto", !un);
+      $("registro-peso").classList.toggle("oculto", un);
+      if (un) $("registro-un").innerHTML = contadorHTML(recUn, "Unidades recebidas de " + sel.produto, "receber");
+      else { $("registro-peso-rot").textContent = "Peso de " + sel.produto + " (gramas)"; $("peso-txt").value = pesoTxt; }
+      $("btn-registrar").textContent = un ? "🔢 Registrar quantidade" : "⚖️ Registrar peso";
+    }
+  }
+
+  function renderCruz() {
+    var h = "";
+    itens.forEach(function (it) {
+      var st = statusDe(it), d = diff(it);
+      var cls = st === "zero" ? " vermelho" : st === "divergente" ? " amarelo" : "";
+      var clic = st === "zero" || st === "divergente";
+      h += '<div class="cz' + cls + '"' + (clic ? ' role="button" tabindex="0" data-detalhe="' + it.id + '"' : '') + '>';
+      h += '<div class="topo">' + bolinhaHTML(st) + '<div class="nome">' + esc(it.produto) + '</div>' + (it.unidade === "un" ? '<span class="tag-un">un</span>' : '') + '</div>';
+      h += '<div class="dois"><div><div class="r">Pedido</div><div class="v">' + pedidoResumo(it) + '</div></div>' +
+        '<div><div class="r">' + (it.unidade === "un" ? "Recebido" : "Pesado") + '</div><div class="v">' + recebidoResumo(it) + '</div></div></div>';
+      if (st === "divergente" && d) {
+        h += '<div class="faixa-alerta amarelo"><span>⚠️ ' + fmtDiferenca(it, d) + '</span><span class="ver">Ver detalhe ›</span></div>';
+      } else if (st === "zero") {
+        h += '<div class="faixa-alerta vermelho"><span>✕ Nada recebido (0 ' + (it.unidade === "un" ? "un" : "g") + ')</span><span class="ver">Ver detalhe ›</span></div>';
+      } else if (st === "ok") {
+        h += '<div class="ok-linha"><div class="chip-ok">✓ Confere</div>' +
+          (d && d.v !== 0 ? '<span class="dif-neutra">Diferença: ' + fmtDiferenca(it, d) + '</span>' : '') + '</div>';
+      } else {
+        h += '<div class="pend">⏳ Aguardando a cozinha</div>';
+      }
+      h += naCaixaHTML(it) + '</div>';
+    });
+    $("lista-cruz").innerHTML = h;
+  }
+
+  function renderModal() {
+    var fundo = $("modal-fundo");
+    var it = modalId === null ? null : achar(modalId);
+    if (!it) { fundo.classList.add("oculto"); return; }
+    fundo.classList.remove("oculto");
+    var d = diff(it), un = it.unidade === "un", zero = statusDe(it) === "zero";
+    var cor = zero ? "vermelho" : "amarelo";
+    var titulo = (zero ? "Nada recebido" : "Recebido acima do pedido") + " · " + it.produto;
+    $("modal").setAttribute("aria-label", titulo);
+    $("modal-cab").className = "cab " + cor;
+    $("modal-cab").innerHTML = '<span>' + (zero ? "✕" : "⚠️") + '</span><span>' + esc(titulo) + '</span>';
+    var linhas = [
+      { r: un ? "Pedido (unidades)" : "Pedido arredondado", v: un ? it.pedido + " un" : fmtG(it.pedido) },
+      { r: un ? "Unidades recebidas" : "Peso exato", v: it.recebido === null ? "—" : un ? it.recebido + " un" : fmtG(it.recebido) },
+      { r: "Diferença", v: d === null ? "—" : un ? fmtDiffUn(d.v) : fmtDiffG(d.v) + " (" + fmtPct(d.pct) + ")", chip: true },
+      { r: un ? "Contado por" : "Pesado por", v: it.por === "" ? "—" : it.por },
+      { r: "Quando", v: it.em === "" ? "—" : it.em }
+    ];
+    var h = '<div class="exp">' + (zero ? "A cozinha registrou 0. Vermelho vence o amarelo." : "O recebido foi maior que o pedido arredondado.") + '</div>';
+    linhas.forEach(function (l) {
+      h += '<div class="l"><span class="r">' + esc(l.r) + '</span><span class="v' + (l.chip ? " chip " + cor : "") + '">' + esc(l.v) + '</span></div>';
+    });
+    h += '<label class="campo" style="margin-top:14px"><span>Observação</span><textarea rows="2" placeholder="Ex.: conferir com a cozinha" id="modal-nota">' + esc(it.nota) + '</textarea></label>';
+    h += '<div class="acoes"><button type="button" class="btn laranja grande" id="modal-fechar">Fechar</button></div>';
+    $("modal-corpo").innerHTML = h;
+  }
+  function fecharModal() { modalId = null; $("modal-fundo").classList.add("oculto"); }
+
+  // Eventos (delegação)
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("button, [data-detalhe], #modal-fundo");
+    if (!t) return;
+    if (t.hasAttribute("data-outra")) { var n = $("nota-outra"); n.textContent = "“" + t.getAttribute("data-outra") + "” é outra tela do app."; n.classList.remove("oculto"); return; }
+    if (t.id === "abrir-nutri") { tela = "nutrimaster"; $("nota-outra").classList.add("oculto"); render(); window.scrollTo(0, 0); return; }
+    if (t.id === "voltar-inicio") { tela = "inicio"; fecharModal(); aviso = ""; render(); window.scrollTo(0, 0); return; }
+    if (t.hasAttribute("data-aba")) { aba = t.getAttribute("data-aba"); aviso = ""; render(); return; }
+    if (t.id === "btn-lancar") { lancar(); return; }
+    if (t.id === "btn-registrar") { registrar(); return; }
+    if (t.hasAttribute("data-cont")) {
+      var passo = Number(t.getAttribute("data-passo"));
+      if (t.getAttribute("data-cont") === "lancar") qtdUn = Math.max(0, qtdUn + passo); else recUn = Math.max(0, recUn + passo);
+      render(); return;
+    }
+    if (t.hasAttribute("data-caixa")) {
+      var it = achar(Number(t.getAttribute("data-caixa"))); if (it) it.naCaixa = !it.naCaixa; render(); return;
+    }
+    if (t.hasAttribute("data-sel")) {
+      var s = achar(Number(t.getAttribute("data-sel")));
+      if (s) { selId = s.id; pesoTxt = s.unidade === "peso" && s.recebido !== null ? String(s.recebido) : ""; recUn = s.unidade === "un" ? (s.recebido !== null ? s.recebido : s.pedido) : 0; aviso = ""; }
+      render(); return;
+    }
+    if (t.hasAttribute("data-detalhe")) { modalId = Number(t.getAttribute("data-detalhe")); renderModal(); return; }
+    if (t.id === "modal-fechar") { fecharModal(); return; }
+    if (e.target.id === "modal-fundo") { fecharModal(); return; }
+  });
+  document.addEventListener("input", function (e) {
+    if (e.target.id === "qtd-kg") qtdKg = e.target.value;
+    if (e.target.id === "peso-txt") pesoTxt = e.target.value;
+    if (e.target.id === "modal-nota" && modalId !== null) { var it = achar(modalId); if (it) it.nota = e.target.value; }
+  });
+  document.addEventListener("change", function (e) { if (e.target.id === "produto") { produto = e.target.value; render(); } });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { fecharModal(); return; }
+    if (e.key === "Enter" && e.target.id === "qtd-kg") lancar();
+    if (e.key === "Enter" && e.target.id === "peso-txt") registrar();
+    if ((e.key === "Enter" || e.key === " ") && e.target.hasAttribute && e.target.hasAttribute("data-detalhe")) { e.preventDefault(); modalId = Number(e.target.getAttribute("data-detalhe")); renderModal(); }
+  });
+
+  function lancar() {
+    var un = unidadeDe(produto) === "un", pedido = 0;
+    if (un) { if (qtdUn <= 0) { aviso = "Escolha a quantidade em unidades."; render(); return; } pedido = qtdUn; }
+    else { var kg = parseNum(qtdKg); if (!isFinite(kg) || kg <= 0) { aviso = "Digite a quantidade em kg."; render(); return; } pedido = Math.round(kg * 1000); }
+    var id = itens.reduce(function (m, it) { return Math.max(m, it.id); }, 0) + 1;
+    var novo = { id: id, produto: produto, unidade: un ? "un" : "peso", pedido: pedido, recebido: null, por: "", em: "", nota: "", naCaixa: false };
+    itens.push(novo);
+    aviso = "✅ Pedido lançado: " + produto + " · " + pedidoResumo(novo);
+    if (selId === null) selId = novo.id;
+    render();
+  }
+
+  function registrar() {
+    if (selId === null) return;
+    var alvo = achar(selId); if (!alvo) return;
+    var valor = 0;
+    if (alvo.unidade === "un") { valor = recUn; }
+    else {
+      var g = parseNum(pesoTxt);
+      if (pesoTxt.trim() === "" || !isFinite(g) || g < 0) { aviso = "Digite o peso em gramas (0 se não veio nada)."; render(); return; }
+      valor = Math.round(g);
+    }
+    alvo.recebido = valor; alvo.por = "Cozinha (prévia)"; alvo.em = agora();
+    pesoTxt = "";
+    aviso = (alvo.unidade === "un" ? "🔢 Quantidade registrada: " : "⚖️ Peso registrado: ") + alvo.produto + " · " + (alvo.unidade === "un" ? valor + " un" : fmtG(valor));
+    var prox = null;
+    for (var i = 0; i < itens.length; i++) { if (itens[i].id !== selId && itens[i].recebido === null) { prox = itens[i]; break; } }
+    selId = prox ? prox.id : null;
+    recUn = prox && prox.unidade === "un" ? prox.pedido : 0;
+    render();
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
