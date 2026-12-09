@@ -157,6 +157,7 @@ function nav(){
   var tabs=[['inicio','🏠 Início'],['entrada','⬅️ Entrada'],['comprar','🛒 Comprar'],['saida','➡️ Saída']];
   if(S.secure||S.adm) tabs.push(['aparelhos','🔐 Aparelhos']);
   n.innerHTML = tabs.map(function(t){ return '<button class="pill'+(S.tela===t[0]?' on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>'; }).join('')+
+    (S.pedidosUrl?'<button class="pill" data-act="pedidos" id="navPed">📋 Pedidos dos clientes</button>':'')+
     (S.nm?'<button class="pill" data-act="nm" id="navNm">🥖 Pedidos NutriMaster</button>':'');
 }
 function render(){
