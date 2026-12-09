@@ -585,8 +585,6 @@
     if (t.hasAttribute("data-nota")) { var lj = t.getAttribute("data-nota"); notaEmitida[lj] = !notaEmitida[lj]; render(); return; }
     if (t.hasAttribute("data-rel-ver")) { relPop = { tipo: "itens", loja: t.getAttribute("data-rel-ver") }; renderRelPop(); return; }
     if (t.hasAttribute("data-rel-emitir")) { relPop = { tipo: "emitir", loja: t.getAttribute("data-rel-emitir") }; renderRelPop(); return; }
-    if (t.hasAttribute("data-rel-copiar")) { var lc = t.getAttribute("data-rel-copiar"); copiarTexto(lc === "todas" ? textoTodas() : textoLoja(lc), lc === "todas" ? "todas" : "loja:" + lc); return; }
-    if (t.hasAttribute("data-rel-copiar-emitir")) { var le = t.getAttribute("data-rel-copiar-emitir"); copiarTexto(textoEmitir(le), "emitir:" + le); return; }
     if (t.id === "rel-fechar") { fecharRelPop(); return; }
     if (t.id === "btn-lancar") { lancar(); return; }
     if (t.id === "btn-registrar") { registrar(); return; }
@@ -660,6 +658,7 @@
 
 
   // ===== RELATÓRIO LUCRA (09/12/2026) =====
+  // Sem botões de copiar (pedido da Ariane, 09/12/2026): o relatório e o "Vou emitir eu" são só para leitura.
   // Só para a Ariane. Nesta versão de teste a aba aparece para todos; no app real ela fica
   // escondida do tablet da cozinha (só admin, como o status de pagamento).
   var NF_LOJA = { Pituba: "NF-e 253 · 03/12/2026", Barra: "NF-e 252 · 03/12/2026" };
@@ -863,12 +862,10 @@
       else if (loja === "Pituba" && exemploRel) h += '<div class="rel-estado exemplo">EXEMPLO – valores simulados</div>';
       h += '<div class="rel-acoes">' +
         '<button type="button" class="btn contorno" data-rel-ver="' + esc(loja) + '">Ver itens</button>' +
-        '<button type="button" class="btn laranja" data-rel-copiar="' + esc(loja) + '">' + rotuloCopiar("loja:" + loja, "📋 Copiar texto") + '</button>' +
         '<button type="button" class="btn amarelo" data-rel-emitir="' + esc(loja) + '">🧾 Vou emitir eu</button>' +
         '</div></div>';
     });
     h += '</div>';
-    h += '<div class="rel-todas"><button type="button" class="btn laranja grande" data-rel-copiar="todas">' + rotuloCopiar("todas", "📋 Copiar relatório de todas as lojas") + '</button></div>';
     $("relatorio").innerHTML = h;
   }
 
@@ -897,8 +894,7 @@
       h += '</div>';
       var c = contagemRel(lista);
       h += '<div class="rel-resumo-pop">Resumo: ' + c.itens + ' itens · ' + c.reg + ' pesados/contados · ' + c.ok + ' confere · ' + resumoDivergencias(c) + '</div>';
-      h += '<div class="acoes rel-acoes-pop"><button type="button" class="btn laranja" data-rel-copiar="' + esc(loja) + '">' + rotuloCopiar("loja:" + loja, "📋 Copiar texto") + '</button>' +
-        '<button type="button" class="btn contorno" id="rel-fechar">Fechar</button></div>';
+      h += '<div class="acoes rel-acoes-pop"><button type="button" class="btn contorno" id="rel-fechar">Fechar</button></div>';
       corpo.innerHTML = h;
     } else {
       var t2 = "🧾 Vou emitir eu · " + loja;
@@ -915,8 +911,7 @@
           (e.aviso ? '<div class="seb-aviso">⚠ ' + esc(e.aviso) + '</div>' : '') + '</div>';
       });
       h2 += '<div class="lembrete">Depois de emitir, marque ✓ Emitida</div>';
-      h2 += '<div class="acoes rel-acoes-pop"><button type="button" class="btn laranja" data-rel-copiar-emitir="' + esc(loja) + '">' + rotuloCopiar("emitir:" + loja, "📋 Copiar lista do Sebrae") + '</button>' +
-        '<button type="button" class="btn contorno" id="rel-fechar">Fechar</button></div>';
+      h2 += '<div class="acoes rel-acoes-pop"><button type="button" class="btn contorno" id="rel-fechar">Fechar</button></div>';
       corpo.innerHTML = h2;
     }
   }

@@ -62,6 +62,8 @@ button{font-family:inherit;color:#000}
 input.txt{min-height:60px;font-size:22px;border:3px solid #000;border-radius:16px;padding:8px 14px;font-family:inherit;width:100%;max-width:520px}
 .lock{background:var(--rosa);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:18px}
 .hide{display:none!important}
+.nmBtn{display:flex;align-items:center;justify-content:center;gap:14px}
+.nmLogo{height:56px;width:auto;background:#fff;border-radius:12px;padding:4px 8px}
 .center{text-align:center}
 @media (max-width:600px){.grid{grid-template-columns:1fr 1fr}.item{font-size:20px}header h1{font-size:26px}.big{font-size:28px}}
 </style>
@@ -75,6 +77,8 @@ input.txt{min-height:60px;font-size:22px;border:3px solid #000;border-radius:16p
 (function(){
 var EXEC = window.GOOKI_EXEC || (window.APP_GOOKI_CONFIG && window.APP_GOOKI_CONFIG.exec) || '';
 var K = new URLSearchParams(location.search).get('k') || '';
+// Pedidos NutriMaster: só aparece com config.nutrimaster = true E a API v5 (hello.nm). Antes disso o app fica igual.
+var NM_ON = window.GOOKI_NM === true || !!(window.APP_GOOKI_CONFIG && window.APP_GOOKI_CONFIG.nutrimaster === true);
 var S = { secure:false, paired:false, pinSet:false, pinNext:null, pinMode:null, devs:null, novoCod:null, blkArm:null, perfil:null, pedidosUrl:'', itens:[], tela:'home', sel:null, q:1, entSel:null, filtro:'', last:null, undoUntil:0, undoTimer:null, msg:null };
 var $ = function(id){return document.getElementById(id)};
 var esc = function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
@@ -127,7 +131,7 @@ function start(){
     }, function(e){ S.tokTry=''; throw e; });
   }
   tryHello().then(function(r){
-    S.perfil=r.perfil; S.pedidosUrl=r.pedidosUrl||''; S.secure=!!r.secure; S.adm=!!r.adm; S.paired=!S.secure||!!r.paired;
+    S.perfil=r.perfil; S.pedidosUrl=r.pedidosUrl||''; S.nm=NM_ON && !!r.nm; S.secure=!!r.secure; S.adm=!!r.adm; S.paired=!S.secure||!!r.paired;
     if(!S.secure && FORCEPAIR){ S.paired=false; S.pre=true; } S.pinSet=!!r.pinSet;
     document.title = S.perfil==='ariane' ? 'App Gooki – Ariane' : 'App Gooki';
     if(!S.paired){ S.itens=[]; try{ localStorage.removeItem('ag_itens_'+K); }catch(e){} S.tela='pair'; render(); return; }
@@ -152,7 +156,8 @@ function nav(){
   n.style.display='flex';
   var tabs=[['inicio','🏠 Início'],['entrada','⬅️ Entrada'],['comprar','🛒 Comprar'],['saida','➡️ Saída']];
   if(S.secure||S.adm) tabs.push(['aparelhos','🔐 Aparelhos']);
-  n.innerHTML = tabs.map(function(t){ return '<button class="pill'+(S.tela===t[0]?' on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>'; }).join('');
+  n.innerHTML = tabs.map(function(t){ return '<button class="pill'+(S.tela===t[0]?' on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>'; }).join('')+
+    (S.nm?'<button class="pill" data-act="nm" id="navNm">🥖 Pedidos NutriMaster</button>':'');
 }
 function render(){
   nav();
@@ -177,7 +182,8 @@ function bannerHtml(){
 function homeHtml(){
   return '<div class="home"><h2>O que você vai fazer?</h2>'+
     '<button class="pill pri big" data-act="goSaida">⬇️ Baixar estoque</button>'+
-    '<button class="pill big" data-act="pedidos">📋 Pedidos dos clientes</button></div>'+ bannerHtml();
+    '<button class="pill big" data-act="pedidos">📋 Pedidos dos clientes</button>'+
+    (S.nm?'<button class="pill big nmBtn" data-act="nm" id="btnNm"><img src="nutrimaster-logo.png" alt="" class="nmLogo"> Pedidos NutriMaster</button>':'')+'</div>'+ bannerHtml();
 }
 function itemBtn(it, sel, act){
   return '<button class="item'+(sel?' sel':'')+'" data-act="'+act+'" data-id="'+esc(it.id)+'"><span>'+esc(it.nome)+'</span><span class="un">'+esc(unitOf(it))+'</span></button>';
@@ -374,6 +380,7 @@ document.addEventListener('click', function(ev){
   else if(a==='trocaPin'){ S.pinMode='change'; S.pinNext='aparelhos'; S.tela='pin'; render(); }
   else if(a==='goSaida'){ S.tela='saida'; S.sel=null; S.filtro=''; render(); }
   else if(a==='home'){ S.tela='home'; S.sel=null; render(); }
+  else if(a==='nm'){ location.href='nutrimaster.html?k='+encodeURIComponent(K); }
   else if(a==='pedidos'){ if(S.pedidosUrl) location.href=S.pedidosUrl; else toast('Link do painel de pedidos não configurado.'); }
   else if(a==='pick'){ var it=byId(id); S.sel=id; S.q=stepOf(it); if(S.msg&&!(Date.now()<S.undoUntil)) S.msg=null; render(); window.scrollTo(0,0); }
   else if(a==='menos'||a==='mais'){ var it2=byId(S.sel), st=stepOf(it2), cur=readQ('qtd')||0; cur = a==='mais'? cur+st : Math.max(0, cur-st); S.q=Math.round(cur*1000)/1000; $('qtd').value=fmt(S.q); }
