@@ -76,6 +76,14 @@
   .card .nome { font-size: 22px; font-weight: 800; }
   .card .qtd { font-size: 40px; font-weight: 800; }
   .card .st { font-size: 18px; color: var(--tinta2); }
+  /* Campo Loja (Pituba, Barra, Alphaville) */
+  .loja-chip { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 18px; font-weight: 800; border-radius: 9999px; padding: 6px 14px; background: var(--amarelo); color: var(--preto); white-space: nowrap; }
+  .cz .topo .col-nome { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+  .cz .topo .col-nome .nome { flex: none; }
+  .filtro-loja { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 18px; }
+  .filtro-loja .rot { font-size: 20px; font-weight: 700; }
+  .filtro-loja button { min-height: 56px; padding: 0 22px; border-radius: 9999px; border: 3px solid var(--borda-forte); background: transparent; color: var(--tinta); font-size: 20px; font-weight: 800; cursor: pointer; }
+  .filtro-loja button.ativo { border-color: var(--laranja); background: var(--laranja); color: var(--preto); }
   .card.sel { border: 3px solid var(--laranja); }
   .card button.pick { text-align: left; padding: 4px; border: none; background: transparent; color: var(--tinta); cursor: pointer; display: flex; flex-direction: column; gap: 6px; min-height: 100px; }
   .contador { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 260px; }
@@ -190,6 +198,7 @@
     <div id="aba-ariane" class="oculto">
       <h2 class="sec">Etapa 1 · Pedido arredondado</h2>
       <div class="form">
+        <label class="campo"><span>Loja *</span><select id="loja" required aria-required="true"></select></label>
         <label class="campo"><span>Produto</span><select id="produto"></select></label>
         <div id="lancar-un" class="oculto"></div>
         <label class="campo" id="lancar-peso"><span>Quantidade (kg)</span><input type="text" inputmode="decimal" id="qtd-kg" value="2"></label>
@@ -214,6 +223,7 @@
     <!-- CRUZAMENTO -->
     <div id="aba-cruzamento" class="oculto">
       <h2 class="sec">Cruzamento · pedido × recebido</h2>
+      <div class="filtro-loja" id="filtro-loja" role="group" aria-label="Filtrar por loja"></div>
       <div class="grade cruz" id="lista-cruz"></div>
       <div class="regra">
         Regra: o alerta amarelo aparece só quando o recebido é maior que o pedido, em itens por peso ou por unidade.
@@ -242,17 +252,34 @@
 
   function unidadeDe(p) { return PRODUTOS_UN.indexOf(p) >= 0 ? "un" : "peso"; }
 
-  var itens = [
-    { id: 1, produto: "Cookie", unidade: "peso", pedido: 2000, recebido: 1960, por: "Cozinha (exemplo)", em: "09/12 · 08:40", nota: "", naCaixa: true },
-    { id: 2, produto: "Pão multigrãos", unidade: "peso", pedido: 3000, recebido: 3100, por: "Cozinha (exemplo)", em: "09/12 · 08:45", nota: "", naCaixa: true },
-    { id: 3, produto: "Panetone", unidade: "un", pedido: 10, recebido: 10, por: "Cozinha (exemplo)", em: "09/12 · 08:50", nota: "", naCaixa: true },
-    { id: 4, produto: "Coxinha proteica", unidade: "un", pedido: 20, recebido: 21, por: "Cozinha (exemplo)", em: "09/12 · 08:55", nota: "", naCaixa: false },
-    { id: 5, produto: "Brownie de chocolate", unidade: "peso", pedido: 2000, recebido: null, por: "", em: "", nota: "", naCaixa: false },
-    { id: 6, produto: "Granola", unidade: "peso", pedido: 1000, recebido: 0, por: "Cozinha (exemplo)", em: "09/12 · 09:05", nota: "", naCaixa: false }
+  // Lojas NutriMaster confirmadas pela Ariane (09/12/2026), nesta ordem.
+  var LOJAS = ["Pituba", "Barra", "Alphaville"];
+
+  // Pedido Pituba: produtos e quantidades REAIS da NF-e 253 (Pituba, 03/12/2026).
+  // "BOLO RECHEADO DO DIA" da NF aparece aqui como "Fatia de bolo recheado" (item por unidade).
+  var PEDIDO_PITUBA_NF253 = [
+    { produto: "Pão francês", pedido: 14126 }, { produto: "Pão multigrãos", pedido: 15842 }, { produto: "Pão baguete", pedido: 1878 },
+    { produto: "Pão de hambúrguer", pedido: 1958 }, { produto: "Pão bisnaguinha", pedido: 2626 }, { produto: "Pão brioche", pedido: 1820 },
+    { produto: "Pastel de frango", pedido: 1150 }, { produto: "Cuca de banana", pedido: 2636 }, { produto: "Muffin", pedido: 1534 },
+    { produto: "Cookie", pedido: 1532 }, { produto: "Brownie de chocolate", pedido: 958 }, { produto: "Pizza de frango", pedido: 10 },
+    { produto: "Pizza vegana", pedido: 10 }, { produto: "Coxinha proteica", pedido: 25 }, { produto: "Fatia de bolo recheado", pedido: 24 }
   ];
+
+  var itens = [
+    { id: 1, produto: "Cookie", unidade: "peso", pedido: 2000, recebido: 1960, por: "Cozinha (exemplo)", em: "09/12 · 08:40", nota: "", naCaixa: true, loja: "Barra" },
+    { id: 2, produto: "Pão multigrãos", unidade: "peso", pedido: 3000, recebido: 3100, por: "Cozinha (exemplo)", em: "09/12 · 08:45", nota: "", naCaixa: true, loja: "Alphaville" },
+    { id: 3, produto: "Panetone", unidade: "un", pedido: 10, recebido: 10, por: "Cozinha (exemplo)", em: "09/12 · 08:50", nota: "", naCaixa: true, loja: "Barra" },
+    { id: 4, produto: "Coxinha proteica", unidade: "un", pedido: 20, recebido: 21, por: "Cozinha (exemplo)", em: "09/12 · 08:55", nota: "", naCaixa: false, loja: "Alphaville" },
+    { id: 5, produto: "Brownie de chocolate", unidade: "peso", pedido: 2000, recebido: null, por: "", em: "", nota: "", naCaixa: false, loja: "Barra" },
+    { id: 6, produto: "Pão caseiro", unidade: "peso", pedido: 1000, recebido: 0, por: "Cozinha (exemplo)", em: "09/12 · 09:05", nota: "", naCaixa: false, loja: "Alphaville" }
+  ];
+  PEDIDO_PITUBA_NF253.forEach(function (p, i) {
+    itens.push({ id: 7 + i, produto: p.produto, unidade: unidadeDe(p.produto), pedido: p.pedido, recebido: null, por: "", em: "", nota: "", naCaixa: false, loja: "Pituba" });
+  });
 
   var tela = "inicio", aba = "cruzamento", produto = "Cookie", qtdKg = "2", qtdUn = 10;
   var selId = 5, pesoTxt = "", recUn = 0, modalId = null, aviso = "";
+  var lojaSel = "Pituba", filtroLoja = "Todas";
 
   var nfG = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 });
   var nfKg = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 3 });
@@ -287,6 +314,8 @@
       '<button type="button" aria-label="Mais uma unidade" data-cont="' + nome + '" data-passo="1">+</button>' +
       '</div></div>';
   }
+  function lojaChipHTML(loja) { return '<span class="loja-chip">🏪 ' + esc(loja) + '</span>'; }
+
   function naCaixaHTML(it) {
     return '<button type="button" class="nacaixa' + (it.naCaixa ? " on" : "") + '" aria-pressed="' + it.naCaixa + '" data-caixa="' + it.id + '">' +
       (it.naCaixa ? "✓ Na caixa" : "📦 Na caixa") + '</button>';
@@ -317,20 +346,22 @@
     $("tela-nutri").classList.toggle("oculto", tela !== "nutrimaster");
     if (tela !== "nutrimaster") { fecharModal(); return; }
 
+    var filtrado = aba === "cruzamento" && filtroLoja !== "Todas";
+    var resumo = filtrado ? itens.filter(function (it) { return it.loja === filtroLoja; }) : itens;
     var c = { ok: 0, div: 0, zero: 0, pend: 0, caixa: 0 };
-    itens.forEach(function (it) {
+    resumo.forEach(function (it) {
       var s = statusDe(it);
       if (s === "ok") c.ok++; else if (s === "divergente") c.div++; else if (s === "zero") c.zero++; else c.pend++;
       if (it.naCaixa) c.caixa++;
     });
     rosca(c);
-    $("resumo-titulo").textContent = itens.length + (itens.length === 1 ? " item" : " itens") + " · " + (c.div + c.zero) + ((c.div + c.zero) === 1 ? " alerta" : " alertas");
+    $("resumo-titulo").textContent = resumo.length + (resumo.length === 1 ? " item" : " itens") + (filtrado ? " · " + filtroLoja : "") + " · " + (c.div + c.zero) + ((c.div + c.zero) === 1 ? " alerta" : " alertas");
     $("resumo-leg").innerHTML =
       '<span class="item"><span class="ponto" style="background:' + LARANJA_CLARO + ';border:2px solid #F58444"></span>' + c.ok + ' confere</span>' +
       '<span class="item"><span class="ponto" style="background:' + AMARELO + '"></span>' + c.div + ' acima do pedido</span>' +
       '<span class="item"><span class="ponto" style="background:' + ROSA + '"></span>' + c.zero + ' nada recebido</span>' +
       '<span class="item"><span class="ponto" style="background:var(--borda-forte)"></span>' + c.pend + ' aguardando</span>';
-    $("resumo-caixa").textContent = "📦 " + c.caixa + " de " + itens.length + " na caixa";
+    $("resumo-caixa").textContent = "📦 " + c.caixa + " de " + resumo.length + " na caixa";
 
     Array.prototype.forEach.call(document.querySelectorAll(".abas button"), function (b) { b.classList.toggle("ativo", b.getAttribute("data-aba") === aba); });
     ["ariane", "cozinha", "cruzamento"].forEach(function (a) { $("aba-" + a).classList.toggle("oculto", a !== aba); });
@@ -353,13 +384,18 @@
       sel.innerHTML = h;
     }
     sel.value = produto;
+    var ls = $("loja");
+    if (!ls.options.length) {
+      ls.innerHTML = LOJAS.map(function (l) { return '<option value="' + esc(l) + '">' + esc(l) + '</option>'; }).join("");
+    }
+    ls.value = lojaSel;
     var un = unidadeDe(produto) === "un";
     $("lancar-un").classList.toggle("oculto", !un);
     $("lancar-peso").classList.toggle("oculto", un);
     if (un) $("lancar-un").innerHTML = contadorHTML(qtdUn, "Quantidade (unidades inteiras)", "lancar");
     var h2 = "";
     itens.forEach(function (it) {
-      h2 += '<div class="card"><div class="nome">' + esc(it.produto) + '</div><div class="qtd">' + pedidoResumo(it) + '</div><div class="st">' +
+      h2 += '<div class="card">' + lojaChipHTML(it.loja) + '<div class="nome">' + esc(it.produto) + '</div><div class="qtd">' + pedidoResumo(it) + '</div><div class="st">' +
         (it.recebido === null ? "⏳ Aguardando a cozinha" : it.unidade === "un" ? "🔢 Já contado" : "⚖️ Já pesado") + '</div></div>';
     });
     $("lista-lancados").innerHTML = h2;
@@ -370,7 +406,7 @@
     itens.forEach(function (it) {
       var ativo = it.id === selId;
       h += '<div class="card' + (ativo ? " sel" : "") + '"><button type="button" class="pick" data-sel="' + it.id + '">' +
-        '<div class="nome">' + (ativo ? "▶ " : "") + esc(it.produto) + '</div>' +
+        lojaChipHTML(it.loja) + '<div class="nome">' + (ativo ? "▶ " : "") + esc(it.produto) + '</div>' +
         '<div style="font-size:20px">Pedido: ' + pedidoResumo(it) + '</div>' +
         '<div class="st" style="font-size:20px">' + (it.recebido === null ? "⏳ Sem registro" : (it.unidade === "un" ? "Recebido: " : "Pesado: ") + recebidoResumo(it)) + '</div>' +
         '</button>' + naCaixaHTML(it) + '</div>';
@@ -390,13 +426,19 @@
   }
 
   function renderCruz() {
+    var f = '<span class="rot">Loja:</span>';
+    ["Todas"].concat(LOJAS).forEach(function (l) {
+      var n = l === "Todas" ? itens.length : itens.filter(function (it) { return it.loja === l; }).length;
+      f += '<button type="button" data-filtro="' + esc(l) + '" aria-pressed="' + (filtroLoja === l) + '" class="' + (filtroLoja === l ? "ativo" : "") + '">' + esc(l) + ' · ' + n + '</button>';
+    });
+    $("filtro-loja").innerHTML = f;
     var h = "";
-    itens.forEach(function (it) {
+    itens.filter(function (it) { return filtroLoja === "Todas" || it.loja === filtroLoja; }).forEach(function (it) {
       var st = statusDe(it), d = diff(it);
       var cls = st === "zero" ? " vermelho" : st === "divergente" ? " amarelo" : "";
       var clic = st === "zero" || st === "divergente";
       h += '<div class="cz' + cls + '"' + (clic ? ' role="button" tabindex="0" data-detalhe="' + it.id + '"' : '') + '>';
-      h += '<div class="topo">' + bolinhaHTML(st) + '<div class="nome">' + esc(it.produto) + '</div>' + (it.unidade === "un" ? '<span class="tag-un">un</span>' : '') + '</div>';
+      h += '<div class="topo">' + bolinhaHTML(st) + '<div class="col-nome">' + lojaChipHTML(it.loja) + '<div class="nome">' + esc(it.produto) + '</div></div>' + (it.unidade === "un" ? '<span class="tag-un">un</span>' : '') + '</div>';
       h += '<div class="dois"><div><div class="r">Pedido</div><div class="v">' + pedidoResumo(it) + '</div></div>' +
         '<div><div class="r">' + (it.unidade === "un" ? "Recebido" : "Pesado") + '</div><div class="v">' + recebidoResumo(it) + '</div></div></div>';
       if (st === "divergente" && d) {
@@ -426,6 +468,7 @@
     $("modal-cab").className = "cab " + cor;
     $("modal-cab").innerHTML = '<span>' + (zero ? "✕" : "⚠️") + '</span><span>' + esc(titulo) + '</span>';
     var linhas = [
+      { r: "Loja", v: it.loja },
       { r: un ? "Pedido (unidades)" : "Pedido arredondado", v: un ? it.pedido + " un" : fmtG(it.pedido) },
       { r: un ? "Unidades recebidas" : "Peso exato", v: it.recebido === null ? "—" : un ? it.recebido + " un" : fmtG(it.recebido) },
       { r: "Diferença", v: d === null ? "—" : un ? fmtDiffUn(d.v) : fmtDiffG(d.v) + " (" + fmtPct(d.pct) + ")", chip: true },
@@ -457,6 +500,7 @@
       if (t.getAttribute("data-cont") === "lancar") qtdUn = Math.max(0, qtdUn + passo); else recUn = Math.max(0, recUn + passo);
       render(); return;
     }
+    if (t.hasAttribute("data-filtro")) { filtroLoja = t.getAttribute("data-filtro"); render(); return; }
     if (t.hasAttribute("data-caixa")) {
       var it = achar(Number(t.getAttribute("data-caixa"))); if (it) it.naCaixa = !it.naCaixa; render(); return;
     }
@@ -474,7 +518,10 @@
     if (e.target.id === "peso-txt") pesoTxt = e.target.value;
     if (e.target.id === "modal-nota" && modalId !== null) { var it = achar(modalId); if (it) it.nota = e.target.value; }
   });
-  document.addEventListener("change", function (e) { if (e.target.id === "produto") { produto = e.target.value; render(); } });
+  document.addEventListener("change", function (e) {
+    if (e.target.id === "produto") { produto = e.target.value; render(); }
+    if (e.target.id === "loja") { lojaSel = e.target.value; }
+  });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") { fecharModal(); return; }
     if (e.key === "Enter" && e.target.id === "qtd-kg") lancar();
@@ -483,13 +530,14 @@
   });
 
   function lancar() {
+    if (LOJAS.indexOf(lojaSel) < 0) { aviso = "Escolha a loja."; render(); return; }
     var un = unidadeDe(produto) === "un", pedido = 0;
     if (un) { if (qtdUn <= 0) { aviso = "Escolha a quantidade em unidades."; render(); return; } pedido = qtdUn; }
     else { var kg = parseNum(qtdKg); if (!isFinite(kg) || kg <= 0) { aviso = "Digite a quantidade em kg."; render(); return; } pedido = Math.round(kg * 1000); }
     var id = itens.reduce(function (m, it) { return Math.max(m, it.id); }, 0) + 1;
-    var novo = { id: id, produto: produto, unidade: un ? "un" : "peso", pedido: pedido, recebido: null, por: "", em: "", nota: "", naCaixa: false };
+    var novo = { id: id, produto: produto, unidade: un ? "un" : "peso", pedido: pedido, recebido: null, por: "", em: "", nota: "", naCaixa: false, loja: lojaSel };
     itens.push(novo);
-    aviso = "✅ Pedido lançado: " + produto + " · " + pedidoResumo(novo);
+    aviso = "✅ Pedido lançado: " + lojaSel + " · " + produto + " · " + pedidoResumo(novo);
     if (selId === null) selId = novo.id;
     render();
   }
