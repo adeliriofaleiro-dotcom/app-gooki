@@ -76,7 +76,7 @@
   .card .nome { font-size: 22px; font-weight: 800; }
   .card .qtd { font-size: 40px; font-weight: 800; }
   .card .st { font-size: 18px; color: var(--tinta2); }
-  /* Campo Loja (Pituba, Barra, Alphaville) */
+  /* Campo Loja (Pituba, Barra) */
   .loja-chip { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 18px; font-weight: 800; border-radius: 9999px; padding: 6px 14px; background: var(--amarelo); color: var(--preto); white-space: nowrap; }
   .cz .topo .col-nome { flex: 1; display: flex; flex-direction: column; gap: 6px; }
   .cz .topo .col-nome .nome { flex: none; }
@@ -132,6 +132,67 @@
   .modal .l .v.chip.vermelho { background: var(--rosa); color: var(--branco); }
   .modal textarea { border-radius: 16px; border: 2px solid var(--borda-forte); background: var(--papel); color: var(--tinta); font-size: 20px; padding: 14px; resize: vertical; width: 100%; }
   .modal .acoes { display: flex; justify-content: flex-end; margin-top: 16px; }
+  /* Relatório Lucra (só Ariane) */
+  .btn.contorno { background: transparent; color: var(--tinta); border: 3px solid var(--borda-forte); }
+  .btn.amarelo { background: var(--amarelo); color: var(--preto); }
+  .rel-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 24px 0 6px; }
+  .rel-sub { font-size: 18px; color: var(--tinta2); margin-bottom: 16px; }
+  .exemplo-toggle { background: transparent; color: var(--tinta); border: 3px dashed var(--borda-forte); font-size: 18px; }
+  .exemplo-toggle.on { background: var(--amarelo); color: var(--preto); border-style: solid; border-color: var(--amarelo); }
+  .exemplo-faixa { display: inline-block; align-self: flex-start; background: var(--amarelo); color: var(--preto); border-radius: 9999px; padding: 8px 18px; font-size: 18px; font-weight: 800; margin-bottom: 14px; }
+  .rel-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+  .rel-card { padding: 20px; border-radius: 24px; border: 2px solid var(--borda); background: var(--papel2); display: flex; flex-direction: column; gap: 14px; }
+  .rel-card.nao-emitida { border: 4px solid var(--rosa); }
+  .rel-cab { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .rel-loja { font-size: 28px; font-weight: 800; }
+  .rel-nf { font-size: 18px; color: var(--tinta2); font-weight: 600; }
+  .nota-status { min-height: 56px; padding: 0 18px; border-radius: 9999px; font-size: 18px; font-weight: 800; cursor: pointer; border: 3px solid transparent; }
+  .nota-status.nao { background: var(--rosa); color: var(--branco); border-color: var(--rosa); }
+  .nota-status.emitida { background: var(--laranja-claro); color: var(--preto); border-color: var(--laranja); }
+  .rel-meio { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .rel-cont { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; flex: 1; min-width: 200px; }
+  .rc { border-radius: 14px; padding: 8px 6px; background: var(--neutro); text-align: center; display: flex; flex-direction: column; }
+  .rc b { font-size: 26px; font-weight: 800; }
+  .rc span { font-size: 18px; font-weight: 600; }
+  .rc b, .rc span { overflow-wrap: anywhere; hyphens: manual; }
+  .rc span { line-height: 1.15; }
+  .rc.ok { background: var(--laranja-claro); color: var(--preto); }
+  .rc.amarelo { background: var(--amarelo); color: var(--preto); }
+  .rc.rosa { background: var(--rosa); color: var(--branco); }
+  .rel-estado { align-self: flex-start; border-radius: 9999px; padding: 6px 16px; font-size: 18px; font-weight: 700; background: var(--neutro); color: var(--tinta2); }
+  .rel-estado.exemplo { background: var(--amarelo); color: var(--preto); }
+  .rel-acoes { display: flex; gap: 10px; flex-wrap: wrap; }
+  .rel-acoes .btn { flex: 1 1 150px; font-size: 18px; padding: 0 14px; }
+  .rel-todas { display: flex; justify-content: center; margin-top: 20px; }
+  .modal .cab.laranja { background: var(--laranja); color: var(--preto); }
+  .rel-nf-cab { font-size: 18px; font-weight: 700; margin-left: auto; }
+  #rel-modal { max-width: 680px; }
+  .rel-lin { display: grid; grid-template-columns: 2fr 1.1fr 1.1fr 1.8fr; gap: 8px; padding: 10px 8px; border-bottom: 1px solid var(--borda); font-size: 18px; align-items: center; }
+  .rel-lin.cab-l { font-weight: 700; color: var(--tinta2); }
+  .rel-lin .p { font-weight: 800; }
+  .rel-lin.amarelo { background: var(--amarelo); color: var(--preto); border-radius: 12px; }
+  .rel-lin.rosa { background: var(--rosa); color: var(--branco); border-radius: 12px; }
+  .rel-lin .d { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .marca { border-radius: 9999px; padding: 2px 10px; font-size: 18px; font-weight: 800; white-space: nowrap; }
+  .marca.amarelo { background: var(--amarelo); color: var(--preto); }
+  .marca.rosa { background: var(--rosa); color: var(--branco); }
+  .rel-lin.amarelo .marca.amarelo { background: rgba(255,255,255,.55); }
+  .rel-lin.rosa .marca.rosa { background: rgba(255,255,255,.25); color: var(--branco); }
+  .marca.ok { background: var(--laranja-claro); color: var(--preto); }
+  .marca.pend { background: var(--neutro); color: var(--tinta2); }
+  .rel-resumo-pop { font-size: 18px; font-weight: 700; margin-top: 12px; }
+  .rel-acoes-pop { gap: 10px; flex-wrap: wrap; }
+  .seb-lin { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; padding: 10px 0; border-bottom: 1px solid var(--borda); font-size: 18px; align-items: center; }
+  .seb-nome { font-weight: 800; }
+  .seb-qtd { font-weight: 800; font-size: 22px; white-space: nowrap; }
+  .seb-qtd small, .seb-nome small { font-size: 18px; font-weight: 600; color: var(--tinta2); }
+  .seb-aviso { grid-column: 1 / -1; font-size: 18px; font-weight: 700; }
+  .lembrete { margin-top: 14px; padding: 12px 16px; border-radius: 16px; background: var(--laranja-claro); color: var(--preto); font-size: 20px; font-weight: 800; text-align: center; }
+  @media (max-width: 480px) {
+    .rel-lin { grid-template-columns: 1.35fr 1fr 1fr 1.25fr; gap: 6px; padding: 10px 4px; }
+    .marca { padding: 2px 8px; }
+    .rel-grade { grid-template-columns: 1fr; }
+  }
   .oculto { display: none !important; }
   @media (max-width: 480px) {
     .titulo { font-size: 26px; }
@@ -177,7 +238,7 @@
   </div>
 
   <div class="wrap">
-    <div class="resumo">
+    <div class="resumo" id="resumo-cruz">
       <svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Resumo do cruzamento" id="rosca"></svg>
       <div class="txt">
         <div class="grande" id="resumo-titulo"></div>
@@ -190,6 +251,8 @@
       <button type="button" data-aba="ariane">1️⃣ Ariane – lançar</button>
       <button type="button" data-aba="cozinha">2️⃣ Cozinha – pesar / contar</button>
       <button type="button" data-aba="cruzamento"><span class="logo" style="height:36px"><img src="nutrimaster-logo.png" alt="Logo NutriMaster"></span><span>Cruzamento</span></button>
+      <!-- Relatório Lucra: só a Ariane. No app real esta aba fica escondida do tablet da cozinha (só admin, como o status de pagamento). -->
+      <button type="button" data-aba="relatorio">📄 Relatório Lucra</button>
     </div>
 
     <div class="aviso oculto" id="aviso"></div>
@@ -231,6 +294,19 @@
         Item ainda sem registro fica neutro, aguardando. Toque num item amarelo ou vermelho para ver o detalhe.
       </div>
     </div>
+
+    <!-- RELATÓRIO LUCRA (só Ariane; no app real, escondido do tablet da cozinha) -->
+    <div id="aba-relatorio" class="oculto">
+      <div id="relatorio"></div>
+    </div>
+  </div>
+</div>
+
+<!-- POP-UP RELATÓRIO -->
+<div class="modal-fundo oculto" id="rel-fundo">
+  <div class="modal" role="dialog" aria-modal="true" id="rel-modal">
+    <div class="cab" id="rel-cab"></div>
+    <div class="corpo" id="rel-corpo"></div>
   </div>
 </div>
 
@@ -253,7 +329,7 @@
   function unidadeDe(p) { return PRODUTOS_UN.indexOf(p) >= 0 ? "un" : "peso"; }
 
   // Lojas NutriMaster confirmadas pela Ariane (09/12/2026), nesta ordem.
-  var LOJAS = ["Pituba", "Barra", "Alphaville"];
+  var LOJAS = ["Pituba", "Barra"]; // Alphaville retirado pela Ariane (09/12/2026)
 
   // Pedido Pituba: produtos e quantidades REAIS da NF-e 253 (Pituba, 03/12/2026).
   // "BOLO RECHEADO DO DIA" da NF aparece aqui como "Fatia de bolo recheado" (item por unidade).
@@ -275,17 +351,6 @@
     { produto: "Fatia de bolo recheado", pedido: 24 }
   ];
 
-  // Pedido Alphaville: produtos e quantidades REAIS da NF-e 256 (Alphaville, 08/12/2026, saída 09/12/2026).
-  // Pão caseiro (5 UN de 500 g) e Tostex (10 UN) saíram na NF em UN; pela regra da Ariane seriam por peso.
-  var PEDIDO_ALPHAVILLE_NF256 = [
-    { produto: "Pão francês", pedido: 4928 }, { produto: "Pão multigrãos", pedido: 5984 }, { produto: "Pão baguete", pedido: 3972 },
-    { produto: "Pão de hambúrguer", pedido: 4164 }, { produto: "Pão bisnaguinha", pedido: 3660 }, { produto: "Pão brioche", pedido: 3278 },
-    { produto: "Pão caseiro", pedido: 5, unidade: "un" }, { produto: "Tostex", pedido: 10, unidade: "un" }, { produto: "Pastel de frango", pedido: 2074 },
-    { produto: "Cuca de banana", pedido: 3888 }, { produto: "Muffin", pedido: 2936 }, { produto: "Cookie", pedido: 1998 },
-    { produto: "Brownie de chocolate", pedido: 1348 }, { produto: "Coxinha proteica", pedido: 80 }, { produto: "Fatia de bolo recheado", pedido: 24 },
-    { produto: "Panetone", pedido: 3 }, { produto: "Chocotone", pedido: 3 }
-  ];
-
   function itensDaLoja(lista, loja, inicio) {
     return lista.map(function (p, i) {
       return { id: inicio + i, produto: p.produto, unidade: p.unidade || unidadeDe(p.produto), pedido: p.pedido, recebido: null, por: "", em: "", nota: "", naCaixa: false, loja: loja };
@@ -294,8 +359,7 @@
 
   // Só pedidos reais (sem exemplos inventados). Todos aguardando a cozinha.
   var itens = itensDaLoja(PEDIDO_PITUBA_NF253, "Pituba", 1)
-    .concat(itensDaLoja(PEDIDO_BARRA_NF252, "Barra", 101))
-    .concat(itensDaLoja(PEDIDO_ALPHAVILLE_NF256, "Alphaville", 201));
+    .concat(itensDaLoja(PEDIDO_BARRA_NF252, "Barra", 101));
 
   var tela = "inicio", aba = "cruzamento", produto = "Cookie", qtdKg = "2", qtdUn = 10;
   var selId = null, pesoTxt = "", recUn = 0, modalId = null, aviso = "";
@@ -384,13 +448,16 @@
     $("resumo-caixa").textContent = "📦 " + c.caixa + " de " + resumo.length + " na caixa";
 
     Array.prototype.forEach.call(document.querySelectorAll(".abas button"), function (b) { b.classList.toggle("ativo", b.getAttribute("data-aba") === aba); });
-    ["ariane", "cozinha", "cruzamento"].forEach(function (a) { $("aba-" + a).classList.toggle("oculto", a !== aba); });
+    ["ariane", "cozinha", "cruzamento", "relatorio"].forEach(function (a) { $("aba-" + a).classList.toggle("oculto", a !== aba); });
+    $("resumo-cruz").classList.toggle("oculto", aba === "relatorio");
     var av = $("aviso"); av.textContent = aviso; av.classList.toggle("oculto", aviso === "");
 
     if (aba === "ariane") renderAriane();
     if (aba === "cozinha") renderCozinha();
     if (aba === "cruzamento") renderCruz();
+    if (aba === "relatorio") renderRelatorio();
     renderModal();
+    renderRelPop();
   }
 
   function renderAriane() {
@@ -512,7 +579,14 @@
     if (t.hasAttribute("data-outra")) { var n = $("nota-outra"); n.textContent = "“" + t.getAttribute("data-outra") + "” é outra tela do app."; n.classList.remove("oculto"); return; }
     if (t.id === "abrir-nutri") { tela = "nutrimaster"; $("nota-outra").classList.add("oculto"); render(); window.scrollTo(0, 0); return; }
     if (t.id === "voltar-inicio") { tela = "inicio"; fecharModal(); aviso = ""; render(); window.scrollTo(0, 0); return; }
-    if (t.hasAttribute("data-aba")) { aba = t.getAttribute("data-aba"); aviso = ""; render(); return; }
+    if (t.hasAttribute("data-aba")) { aba = t.getAttribute("data-aba"); aviso = ""; fecharRelPop(); render(); return; }
+    if (t.hasAttribute("data-exemplo")) { exemploRel = !exemploRel; render(); return; }
+    if (t.hasAttribute("data-nota")) { var lj = t.getAttribute("data-nota"); notaEmitida[lj] = !notaEmitida[lj]; render(); return; }
+    if (t.hasAttribute("data-rel-ver")) { relPop = { tipo: "itens", loja: t.getAttribute("data-rel-ver") }; renderRelPop(); return; }
+    if (t.hasAttribute("data-rel-emitir")) { relPop = { tipo: "emitir", loja: t.getAttribute("data-rel-emitir") }; renderRelPop(); return; }
+    if (t.hasAttribute("data-rel-copiar")) { var lc = t.getAttribute("data-rel-copiar"); copiarTexto(lc === "todas" ? textoTodas() : textoLoja(lc), lc === "todas" ? "todas" : "loja:" + lc); return; }
+    if (t.hasAttribute("data-rel-copiar-emitir")) { var le = t.getAttribute("data-rel-copiar-emitir"); copiarTexto(textoEmitir(le), "emitir:" + le); return; }
+    if (t.id === "rel-fechar") { fecharRelPop(); return; }
     if (t.id === "btn-lancar") { lancar(); return; }
     if (t.id === "btn-registrar") { registrar(); return; }
     if (t.hasAttribute("data-cont")) {
@@ -532,6 +606,7 @@
     if (t.hasAttribute("data-detalhe")) { modalId = Number(t.getAttribute("data-detalhe")); renderModal(); return; }
     if (t.id === "modal-fechar") { fecharModal(); return; }
     if (e.target.id === "modal-fundo") { fecharModal(); return; }
+    if (e.target.id === "rel-fundo") { fecharRelPop(); return; }
   });
   document.addEventListener("input", function (e) {
     if (e.target.id === "qtd-kg") qtdKg = e.target.value;
@@ -543,7 +618,7 @@
     if (e.target.id === "loja") { lojaSel = e.target.value; }
   });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") { fecharModal(); return; }
+    if (e.key === "Escape") { fecharModal(); fecharRelPop(); return; }
     if (e.key === "Enter" && e.target.id === "qtd-kg") lancar();
     if (e.key === "Enter" && e.target.id === "peso-txt") registrar();
     if ((e.key === "Enter" || e.key === " ") && e.target.hasAttribute && e.target.hasAttribute("data-detalhe")) { e.preventDefault(); modalId = Number(e.target.getAttribute("data-detalhe")); renderModal(); }
@@ -581,6 +656,270 @@
     recUn = prox && prox.unidade === "un" ? prox.pedido : 0;
     render();
   }
+
+
+  // ===== RELATÓRIO LUCRA (09/12/2026) =====
+  // Só para a Ariane. Nesta versão de teste a aba aparece para todos; no app real ela fica
+  // escondida do tablet da cozinha (só admin, como o status de pagamento).
+  var NF_LOJA = { Pituba: "NF-e 253 · 03/12/2026", Barra: "NF-e 252 · 03/12/2026" };
+  // Nomes e unidades como estão cadastrados no Emissor NF-e Sebrae (tirados dos XMLs das NF-e 252, 253 e 256).
+  var SEBRAE = {
+    "Pão francês": { nome: "PAO FRANCES SG GOOKI KG", un: "KG" },
+    "Pão multigrãos": { nome: "PAO MULTGIGRAOS SG GOOKI KG", un: "KG" },
+    "Pão baguete": { nome: "PAO BAGUETE SG GOOKI KG", un: "KG" },
+    "Pão de hambúrguer": { nome: "PAO HAMBURGUER SG GOOKI", un: "KG" },
+    "Pão bisnaguinha": { nome: "PAO BISNAGUINHA SG GOOKI KG", un: "KG" },
+    "Pão brioche": { nome: "PAO BRIOCHE SG GOOKI KG", un: "KG" },
+    "Pão caseiro": { nome: "PAO CASEIRO S/ GLUTEN GOOKI 500G", un: "UN" },
+    "Pastel de frango": { nome: "PASTEL DE FRANGO SEM GLUTEN GOOKI", un: "KG" },
+    "Cuca de banana": { nome: "CUCA BANANA SEM GLUTEN SEM GLUTEN GOOKI KG", un: "KG" },
+    "Muffin": { nome: "MUFFIN S GLUTEN GOOKI", un: "KG" },
+    "Cookie": { nome: "COOKIE SEM GLUTEN GOOKI KG", un: "KG" },
+    "Brownie de chocolate": { nome: "BROWNIE CHOCOLATE SEM GLUTEN GOOKI KG", un: "KG" },
+    "Tostex": { nome: "TOSTEX GOOKI UND", un: "UN" },
+    "Pizza": { nome: "Pizza", un: "KG" },
+    "Panetone": { nome: "PANETONE DE FRUTAS GOOKI C ACUCAR DE MACA 120G", un: "UN" },
+    "Chocotone": { nome: "CHOCOTONE GOOKI C ACUCAR DE MACA 120G", un: "UN" },
+    "Coxinha proteica": { nome: "COXINHA PROTEICA GOOKI UND", un: "UN" },
+    "Pizza de frango": { nome: "PIZZA DE FRANGO GOOki 120G", un: "UN" },
+    "Pizza vegana": { nome: "PIZZA VEG GOOKI 110G", un: "UN" },
+    "Fatia de bolo recheado": { nome: "BOLO RECHEADO DO DIA GOOKI UND", un: "UN" }
+  };
+  // EXEMPLO – valores simulados (só no relatório, nunca gravados na cozinha). Pituba: ids 1..15.
+  var EXEMPLO_PITUBA = { 1: 14080, 2: 15950, 3: 1878, 4: 1940, 5: 2626, 6: 1800, 7: 1150, 8: 2600, 9: 1534, 10: 1510, 11: 0, 12: 10, 13: 9, 14: 25, 15: 24 };
+
+  var notaEmitida = { Pituba: false, Barra: false };
+  var exemploRel = false;
+  var relPop = null; // { tipo: "itens" | "emitir", loja }
+  var copiadoRel = "";
+  var timerCopiado = null;
+
+  function dataHoje() { var d = new Date(); function p(n) { return String(n).padStart(2, "0"); } return p(d.getDate()) + "/" + p(d.getMonth() + 1) + "/" + d.getFullYear(); }
+  function ehExemplo(it) { return exemploRel && it.loja === "Pituba" && Object.prototype.hasOwnProperty.call(EXEMPLO_PITUBA, it.id); }
+  function recebidoRel(it) { if (ehExemplo(it)) return EXEMPLO_PITUBA[it.id]; return it.recebido; }
+  function statusRel(it) {
+    var r = recebidoRel(it);
+    if (r === null) return "pendente";
+    if (r === 0 && it.pedido > 0) return "zero";
+    return r - it.pedido > 0 ? "divergente" : "ok";
+  }
+  function itensLoja(loja) { return itens.filter(function (it) { return it.loja === loja; }); }
+  function contagemRel(lista) {
+    var c = { itens: lista.length, reg: 0, ok: 0, div: 0, zero: 0, pend: 0 };
+    lista.forEach(function (it) {
+      var s = statusRel(it);
+      if (s === "ok") c.ok++; else if (s === "divergente") c.div++; else if (s === "zero") c.zero++; else c.pend++;
+      if (s !== "pendente") c.reg++;
+    });
+    return c;
+  }
+  function fmtPedidoRel(it) { return it.unidade === "un" ? it.pedido + " un" : nfKg3.format(it.pedido / 1000) + " kg"; }
+  function fmtRecebidoRel(it) {
+    var r = recebidoRel(it);
+    if (r === null) return "aguardando";
+    return it.unidade === "un" ? r + " un" : nfKg3.format(r / 1000) + " kg";
+  }
+  function fmtDifRel(it) {
+    var r = recebidoRel(it);
+    if (r === null) return "";
+    var d = r - it.pedido;
+    if (d === 0) return "0 " + (it.unidade === "un" ? "un" : "g");
+    return it.unidade === "un" ? fmtDiffUn(d) : fmtDiffG(d);
+  }
+  function resumoDivergencias(c) {
+    var partes = [];
+    partes.push(c.div + " acima do pedido");
+    partes.push(c.zero + (c.zero === 1 ? " zerado" : " zerados"));
+    partes.push(c.pend + " aguardando");
+    return partes.join(" · ");
+  }
+  function cabecalhoRel(loja) {
+    var t = "📄 Relatório Lucra – " + loja + " – " + dataHoje();
+    if (NF_LOJA[loja]) t += "\n" + NF_LOJA[loja];
+    if (loja === "Pituba" && exemploRel) t += "\nEXEMPLO – valores simulados";
+    return t;
+  }
+  function linhaTextoRel(it) {
+    var l = it.produto + " – pedido " + fmtPedidoRel(it) + " – recebido " + fmtRecebidoRel(it);
+    var dif = fmtDifRel(it);
+    if (dif !== "" && recebidoRel(it) !== it.pedido) l += " (" + dif + ")";
+    var s = statusRel(it);
+    if (s === "divergente") l += " ⚠ acima do pedido";
+    if (s === "zero") l += " ✕ nada recebido";
+    return l;
+  }
+  function textoLoja(loja) {
+    var lista = itensLoja(loja), c = contagemRel(lista);
+    var t = cabecalhoRel(loja) + "\n";
+    lista.forEach(function (it) { t += linhaTextoRel(it) + "\n"; });
+    t += "Resumo: " + c.itens + " itens · " + c.reg + " pesados/contados · " + c.ok + " confere · " + resumoDivergencias(c) + "\n";
+    t += "Nota: " + (notaEmitida[loja] ? "✓ emitida" : "⚠ não emitida");
+    return t;
+  }
+  function textoTodas() {
+    return LOJAS.map(textoLoja).join("\n\n");
+  }
+
+  // Sebrae: unidade conforme o cadastro do emissor. KG com 3 casas; UN inteiro.
+  function sebraeDe(it) {
+    var s = SEBRAE[it.produto];
+    if (s) return s;
+    return { nome: it.produto, un: it.unidade === "un" ? "UN" : "KG", semMapa: true };
+  }
+  var nfKg3 = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+  function qtdSebrae(it) {
+    var s = sebraeDe(it);
+    var base = recebidoRel(it);
+    var usadoPedido = base === null;
+    if (usadoPedido) base = it.pedido;
+    var aviso = "";
+    var valor;
+    if (s.un === "KG") {
+      if (it.unidade === "un") { aviso = "item lançado em un; confira o kg no Sebrae"; valor = null; }
+      else valor = nfKg3.format(base / 1000);
+    } else {
+      if (it.unidade === "peso") { aviso = "item lançado em peso; confira as unidades no Sebrae"; valor = null; }
+      else valor = String(base);
+    }
+    return { sebrae: s, valor: valor, usadoPedido: usadoPedido, aviso: aviso, bruto: base };
+  }
+  function textoEmitir(loja) {
+    var lista = itensLoja(loja);
+    var t = "🧾 Vou emitir eu – " + loja + " – " + dataHoje() + (NF_LOJA[loja] ? "\n" + NF_LOJA[loja] : "");
+    if (loja === "Pituba" && exemploRel) t += "\nEXEMPLO – valores simulados";
+    t += "\n";
+    lista.forEach(function (q) {
+      var e = qtdSebrae(q);
+      t += e.sebrae.nome + " – " + (e.valor === null ? (q.unidade === "un" ? e.bruto + " un" : fmtKg(e.bruto)) : e.valor + " " + e.sebrae.un) +
+        (e.usadoPedido ? " (pedido)" : "") + (e.aviso ? " ⚠ " + e.aviso : "") + "\n";
+    });
+    t += "Depois de emitir, marque ✓ Emitida";
+    return t;
+  }
+
+  function copiarTexto(texto, chave) {
+    function ok() { copiadoRel = chave; render(); clearTimeout(timerCopiado); timerCopiado = setTimeout(function () { copiadoRel = ""; render(); }, 2500); }
+    function reserva() {
+      var ta = document.createElement("textarea");
+      ta.value = texto; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "0"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, texto.length);
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta); ok();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texto).then(ok, reserva);
+    } else reserva();
+  }
+  function rotuloCopiar(chave, base) { return copiadoRel === chave ? "✅ Copiado!" : base; }
+
+  function roscaRelHTML(c) {
+    var total = c.itens, r = 40, C = 2 * Math.PI * r, acc = 0;
+    var partes = [{ v: c.ok, cor: "var(--laranja-claro)" }, { v: c.div, cor: "var(--amarelo)" }, { v: c.zero, cor: "var(--rosa)" }, { v: c.pend, cor: "var(--borda-forte)" }];
+    var s = '<svg width="96" height="96" viewBox="0 0 120 120" role="img" aria-label="Rosca do relatório"><circle cx="60" cy="60" r="' + r + '" fill="none" stroke="var(--neutro)" stroke-width="18" />';
+    partes.forEach(function (p) {
+      var len = total > 0 ? p.v / total * C : 0, off = acc; acc += len;
+      if (p.v === 0) return;
+      s += '<circle cx="60" cy="60" r="' + r + '" fill="none" stroke="' + p.cor + '" stroke-width="18" stroke-dasharray="' + len + ' ' + (C - len) + '" stroke-dashoffset="' + (-off) + '" transform="rotate(-90 60 60)" />';
+    });
+    s += '<text x="60" y="70" text-anchor="middle" font-size="34" font-weight="800" fill="var(--tinta)">' + total + '</text></svg>';
+    return s;
+  }
+  function notaChipHTML(loja) {
+    var em = notaEmitida[loja];
+    return '<button type="button" class="nota-status ' + (em ? "emitida" : "nao") + '" data-nota="' + esc(loja) + '" aria-pressed="' + em + '" title="Toque para trocar">' +
+      (em ? "✓ Emitida" : "⚠ Nota não emitida") + '</button>';
+  }
+  function marcaRel(s) {
+    if (s === "divergente") return '<span class="marca amarelo">⚠ acima</span>';
+    if (s === "zero") return '<span class="marca rosa">✕ zerado</span>';
+    if (s === "ok") return '<span class="marca ok">✓ confere</span>';
+    return '<span class="marca pend">⏳ aguardando</span>';
+  }
+
+  function renderRelatorio() {
+    var h = '<div class="rel-topo"><h2 class="sec" style="margin:0">📄 Relatório Lucra</h2>' +
+      '<button type="button" class="btn exemplo-toggle' + (exemploRel ? " on" : "") + '" data-exemplo aria-pressed="' + exemploRel + '">' +
+      (exemploRel ? "↩ Voltar aos dados reais" : "Ver exemplo (Pituba)") + '</button></div>';
+    h += '<div class="rel-sub">Só para a Ariane · montado com o que a cozinha registrou</div>';
+    if (exemploRel) h += '<div class="exemplo-faixa">EXEMPLO – valores simulados (só Pituba, só neste relatório)</div>';
+    h += '<div class="rel-grade">';
+    LOJAS.forEach(function (loja) {
+      var lista = itensLoja(loja), c = contagemRel(lista);
+      var nao = !notaEmitida[loja];
+      h += '<div class="rel-card' + (nao ? " nao-emitida" : "") + '" data-rel-loja="' + esc(loja) + '">';
+      h += '<div class="rel-cab"><div><div class="rel-loja">🏪 ' + esc(loja) + '</div><div class="rel-nf">' + esc(NF_LOJA[loja] || "Sem NF-e") + '</div></div>' +
+        notaChipHTML(loja) + '</div>';
+      h += '<div class="rel-meio">' + roscaRelHTML(c) + '<div class="rel-cont">' +
+        '<div class="rc"><b>' + c.itens + '</b><span>itens</span></div>' +
+        '<div class="rc"><b>' + c.reg + '</b><span>pesados/<wbr>contados</span></div>' +
+        '<div class="rc ok"><b>' + c.ok + '</b><span>✓ confere</span></div>' +
+        '<div class="rc amarelo"><b>' + c.div + '</b><span>⚠ acima</span></div>' +
+        '<div class="rc rosa"><b>' + c.zero + '</b><span>✕ zerado</span></div>' +
+        '<div class="rc"><b>' + c.pend + '</b><span>⏳ aguardando</span></div>' +
+        '</div></div>';
+      if (c.reg === 0) h += '<div class="rel-estado">⏳ aguardando cozinha</div>';
+      else if (loja === "Pituba" && exemploRel) h += '<div class="rel-estado exemplo">EXEMPLO – valores simulados</div>';
+      h += '<div class="rel-acoes">' +
+        '<button type="button" class="btn contorno" data-rel-ver="' + esc(loja) + '">Ver itens</button>' +
+        '<button type="button" class="btn laranja" data-rel-copiar="' + esc(loja) + '">' + rotuloCopiar("loja:" + loja, "📋 Copiar texto") + '</button>' +
+        '<button type="button" class="btn amarelo" data-rel-emitir="' + esc(loja) + '">🧾 Vou emitir eu</button>' +
+        '</div></div>';
+    });
+    h += '</div>';
+    h += '<div class="rel-todas"><button type="button" class="btn laranja grande" data-rel-copiar="todas">' + rotuloCopiar("todas", "📋 Copiar relatório de todas as lojas") + '</button></div>';
+    $("relatorio").innerHTML = h;
+  }
+
+  function renderRelPop() {
+    var fundo = $("rel-fundo");
+    if (!relPop) { fundo.classList.add("oculto"); return; }
+    var loja = relPop.loja, lista = itensLoja(loja);
+    fundo.classList.remove("oculto");
+    var cab = $("rel-cab"), corpo = $("rel-corpo");
+    if (relPop.tipo === "itens") {
+      var titulo = "Itens · " + loja;
+      $("rel-modal").setAttribute("aria-label", titulo);
+      cab.className = "cab laranja";
+      cab.innerHTML = '<span>📄</span><span>' + esc(titulo) + '</span><span class="rel-nf-cab">' + esc(NF_LOJA[loja] || "") + '</span>';
+      var h = "";
+      if (loja === "Pituba" && exemploRel) h += '<div class="exemplo-faixa">EXEMPLO – valores simulados</div>';
+      h += '<div class="rel-tab"><div class="rel-lin cab-l"><span>Produto</span><span>Pedido</span><span>Recebido</span><span>Diferença</span></div>';
+      lista.forEach(function (it) {
+        var s = statusRel(it);
+        h += '<div class="rel-lin ' + (s === "divergente" ? "amarelo" : s === "zero" ? "rosa" : "") + '">' +
+          '<span class="p">' + esc(it.produto) + '</span>' +
+          '<span>' + fmtPedidoRel(it) + '</span>' +
+          '<span>' + esc(fmtRecebidoRel(it)) + '</span>' +
+          '<span class="d">' + esc(fmtDifRel(it) || "—") + ' ' + marcaRel(s) + '</span></div>';
+      });
+      h += '</div>';
+      var c = contagemRel(lista);
+      h += '<div class="rel-resumo-pop">Resumo: ' + c.itens + ' itens · ' + c.reg + ' pesados/contados · ' + c.ok + ' confere · ' + resumoDivergencias(c) + '</div>';
+      h += '<div class="acoes rel-acoes-pop"><button type="button" class="btn laranja" data-rel-copiar="' + esc(loja) + '">' + rotuloCopiar("loja:" + loja, "📋 Copiar texto") + '</button>' +
+        '<button type="button" class="btn contorno" id="rel-fechar">Fechar</button></div>';
+      corpo.innerHTML = h;
+    } else {
+      var t2 = "🧾 Vou emitir eu · " + loja;
+      $("rel-modal").setAttribute("aria-label", t2);
+      cab.className = "cab amarelo";
+      cab.innerHTML = '<span>🧾</span><span>' + esc(t2) + '</span>';
+      var h2 = '<div class="exp">Nomes e unidades como estão no Emissor NF-e Sebrae. Quantidade = recebido pela cozinha; se ainda não há registro, usa o pedido.</div>';
+      if (loja === "Pituba" && exemploRel) h2 += '<div class="exemplo-faixa">EXEMPLO – valores simulados</div>';
+      lista.forEach(function (it) {
+        var e = qtdSebrae(it);
+        h2 += '<div class="seb-lin"><div class="seb-nome">' + esc(e.sebrae.nome) + (e.sebrae.semMapa ? ' <small>(nome do app)</small>' : '') + '</div>' +
+          '<div class="seb-qtd">' + (e.valor === null ? esc(it.unidade === "un" ? e.bruto + " un" : fmtKg(e.bruto)) : esc(e.valor) + " " + e.sebrae.un) +
+          (e.usadoPedido ? ' <small>(pedido)</small>' : '') + '</div>' +
+          (e.aviso ? '<div class="seb-aviso">⚠ ' + esc(e.aviso) + '</div>' : '') + '</div>';
+      });
+      h2 += '<div class="lembrete">Depois de emitir, marque ✓ Emitida</div>';
+      h2 += '<div class="acoes rel-acoes-pop"><button type="button" class="btn laranja" data-rel-copiar-emitir="' + esc(loja) + '">' + rotuloCopiar("emitir:" + loja, "📋 Copiar lista do Sebrae") + '</button>' +
+        '<button type="button" class="btn contorno" id="rel-fechar">Fechar</button></div>';
+      corpo.innerHTML = h2;
+    }
+  }
+  function fecharRelPop() { relPop = null; $("rel-fundo").classList.add("oculto"); }
 
   render();
 })();

@@ -84,6 +84,7 @@ var EMO = {red:'🔴',yellow:'🟡',green:'🟢',none:'⚪'};
 var RANK = {red:0,yellow:1,green:2,none:3};
 
 function net(ok){ var n=$('net'); n.textContent = ok?'Online':'Sem conexão'; n.className = ok?'':'off'; }
+var FORCEPAIR=/[?&]parear=1(&|$)/.test(location.search);
 var TK='ag_t_'+K, SK='ag_s_'+K;
 var SHARED=['ariane','cozinha'];
 function tok(){ try{ return S.tokTry || localStorage.getItem(TK) || ''; }catch(e){ return ''; } }
@@ -126,7 +127,8 @@ function start(){
     }, function(e){ S.tokTry=''; throw e; });
   }
   tryHello().then(function(r){
-    S.perfil=r.perfil; S.pedidosUrl=r.pedidosUrl||''; S.secure=!!r.secure; S.paired=!S.secure||!!r.paired; S.pinSet=!!r.pinSet;
+    S.perfil=r.perfil; S.pedidosUrl=r.pedidosUrl||''; S.secure=!!r.secure; S.adm=!!r.adm; S.paired=!S.secure||!!r.paired;
+    if(!S.secure && FORCEPAIR){ S.paired=false; S.pre=true; } S.pinSet=!!r.pinSet;
     document.title = S.perfil==='ariane' ? 'App Gooki – Ariane' : 'App Gooki';
     if(!S.paired){ S.itens=[]; try{ localStorage.removeItem('ag_itens_'+K); }catch(e){} S.tela='pair'; render(); return; }
     S.tela = S.perfil==='ariane' ? 'inicio' : 'home';
@@ -149,7 +151,7 @@ function nav(){
   if(S.perfil!=='ariane' || !S.paired){ n.style.display='none'; return; }
   n.style.display='flex';
   var tabs=[['inicio','🏠 Início'],['entrada','⬅️ Entrada'],['comprar','🛒 Comprar'],['saida','➡️ Saída']];
-  if(S.secure) tabs.push(['aparelhos','🔐 Aparelhos']);
+  if(S.secure||S.adm) tabs.push(['aparelhos','🔐 Aparelhos']);
   n.innerHTML = tabs.map(function(t){ return '<button class="pill'+(S.tela===t[0]?' on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>'; }).join('');
 }
 function render(){
@@ -253,7 +255,7 @@ function detalhe(id){
 
 // ------------------------------------------------ segurança (aparelhos e PIN)
 function pairHtml(){
-  return '<div class="home" style="gap:16px"><h2>Código de liberação</h2><p class="note" style="font-size:20px">Este aparelho ainda não está liberado. Peça o código para a Ariane e digite aqui.</p>'+
+  return '<div class="home" style="gap:16px"><h2>Código de liberação</h2><p class="note" style="font-size:20px">'+(S.pre?'Liberação antecipada (a proteção ainda está desligada). Peça o código para a Ariane e digite aqui.':'Este aparelho ainda não está liberado. Peça o código para a Ariane e digite aqui.')+'</p>'+
     '<input id="pairCode" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="000000" aria-label="Código de liberação" style="font-size:48px;font-weight:700;text-align:center;letter-spacing:6px;min-height:84px;border:3px solid #000;border-radius:18px;font-family:inherit;width:100%">'+
     '<button class="pill pri big" style="min-height:84px;font-size:28px" data-act="pair" id="btnPair">🔓 Liberar este aparelho</button>'+
     '<div id="pairMsg" style="font-size:20px;font-weight:700;min-height:28px;color:#B71C1C"></div></div>';
@@ -271,6 +273,8 @@ function doPair(){
   var c=(($('pairCode')||{}).value||'').replace(/\D/g,''), m=$('pairMsg'), b=$('btnPair');
   if(c.length<6){ m.textContent='Digite os números do código.'; return; }
   b.disabled=true; b.textContent='Liberando…';
+  if(S.pre){ api('pair',{code:c}).then(function(r){ saveTok(r.token, r.perfil); $('main').innerHTML='<div class="center"><h2>✓ Aparelho liberado</h2><p class="note" style="font-size:22px">'+esc(r.apelido||'')+'<br>A proteção ainda está desligada. Quando for ligada, este aparelho já entra direto.</p><div class="row"><button class="pill pri big" onclick="location.replace(location.pathname+\'?k=\'+encodeURIComponent(K))">Abrir o app</button></div></div>'; })
+    .catch(function(e){ b.disabled=false; b.textContent='🔓 Liberar este aparelho'; m.textContent=e.message; }); return; }
   api('pair',{code:c}).then(function(r){ saveTok(r.token, r.perfil); S.paired=true; return api('hello'); })
     .then(function(r){ S.pedidosUrl=r.pedidosUrl||''; S.pinSet=!!r.pinSet; S.tela=S.perfil==='ariane'?'inicio':'home'; setMsg({text:'✓ Aparelho liberado: '+(r.apelido||''), keep:true}); render(); setTimeout(function(){ if(S.msg&&S.msg.keep){S.msg=null;render();} },5000); return load(); })
     .catch(function(e){ b.disabled=false; b.textContent='🔓 Liberar este aparelho'; m.textContent=e.message; });
@@ -289,7 +293,7 @@ function doPin(){
 function loadDevs(){ S.devs=null; api('devices').then(function(r){ S.devs=r; if(S.tela==='aparelhos') render(); }).catch(function(e){ if(e.code==='PIN'){ S.pinNext='aparelhos'; S.pinMode='enter'; S.tela='pin'; render(); } else toast(e.message); }); }
 function aparelhosHtml(){
   var h='<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h2 style="margin:0">Aparelhos</h2><span class="lock">🔒 só Ariane</span></div>'+
-    '<p class="note" style="margin-top:8px">Só aparelhos liberados abrem o app e o painel de pedidos, mesmo com o link. Para o tablet da cozinha e o celular da equipe, use “Cozinha / equipe” e escreva o nome do aparelho.</p>'+
+    (S.secure?'':'<div class="banner" style="margin-top:8px"><span>🟡 A proteção ainda está DESLIGADA: o app abre com o link, como antes. Dá para liberar os aparelhos agora (abrindo o link do aparelho com <b>&amp;parear=1</b> no final).</span></div>')+'<p class="note" style="margin-top:8px">Só aparelhos liberados abrem o app e o painel de pedidos, mesmo com o link. Para o tablet da cozinha e o celular da equipe, use “Cozinha / equipe” e escreva o nome do aparelho.</p>'+
     '<div class="box"><div style="font-size:24px;font-weight:700;margin-bottom:10px">➕ Liberar aparelho</div>';
   if(S.novoCod){ var c=S.novoCod;
     h+='<div class="center"><div style="font-size:20px">Código para <b>'+esc(c.nick)+'</b>:</div><div id="novoCod" style="font-size:56px;font-weight:700;letter-spacing:8px;margin:8px 0">'+esc(c.code.slice(0,3)+' '+c.code.slice(3))+'</div>'+
