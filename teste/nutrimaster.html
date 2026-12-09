@@ -265,20 +265,40 @@
     { produto: "Pizza vegana", pedido: 10 }, { produto: "Coxinha proteica", pedido: 25 }, { produto: "Fatia de bolo recheado", pedido: 24 }
   ];
 
-  var itens = [
-    { id: 1, produto: "Cookie", unidade: "peso", pedido: 2000, recebido: 1960, por: "Cozinha (exemplo)", em: "09/12 · 08:40", nota: "", naCaixa: true, loja: "Barra" },
-    { id: 2, produto: "Pão multigrãos", unidade: "peso", pedido: 3000, recebido: 3100, por: "Cozinha (exemplo)", em: "09/12 · 08:45", nota: "", naCaixa: true, loja: "Alphaville" },
-    { id: 3, produto: "Panetone", unidade: "un", pedido: 10, recebido: 10, por: "Cozinha (exemplo)", em: "09/12 · 08:50", nota: "", naCaixa: true, loja: "Barra" },
-    { id: 4, produto: "Coxinha proteica", unidade: "un", pedido: 20, recebido: 21, por: "Cozinha (exemplo)", em: "09/12 · 08:55", nota: "", naCaixa: false, loja: "Alphaville" },
-    { id: 5, produto: "Brownie de chocolate", unidade: "peso", pedido: 2000, recebido: null, por: "", em: "", nota: "", naCaixa: false, loja: "Barra" },
-    { id: 6, produto: "Pão caseiro", unidade: "peso", pedido: 1000, recebido: 0, por: "Cozinha (exemplo)", em: "09/12 · 09:05", nota: "", naCaixa: false, loja: "Alphaville" }
+  // Pedido Barra: produtos e quantidades REAIS da NF-e 252 (Barra, 03/12/2026).
+  // Tostex saiu na NF em UN (10 UN); pela regra de unidades da Ariane, Tostex é item por peso.
+  var PEDIDO_BARRA_NF252 = [
+    { produto: "Pão francês", pedido: 7478 }, { produto: "Pão baguete", pedido: 4910 }, { produto: "Pão de hambúrguer", pedido: 2910 },
+    { produto: "Pão bisnaguinha", pedido: 1956 }, { produto: "Pão brioche", pedido: 1954 }, { produto: "Tostex", pedido: 10, unidade: "un" },
+    { produto: "Pastel de frango", pedido: 1156 }, { produto: "Cuca de banana", pedido: 1210 }, { produto: "Muffin", pedido: 1720 },
+    { produto: "Cookie", pedido: 1422 }, { produto: "Brownie de chocolate", pedido: 934 }, { produto: "Coxinha proteica", pedido: 25 },
+    { produto: "Fatia de bolo recheado", pedido: 24 }
   ];
-  PEDIDO_PITUBA_NF253.forEach(function (p, i) {
-    itens.push({ id: 7 + i, produto: p.produto, unidade: unidadeDe(p.produto), pedido: p.pedido, recebido: null, por: "", em: "", nota: "", naCaixa: false, loja: "Pituba" });
-  });
+
+  // Pedido Alphaville: produtos e quantidades REAIS da NF-e 256 (Alphaville, 08/12/2026, saída 09/12/2026).
+  // Pão caseiro (5 UN de 500 g) e Tostex (10 UN) saíram na NF em UN; pela regra da Ariane seriam por peso.
+  var PEDIDO_ALPHAVILLE_NF256 = [
+    { produto: "Pão francês", pedido: 4928 }, { produto: "Pão multigrãos", pedido: 5984 }, { produto: "Pão baguete", pedido: 3972 },
+    { produto: "Pão de hambúrguer", pedido: 4164 }, { produto: "Pão bisnaguinha", pedido: 3660 }, { produto: "Pão brioche", pedido: 3278 },
+    { produto: "Pão caseiro", pedido: 5, unidade: "un" }, { produto: "Tostex", pedido: 10, unidade: "un" }, { produto: "Pastel de frango", pedido: 2074 },
+    { produto: "Cuca de banana", pedido: 3888 }, { produto: "Muffin", pedido: 2936 }, { produto: "Cookie", pedido: 1998 },
+    { produto: "Brownie de chocolate", pedido: 1348 }, { produto: "Coxinha proteica", pedido: 80 }, { produto: "Fatia de bolo recheado", pedido: 24 },
+    { produto: "Panetone", pedido: 3 }, { produto: "Chocotone", pedido: 3 }
+  ];
+
+  function itensDaLoja(lista, loja, inicio) {
+    return lista.map(function (p, i) {
+      return { id: inicio + i, produto: p.produto, unidade: p.unidade || unidadeDe(p.produto), pedido: p.pedido, recebido: null, por: "", em: "", nota: "", naCaixa: false, loja: loja };
+    });
+  }
+
+  // Só pedidos reais (sem exemplos inventados). Todos aguardando a cozinha.
+  var itens = itensDaLoja(PEDIDO_PITUBA_NF253, "Pituba", 1)
+    .concat(itensDaLoja(PEDIDO_BARRA_NF252, "Barra", 101))
+    .concat(itensDaLoja(PEDIDO_ALPHAVILLE_NF256, "Alphaville", 201));
 
   var tela = "inicio", aba = "cruzamento", produto = "Cookie", qtdKg = "2", qtdUn = 10;
-  var selId = 5, pesoTxt = "", recUn = 0, modalId = null, aviso = "";
+  var selId = null, pesoTxt = "", recUn = 0, modalId = null, aviso = "";
   var lojaSel = "Pituba", filtroLoja = "Todas";
 
   var nfG = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 });
