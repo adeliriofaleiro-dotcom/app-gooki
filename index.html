@@ -75,7 +75,7 @@ input.txt{min-height:60px;font-size:22px;border:3px solid #000;border-radius:16p
 (function(){
 var EXEC = window.GOOKI_EXEC || (window.APP_GOOKI_CONFIG && window.APP_GOOKI_CONFIG.exec) || '';
 var K = new URLSearchParams(location.search).get('k') || '';
-var S = { perfil:null, pedidosUrl:'', itens:[], tela:'home', sel:null, q:1, entSel:null, filtro:'', last:null, undoUntil:0, undoTimer:null, msg:null };
+var S = { secure:false, paired:false, pinSet:false, pinNext:null, pinMode:null, devs:null, novoCod:null, blkArm:null, perfil:null, pedidosUrl:'', itens:[], tela:'home', sel:null, q:1, entSel:null, filtro:'', last:null, undoUntil:0, undoTimer:null, msg:null };
 var $ = function(id){return document.getElementById(id)};
 var esc = function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 var fmt = function(n){ if(n==null||n==='') return '–'; return String(Math.round(+n*1000)/1000).replace('.',','); };
@@ -84,11 +84,21 @@ var EMO = {red:'🔴',yellow:'🟡',green:'🟢',none:'⚪'};
 var RANK = {red:0,yellow:1,green:2,none:3};
 
 function net(ok){ var n=$('net'); n.textContent = ok?'Online':'Sem conexão'; n.className = ok?'':'off'; }
+var TK='ag_t_'+K, SK='ag_s_'+K;
+function tok(){ try{ return localStorage.getItem(TK)||''; }catch(e){ return ''; } }
+function ses(){ try{ return sessionStorage.getItem(SK)||''; }catch(e){ return ''; } }
+function setSes(v){ try{ if(v) sessionStorage.setItem(SK,v); else sessionStorage.removeItem(SK); }catch(e){} }
 function api(action, params){
   var u = EXEC + '?action=' + encodeURIComponent(action) + '&k=' + encodeURIComponent(K);
+  var t=tok(), s=ses(); if(t) u += '&t=' + encodeURIComponent(t); if(s) u += '&s=' + encodeURIComponent(s);
   Object.keys(params||{}).forEach(function(k){ u += '&' + k + '=' + encodeURIComponent(params[k]); });
   return fetch(u, {redirect:'follow', cache:'no-store'}).then(function(r){ return r.json(); }, function(e){ net(false); throw new Error('Sem conexão. Tente de novo.'); })
-    .then(function(j){ net(true); if(!j.ok) throw new Error(j.error||'Erro'); return j.result; });
+    .then(function(j){ net(true);
+      if(!j.ok){ var er=new Error(j.error||'Erro'); er.code=j.code; er.extra=j.extra;
+        if(j.code==='PAIR' && S.secure){ try{ localStorage.removeItem(TK); }catch(x){} setSes(''); S.paired=false; S.tela='pair'; render(); }
+        if(j.code==='PIN' && S.secure){ setSes(''); }
+        throw er; }
+      return j.result; });
 }
 function rid(){ return 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
 function unitOf(it){ return it.unidade || 'unid.'; }
@@ -102,35 +112,43 @@ function start(){
   if(!K){ invalid(); return; }
   try{ var c = JSON.parse(localStorage.getItem('ag_itens_'+K)||'null'); if(c) S.itens=c; }catch(e){}
   api('hello').then(function(r){
-    S.perfil=r.perfil; S.pedidosUrl=r.pedidosUrl||'';
+    S.perfil=r.perfil; S.pedidosUrl=r.pedidosUrl||''; S.secure=!!r.secure; S.paired=!S.secure||!!r.paired; S.pinSet=!!r.pinSet;
     document.title = S.perfil==='ariane' ? 'App Gooki – Ariane' : 'App Gooki';
+    if(!S.paired){ S.itens=[]; try{ localStorage.removeItem('ag_itens_'+K); localStorage.removeItem(TK); }catch(e){} S.tela='pair'; render(); return; }
     S.tela = S.perfil==='ariane' ? 'inicio' : 'home';
     render(); return load();
   }).catch(function(e){ if(/negado/i.test(e.message)) invalid(); else { $('main').innerHTML='<div class="banner err">'+esc(e.message)+'</div><div class="row"><button class="pill pri" onclick="location.reload()">Tentar de novo</button></div>'; } });
-  setInterval(function(){ if(S.perfil && !S.sel && !S.entSel && document.visibilityState==='visible') load(); }, 60000);
+  setInterval(function(){ if(S.perfil && S.paired && S.tela!=='pin' && !S.sel && !S.entSel && document.visibilityState==='visible') load(); }, 60000);
 }
 function invalid(){ $('main').innerHTML='<div class="center"><h2>Link inválido</h2><p class="note">Peça o link atualizado para a Ariane.</p></div>'; $('net').textContent=''; }
 function load(){
-  return api('list').then(function(r){ S.itens=r.itens; try{ localStorage.setItem('ag_itens_'+K, JSON.stringify(r.itens)); }catch(e){} render(); })
+  return api('list').then(function(r){ S.itens=r.itens;
+    if(S.secure && r.fornecedores===false && ses()){ setSes(''); if(/^(entrada|comprar|aparelhos)$/.test(S.tela)){ S.pinNext=S.tela; S.pinMode='enter'; S.tela='pin'; } }
+    try{ localStorage.setItem('ag_itens_'+K, JSON.stringify(r.itens.map(function(i){ var o={}; for(var k in i) if(k!=='fornecedor') o[k]=i[k]; return o; }))); }catch(e){}
+    if(S.tela!=='pin' && S.tela!=='pair') render(); else if(S.tela==='pin' && !$('pin1')) render(); })
     .catch(function(e){ toast(e.message); });
 }
 
 // ------------------------------------------------ telas
 function nav(){
   var n=$('nav');
-  if(S.perfil!=='ariane'){ n.style.display='none'; return; }
+  if(S.perfil!=='ariane' || !S.paired){ n.style.display='none'; return; }
   n.style.display='flex';
   var tabs=[['inicio','🏠 Início'],['entrada','⬅️ Entrada'],['comprar','🛒 Comprar'],['saida','➡️ Saída']];
+  if(S.secure) tabs.push(['aparelhos','🔐 Aparelhos']);
   n.innerHTML = tabs.map(function(t){ return '<button class="pill'+(S.tela===t[0]?' on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>'; }).join('');
 }
 function render(){
   nav();
   var m=$('main'), t=S.tela, h='';
-  if(t==='home') h=homeHtml();
+  if(t==='pair') h=pairHtml();
+  else if(t==='pin') h=pinHtml();
+  else if(t==='home') h=homeHtml();
   else if(t==='saida') h=saidaHtml();
   else if(S.perfil==='ariane' && t==='inicio') h=inicioHtml();
   else if(S.perfil==='ariane' && t==='entrada') h=entradaHtml();
   else if(S.perfil==='ariane' && t==='comprar') h=comprarHtml();
+  else if(S.perfil==='ariane' && t==='aparelhos') h=aparelhosHtml();
   m.innerHTML=h;
   var f=$('filtro'); if(f){ f.value=S.filtro; }
 }
@@ -211,12 +229,72 @@ function detalhe(id){
   var mi=$('modalIn');
   mi.style.border='4px solid '+({red:'#B71C1C',yellow:'#F2B140',green:'#ABC743',none:'#ccc'})[i.status];
   mi.innerHTML='<div style="font-size:30px;font-weight:700">'+esc(i.nome)+'</div><div style="margin:10px 0"><span class="badge s-'+i.status+'">'+EMO[i.status]+' '+LBL[i.status]+'</span> <span class="un">'+esc(unitOf(i))+'</span></div>'+
-    '<div style="font-size:22px;line-height:1.6"><div>Saldo atual: <b>'+fmt(i.saldo)+' '+esc(unitOf(i))+'</b></div><div>Estoque mínimo: <b>'+(i.min==null?'não definido':fmt(i.min)+' '+esc(unitOf(i)))+'</b></div><div>Fornecedor: <b>'+esc(i.fornecedor||'–')+'</b></div></div>'+
+    '<div style="font-size:22px;line-height:1.6"><div>Saldo atual: <b>'+fmt(i.saldo)+' '+esc(unitOf(i))+'</b></div><div>Estoque mínimo: <b>'+(i.min==null?'não definido':fmt(i.min)+' '+esc(unitOf(i)))+'</b></div>'+(i.fornecedor!==undefined?'<div>Fornecedor: <b>'+esc(i.fornecedor||'–')+'</b></div>':'<div style="font-size:18px">🔒 Fornecedor: abra Comprar com o PIN</div>')+'</div>'+
     '<div style="margin-top:12px"><b>Últimos lançamentos</b><div id="movs">Carregando…</div></div>'+
     '<div style="margin-top:18px;text-align:right"><button class="pill dng" data-act="fechar">✕ Fechar</button></div>';
   $('modal').style.display='flex';
   api('movs',{id:id}).then(function(r){ var d=$('movs'); if(!d) return; d.innerHTML = r.length ? r.map(function(m){ return '<div'+(m.desfeito?' style="text-decoration:line-through;color:#777"':'')+'>'+esc(m.quando)+' · '+esc(m.tipo==='entrada'?'Entrada':'Saída')+' '+fmt(m.qtd)+' '+esc(m.unidade||'')+(m.desfeito?' (desfeito)':'')+'</div>'; }).join('') : 'Nenhum lançamento ainda.'; })
     .catch(function(e){ var d=$('movs'); if(d) d.textContent=e.message; });
+}
+
+// ------------------------------------------------ segurança (aparelhos e PIN)
+function pairHtml(){
+  return '<div class="home" style="gap:16px"><h2>Código de liberação</h2><p class="note" style="font-size:20px">Este aparelho ainda não está liberado. Peça o código para a Ariane e digite aqui.</p>'+
+    '<input id="pairCode" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="000000" aria-label="Código de liberação" style="font-size:48px;font-weight:700;text-align:center;letter-spacing:6px;min-height:84px;border:3px solid #000;border-radius:18px;font-family:inherit;width:100%">'+
+    '<button class="pill pri big" style="min-height:84px;font-size:28px" data-act="pair" id="btnPair">🔓 Liberar este aparelho</button>'+
+    '<div id="pairMsg" style="font-size:20px;font-weight:700;min-height:28px;color:#B71C1C"></div></div>';
+}
+function pinHtml(){
+  var cr=S.pinMode==='create', ch=S.pinMode==='change';
+  var inp=function(id,ph){ return '<input id="'+id+'" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="'+ph+'" aria-label="PIN" style="font-size:44px;font-weight:700;text-align:center;letter-spacing:12px;min-height:80px;border:3px solid #000;border-radius:18px;font-family:inherit;width:100%">'; };
+  return '<div class="home" style="gap:16px;margin-top:14px"><h2>'+(cr?'Crie seu PIN':ch?'Novo PIN':'Digite seu PIN')+'</h2>'+
+    '<p class="note" style="font-size:20px">'+(cr||ch?'Escolha 4 números que só você sabe. Ele protege Entrada, Comprar, fornecedores e Aparelhos.':'Para abrir Entrada, Comprar e Aparelhos.')+'</p>'+
+    inp('pin1','••••')+((cr||ch)?inp('pin2','repita'):'')+
+    '<button class="pill pri big" style="min-height:84px;font-size:28px" data-act="pinGo" id="btnPin">'+(cr||ch?'✓ Salvar PIN':'🔓 Entrar')+'</button>'+
+    '<button class="pill" data-act="pinCancel">← Voltar</button><div id="pinMsg" style="font-size:20px;font-weight:700;min-height:28px;color:#B71C1C"></div></div>';
+}
+function doPair(){
+  var c=(($('pairCode')||{}).value||'').replace(/\D/g,''), m=$('pairMsg'), b=$('btnPair');
+  if(c.length<6){ m.textContent='Digite os números do código.'; return; }
+  b.disabled=true; b.textContent='Liberando…';
+  api('pair',{code:c}).then(function(r){ try{ localStorage.setItem(TK, r.token); }catch(e){} S.paired=true; return api('hello'); })
+    .then(function(r){ S.pedidosUrl=r.pedidosUrl||''; S.pinSet=!!r.pinSet; S.tela=S.perfil==='ariane'?'inicio':'home'; setMsg({text:'✓ Aparelho liberado: '+(r.apelido||''), keep:true}); render(); setTimeout(function(){ if(S.msg&&S.msg.keep){S.msg=null;render();} },5000); return load(); })
+    .catch(function(e){ b.disabled=false; b.textContent='🔓 Liberar este aparelho'; m.textContent=e.message; });
+}
+function doPin(){
+  var p1=(($('pin1')||{}).value||''), p2=(($('pin2')||{}).value||''), m=$('pinMsg'), b=$('btnPin');
+  if(!/^\d{4}$/.test(p1)){ m.textContent='O PIN tem 4 números.'; return; }
+  if(S.pinMode!=='enter' && p1!==p2){ m.textContent='Os dois PINs não são iguais.'; return; }
+  b.disabled=true;
+  var go = S.pinMode==='enter' ? api('pin',{pin:p1}) : api('setpin',{pin:p1});
+  go.then(function(r){ setSes(r.s); var wasChange=S.pinMode==='change'; S.pinSet=true; var nx=S.pinNext||'inicio'; S.pinNext=null; S.tela=nx;
+      if(wasChange){ setMsg({text:'✓ PIN trocado.', keep:true}); setTimeout(function(){ if(S.msg&&S.msg.keep){S.msg=null;render();} },4000); }
+      if(nx==='aparelhos') loadDevs(); render(); return load(); })
+    .catch(function(e){ b.disabled=false; m.textContent=e.message; if(e.code==='NOPIN'){ S.pinMode='create'; render(); } });
+}
+function loadDevs(){ S.devs=null; api('devices').then(function(r){ S.devs=r; if(S.tela==='aparelhos') render(); }).catch(function(e){ if(e.code==='PIN'){ S.pinNext='aparelhos'; S.pinMode='enter'; S.tela='pin'; render(); } else toast(e.message); }); }
+function aparelhosHtml(){
+  var h='<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h2 style="margin:0">Aparelhos</h2><span class="lock">🔒 só Ariane</span></div>'+
+    '<p class="note" style="margin-top:8px">Só aparelhos liberados abrem o app, mesmo com o link.</p>'+
+    '<div class="box"><div style="font-size:24px;font-weight:700;margin-bottom:10px">➕ Liberar aparelho</div>';
+  if(S.novoCod){ var c=S.novoCod;
+    h+='<div class="center"><div style="font-size:20px">Código para <b>'+esc(c.nick)+'</b>:</div><div id="novoCod" style="font-size:56px;font-weight:700;letter-spacing:8px;margin:8px 0">'+esc(c.code.slice(0,3)+' '+c.code.slice(3))+'</div>'+
+      '<div style="font-size:20px">Vale até <b>'+esc(c.ate)+'</b> e só uma vez. Digite no aparelho novo, na tela “Código de liberação”.</div>'+
+      '<div class="row"><button class="pill" data-act="novoOk">✓ Pronto</button></div></div>';
+  } else {
+    h+='<input class="txt" id="nick" maxlength="40" placeholder="Nome do aparelho (opcional)" style="margin-bottom:12px">'+
+      '<div class="row" style="justify-content:flex-start;margin-top:0"><button class="pill pri" data-act="newcode" data-role="cozinha">📱 Tablet da cozinha</button><button class="pill" data-act="newcode" data-role="ariane">📱 Celular da Ariane</button></div>';
+  }
+  h+='</div>';
+  if(!S.devs) h+='<p class="note" style="margin-top:16px">Carregando aparelhos…</p>';
+  else h+='<div style="margin-top:16px">'+S.devs.map(function(d){
+    var arm=S.blkArm===d.id;
+    return '<div class="grp"><div class="li" style="border-top:none"><div><div style="font-size:22px;font-weight:700">'+(d.ativo?'🟢 ':'⛔ ')+esc(d.apelido)+(d.este?' <span class="un">este aparelho</span>':'')+'</div>'+
+      '<div style="font-size:18px">'+(d.perfil==='ariane'?'Link da Ariane':'Link da cozinha')+' · liberado em '+esc(d.criado)+' · último uso '+esc(d.visto||'–')+(d.ativo?'':' · bloqueado em '+esc(d.bloqueado))+'</div></div>'+
+      (d.ativo&&!d.este?'<button class="pill'+(arm?' pri':' dng')+'" data-act="block" data-id="'+esc(d.id)+'">'+(arm?'Toque de novo para bloquear':'⛔ Bloquear')+'</button>':'')+'</div></div>';
+  }).join('')+'</div>';
+  h+='<div class="row" style="justify-content:flex-start"><button class="pill" data-act="trocaPin">🔑 Trocar PIN</button></div>'+bannerHtml();
+  return h;
 }
 
 // ------------------------------------------------ ações
@@ -240,7 +318,10 @@ function confirmar(tipo){
     if(isEnt) S.entSel=null; else S.sel=null;
     setMsg({text:txt, undo:true}, 10); render();
     if(S.perfil==='ariane') load();
-  }).catch(function(e){ if(b){ b.disabled=false; b.textContent=isEnt?'✓ Confirmar entrada':'✓ Confirmar'; } toast(e.message+' Nada foi perdido: toque em Confirmar de novo.'); });
+  }).catch(function(e){ if(b){ b.disabled=false; b.textContent=isEnt?'✓ Confirmar entrada':'✓ Confirmar'; }
+    if(e.code==='PIN'){ S.pinNext=S.tela; S.pinMode='enter'; S.tela='pin'; render(); toast('O PIN venceu. Digite de novo e confirme outra vez.'); return; }
+    if(e.code==='PAIR') return;
+    toast(e.message+' Nada foi perdido: toque em Confirmar de novo.'); });
 }
 function desfazer(){
   if(!S.last) return;
@@ -258,9 +339,22 @@ function toast(t){ var d=$('toast'); if(!d){ d=document.createElement('div'); d.
 
 document.addEventListener('click', function(ev){
   var el=ev.target.closest('[data-act],[data-tab]'); if(!el) { if(ev.target.id==='modal') $('modal').style.display='none'; return; }
-  if(el.dataset.tab){ S.tela=el.dataset.tab; S.sel=null; S.entSel=null; S.filtro=''; render(); window.scrollTo(0,0); return; }
+  if(el.dataset.tab){ var tb=el.dataset.tab; S.sel=null; S.entSel=null; S.filtro=''; S.novoCod=null;
+    if(S.secure && /^(entrada|comprar|aparelhos)$/.test(tb) && !ses()){ S.pinNext=tb; S.pinMode=S.pinSet?'enter':'create'; S.tela='pin'; }
+    else { S.tela=tb; if(tb==='aparelhos') loadDevs(); }
+    render(); window.scrollTo(0,0); return; }
   var a=el.dataset.act, id=el.dataset.id;
-  if(a==='goSaida'){ S.tela='saida'; S.sel=null; S.filtro=''; render(); }
+  if(a==='pair') doPair();
+  else if(a==='pinGo') doPin();
+  else if(a==='pinCancel'){ S.tela='inicio'; S.pinNext=null; render(); }
+  else if(a==='newcode'){ el.disabled=true; api('newcode',{role:el.dataset.role, nick:(($('nick')||{}).value||'')}).then(function(r){ S.novoCod=r; render(); setTimeout(function(){ if(S.novoCod===r){ S.novoCod=null; if(S.tela==='aparelhos') render(); } }, Math.max(0,r.exp-Date.now())); })
+      .catch(function(e){ el.disabled=false; if(e.code==='PIN'){ S.pinNext='aparelhos'; S.pinMode='enter'; S.tela='pin'; render(); } else toast(e.message); }); }
+  else if(a==='novoOk'){ S.novoCod=null; loadDevs(); render(); }
+  else if(a==='block'){ if(S.blkArm!==id){ S.blkArm=id; render(); setTimeout(function(){ if(S.blkArm===id){ S.blkArm=null; render(); } },5000); }
+      else { S.blkArm=null; api('block',{id:id}).then(function(r){ S.devs=r; setMsg({text:'Aparelho bloqueado. O link não abre mais nele.', keep:true}); render(); setTimeout(function(){ if(S.msg&&S.msg.keep){S.msg=null;render();} },5000); })
+        .catch(function(e){ if(e.code==='PIN'){ S.pinNext='aparelhos'; S.pinMode='enter'; S.tela='pin'; render(); } else toast(e.message); }); } }
+  else if(a==='trocaPin'){ S.pinMode='change'; S.pinNext='aparelhos'; S.tela='pin'; render(); }
+  else if(a==='goSaida'){ S.tela='saida'; S.sel=null; S.filtro=''; render(); }
   else if(a==='home'){ S.tela='home'; S.sel=null; render(); }
   else if(a==='pedidos'){ if(S.pedidosUrl) location.href=S.pedidosUrl; else toast('Link do painel de pedidos não configurado.'); }
   else if(a==='pick'){ var it=byId(id); S.sel=id; S.q=stepOf(it); if(S.msg&&!(Date.now()<S.undoUntil)) S.msg=null; render(); window.scrollTo(0,0); }
@@ -275,6 +369,7 @@ document.addEventListener('click', function(ev){
   else if(a==='fechar') $('modal').style.display='none';
   else if(a==='copy'){ var gs=grupos(), g=el.dataset.g; copiar(g==='all'?textoTudo():('Pedido Gooki – '+new Date().toLocaleDateString('pt-BR')+'\n\n'+textoGrupo(gs[+g]))); }
 });
+document.addEventListener('keydown', function(ev){ if(ev.key!=='Enter') return; if(ev.target.id==='pairCode') doPair(); else if(ev.target.id==='pin1'||ev.target.id==='pin2') doPin(); });
 document.addEventListener('input', function(ev){
   if(ev.target.id==='filtro'){ S.filtro=ev.target.value; var l=$('lista'); if(l){ var act=S.tela==='entrada'?'entPick':'pick'; l.innerHTML=filtrados().map(function(i){return itemBtn(i,false,act);}).join(''); } }
 });
