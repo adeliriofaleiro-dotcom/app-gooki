@@ -6,7 +6,8 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <title>App Gooki – Pedidos NutriMaster</title>
-<script src="config.js"></script>
+<link rel="icon" href="data:,">
+<script src="config.js?v=20261214"></script>
 <style>
   :root {
     --laranja: #F58444;
@@ -595,7 +596,7 @@
       aviso = "✅ Pedido lançado: " + lojaSel + " · " + produto + " · " + (un ? pedido + " un" : fmtKg(pedido));
       return carregar();
     }).catch(function (e) { if (e.code !== "PAIR") { aviso = "⚠️ " + e.message + " Nada foi perdido: toque em Lançar de novo."; } })
-      .then(function () { ocupado = false; $("btn-lancar").disabled = false; $("btn-lancar").textContent = "➕ Lançar pedido"; render(); });
+      .then(function () { ocupado = false; $("btn-lancar").disabled = false; $("btn-lancar").textContent = "➕ Lançar pedido"; render(); if (aviso) toast(aviso); });
   }
 
   function registrar() {
@@ -607,6 +608,12 @@
       var g = parseNum(pesoTxt);
       if (String(pesoTxt).trim() === "" || !isFinite(g) || g < 0) { aviso = "Digite o peso em gramas (0 se não veio nada)."; render(); return; }
       valor = Math.round(g);
+      if (valor > 0 && valor < 100 && alvo.pedido >= 500 && registrar.conf !== alvo.id + "|" + valor) {
+        registrar.conf = alvo.id + "|" + valor;
+        aviso = "⚠️ Você digitou só " + valor + " g. O campo é em GRAMAS (ex.: 1960 = 1,96 kg). Se está certo, toque de novo em Registrar; se não, corrija.";
+        render(); toast(aviso); return;
+      }
+      registrar.conf = "";
     }
     ocupado = true; render();
     api("nm_receber", { id: alvo.id, recebido: valor }).then(function (r) {
@@ -618,12 +625,12 @@
       selId = prox ? prox.id : null;
       recUn = prox && prox.unidade === "un" ? prox.pedido : 0;
     }).catch(function (e) { if (e.code !== "PAIR") aviso = "⚠️ " + e.message + " Nada foi gravado: confira e toque de novo."; })
-      .then(function () { ocupado = false; render(); });
+      .then(function () { ocupado = false; render(); if (aviso) toast(aviso); });
   }
   function caixa(id) {
     var it = achar(id); if (!it || ocupado) return;
     ocupado = true;
-    api("nm_receber", { id: id, caixa: it.na_caixa ? "0" : "1" }).then(function (r) { trocar(r.item); })
+    api("nm_receber", { id: id, caixa: it.na_caixa ? "0" : "1" }).then(function (r) { trocar(r.item); toast(r.item.na_caixa ? "📦 Marcado: na caixa." : "Marcação 'na caixa' removida."); })
       .catch(function (e) { if (e.code !== "PAIR") toast(e.message); })
       .then(function () { ocupado = false; render(); });
   }
@@ -748,9 +755,10 @@
   function fecharRelPop() { relPop = null; $("rel-fundo").classList.add("oculto"); }
   function trocarNota(pid) {
     var p = acharPedido(pid); if (!p || ocupado) return;
-    ocupado = true; render();
+    ocupado = true; render(); toast("Salvando a nota… (pode levar uns segundos)");
     api("nm_nota", { pedido: pid, status: p.nota && p.nota.emitida ? "nao_emitida" : "emitida" }).then(function (r) {
       p.nota = r.nota ? { emitida: r.nota.emitida, quando: r.nota.quando, por: r.nota.por } : { emitida: false };
+      toast(p.nota.emitida ? "✅ Nota marcada como emitida." : "Nota marcada como não emitida.");
     }).catch(function (e) { if (e.code !== "PAIR") toast(e.message); }).then(function () { ocupado = false; render(); });
   }
 
@@ -775,7 +783,9 @@
     if (t.hasAttribute("data-sel")) {
       var s = achar(t.getAttribute("data-sel"));
       if (s) { selId = s.id; pesoTxt = s.unidade === "kg" && s.recebido !== null ? String(s.recebido) : ""; recUn = s.unidade === "un" ? (s.recebido !== null ? s.recebido : s.pedido) : 0; aviso = ""; }
-      render(); return;
+      render();
+      var rg = $("registro"); if (s && rg && !rg.classList.contains("oculto")) { try { rg.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e2) { rg.scrollIntoView(); } }
+      return;
     }
     if (t.hasAttribute("data-detalhe")) { modalId = t.getAttribute("data-detalhe"); renderModal(); return; }
     if (t.id === "modal-fechar") { fecharModal(); return; }
