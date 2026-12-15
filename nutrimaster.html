@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>App Gooki – Pedidos NutriMaster</title>
 <link rel="icon" href="data:,">
-<script src="config.js?v=20261215"></script>
+<script src="config.js?v=20261215b"></script>
 <style>
   :root {
     --laranja: #F58444;
@@ -192,6 +192,8 @@
     .marca { padding: 2px 8px; }
     .rel-grade { grid-template-columns: 1fr; }
   }
+  #registro { grid-column: 1 / -1; }
+  .btn-reg { min-height: 60px; width: 100%; border-radius: 9999px; border: 3px solid var(--laranja); background: var(--laranja); color: var(--preto); font-size: 22px; font-weight: 800; cursor: pointer; }
   .oculto { display: none !important; }
   a.btn { text-decoration: none; }
   .dir-chips { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
@@ -257,7 +259,8 @@
     <!-- ETAPA 2 -->
     <div id="aba-cozinha" class="oculto">
       <h2 class="sec">Etapa 2 · Peso exato ou quantidade recebida</h2>
-      <div class="dica">Toque no item que você conferiu:</div>
+      <div class="dica">Toque no item que você conferiu ou no botão "Registrar peso / quantidade":</div>
+      <div class="filtro-loja" id="filtro-cozinha" role="group" aria-label="Filtrar por loja"></div>
       <div class="grade" id="lista-cozinha"></div>
       <div class="form oculto" id="registro" style="margin-top:24px">
         <div id="registro-un" class="oculto"></div>
@@ -317,7 +320,7 @@
   var perfil = null, itens = [], pedidos = [], carregado = false, ocupado = false;
   var aba = "cozinha", produto = "Cookie", qtdKg = "2", qtdUn = 10, nfTxt = "";
   var selId = null, pesoTxt = "", recUn = 0, modalId = null, aviso = "", relPop = null;
-  var lojaSel = "Pituba", filtroLoja = "Todas", obsTxt = "";
+  var lojaSel = "Pituba", filtroLoja = "Todas", obsTxt = "", filtroCoz = "Todas", unTxt = "0";
 
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -380,7 +383,7 @@
       else if (e.code !== "PAIR") gate("<b>" + esc(e.message) + "</b> <button type=\"button\" class=\"btn laranja\" onclick=\"location.reload()\">Tentar de novo</button>");
     });
     setInterval(function () {
-      if (carregado && !ocupado && modalId === null && relPop === null && document.visibilityState === "visible" && document.activeElement && ["peso-txt", "qtd-kg", "nf"].indexOf(document.activeElement.id) < 0) carregar();
+      if (carregado && !ocupado && modalId === null && relPop === null && document.visibilityState === "visible" && document.activeElement && ["peso-txt", "un-txt", "qtd-kg", "nf", "obs"].indexOf(document.activeElement.id) < 0) carregar();
     }, 60000);
   }
   function carregar() {
@@ -513,22 +516,38 @@
 
   function renderCozinha() {
     var h = "";
-    itens.forEach(function (it) {
+    var fc = $("filtro-cozinha"), f = '<span class="rot">Loja:</span>';
+    ["Todas"].concat(LOJAS).forEach(function (l) {
+      var n = l === "Todas" ? itens.length : itens.filter(function (it) { return it.loja === l; }).length;
+      f += '<button type="button" data-filtro-coz="' + esc(l) + '" aria-pressed="' + (filtroCoz === l) + '" class="' + (filtroCoz === l ? "ativo" : "") + '">' + esc(l) + ' · ' + n + '</button>';
+    });
+    fc.innerHTML = f;
+    itens.filter(function (it) { return filtroCoz === "Todas" || it.loja === filtroCoz; }).forEach(function (it) {
       var ativo = it.id === selId;
       h += '<div class="card' + (ativo ? " sel" : "") + '"><button type="button" class="pick" data-sel="' + esc(it.id) + '">' +
         lojaChipHTML(it.loja) + '<div class="nome">' + (ativo ? "▶ " : "") + nomeObs(it) + '</div>' +
         '<div style="font-size:20px">Pedido: ' + pedidoResumo(it) + '</div>' +
         '<div class="st" style="font-size:20px">' + (it.recebido === null ? "⏳ Sem registro" : (it.unidade === "un" ? "Recebido: " : "Pesado: ") + recebidoResumo(it)) + '</div>' +
-        '</button>' + naCaixaHTML(it) + '</div>';
+        '</button>' +
+        '<button type="button" class="btn-reg" data-sel="' + esc(it.id) + '">' + (it.unidade === "un" ? (it.recebido === null ? "🔢 Registrar quantidade" : "✏️ Editar quantidade") : (it.recebido === null ? "⚖️ Registrar peso" : "✏️ Editar peso")) + '</button>' +
+        naCaixaHTML(it) + '</div>';
     });
+    $("lista-cozinha").after($("registro")); // tira o formulário da grade antes de redesenhar
     $("lista-cozinha").innerHTML = h || '<div class="aviso">Nenhum pedido lançado.</div>';
     var sel = selId === null ? null : achar(selId);
+    // O campo de peso/quantidade aparece logo abaixo do item escolhido (antes ficava no fim da lista de 57 itens).
+    var rg0 = $("registro"), cardSel = sel ? $("lista-cozinha").querySelector(".card.sel") : null;
+    if (cardSel) cardSel.after(rg0); else $("lista-cozinha").after(rg0);
     $("registro").classList.toggle("oculto", sel === null);
     if (sel !== null) {
       var un = sel.unidade === "un";
       $("registro-un").classList.toggle("oculto", !un);
       $("registro-peso").classList.toggle("oculto", un);
-      if (un) $("registro-un").innerHTML = contadorHTML(recUn, "Unidades recebidas de " + sel.produto + " (" + sel.loja + ")", "receber");
+      if (un) {
+        $("registro-un").innerHTML = contadorHTML(recUn, "Unidades recebidas de " + sel.produto + " (" + sel.loja + ")", "receber") +
+          '<label class="campo" style="margin-top:10px"><span>Ou digite a quantidade (un)</span><input type="text" inputmode="numeric" id="un-txt" style="font-size:40px;min-height:88px;font-weight:800;text-align:center"></label>';
+        if (document.activeElement !== $("un-txt")) $("un-txt").value = unTxt;
+      }
       else { $("registro-peso-rot").textContent = "Peso de " + sel.produto + " (" + sel.loja + ") em gramas"; if (document.activeElement !== $("peso-txt")) $("peso-txt").value = pesoTxt; }
       $("btn-registrar").textContent = ocupado ? "Salvando…" : un ? "🔢 Registrar quantidade" : "⚖️ Registrar peso";
       $("btn-registrar").disabled = ocupado;
@@ -610,7 +629,7 @@
     if (selId === null || ocupado) return;
     var alvo = achar(selId); if (!alvo) return;
     var valor;
-    if (alvo.unidade === "un") valor = recUn;
+    if (alvo.unidade === "un") { var nu2 = parseNum(unTxt); if (String(unTxt).trim() === "" || !isFinite(nu2) || nu2 < 0) { aviso = "Digite a quantidade em unidades inteiras (0 se não veio nada)."; render(); return; } valor = Math.round(nu2); recUn = valor; }
     else {
       var g = parseNum(pesoTxt);
       if (String(pesoTxt).trim() === "" || !isFinite(g) || g < 0) { aviso = "Digite o peso em gramas (0 se não veio nada)."; render(); return; }
@@ -630,7 +649,7 @@
       var prox = null;
       for (var i = 0; i < itens.length; i++) { if (itens[i].id !== alvo.id && itens[i].recebido === null) { prox = itens[i]; break; } }
       selId = prox ? prox.id : null;
-      recUn = prox && prox.unidade === "un" ? prox.pedido : 0;
+      recUn = prox && prox.unidade === "un" ? prox.pedido : 0; unTxt = String(recUn);
     }).catch(function (e) { if (e.code !== "PAIR") aviso = "⚠️ " + e.message + " Nada foi gravado: confira e toque de novo."; })
       .then(function () { ocupado = false; render(); if (aviso) toast(aviso); });
   }
@@ -782,14 +801,15 @@
     if (t.id === "btn-registrar") { registrar(); return; }
     if (t.hasAttribute("data-cont")) {
       var passo = Number(t.getAttribute("data-passo"));
-      if (t.getAttribute("data-cont") === "lancar") qtdUn = Math.max(0, qtdUn + passo); else recUn = Math.max(0, recUn + passo);
+      if (t.getAttribute("data-cont") === "lancar") qtdUn = Math.max(0, qtdUn + passo); else { recUn = Math.max(0, recUn + passo); unTxt = String(recUn); }
       render(); return;
     }
     if (t.hasAttribute("data-filtro")) { filtroLoja = t.getAttribute("data-filtro"); render(); return; }
+    if (t.hasAttribute("data-filtro-coz")) { filtroCoz = t.getAttribute("data-filtro-coz"); render(); return; }
     if (t.hasAttribute("data-caixa")) { caixa(t.getAttribute("data-caixa")); return; }
     if (t.hasAttribute("data-sel")) {
       var s = achar(t.getAttribute("data-sel"));
-      if (s) { selId = s.id; pesoTxt = s.unidade === "kg" && s.recebido !== null ? String(s.recebido) : ""; recUn = s.unidade === "un" ? (s.recebido !== null ? s.recebido : s.pedido) : 0; aviso = ""; }
+      if (s) { selId = s.id; pesoTxt = s.unidade === "kg" && s.recebido !== null ? String(s.recebido) : ""; recUn = s.unidade === "un" ? (s.recebido !== null ? s.recebido : s.pedido) : 0; unTxt = String(recUn); aviso = ""; }
       render();
       var rg = $("registro"); if (s && rg && !rg.classList.contains("oculto")) { try { rg.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e2) { rg.scrollIntoView(); } }
       return;
@@ -802,6 +822,7 @@
   document.addEventListener("input", function (e) {
     if (e.target.id === "qtd-kg") qtdKg = e.target.value;
     if (e.target.id === "peso-txt") pesoTxt = e.target.value;
+    if (e.target.id === "un-txt") { unTxt = e.target.value; var nu = parseNum(unTxt); if (isFinite(nu) && nu >= 0) recUn = Math.round(nu); }
     if (e.target.id === "nf") nfTxt = e.target.value;
     if (e.target.id === "obs") obsTxt = e.target.value;
   });
