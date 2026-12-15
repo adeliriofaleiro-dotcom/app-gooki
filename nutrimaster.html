@@ -78,7 +78,7 @@
   .card .nome { font-size: 22px; font-weight: 800; }
   .card .qtd { font-size: 40px; font-weight: 800; }
   .card .st { font-size: 18px; color: var(--tinta2); }
-  /* Campo Loja (Pituba, Barra) */
+  /* Campo Loja (Pituba, Barra, Alphaville) */
   .loja-chip { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 18px; font-weight: 800; border-radius: 9999px; padding: 6px 14px; background: var(--amarelo); color: var(--preto); white-space: nowrap; }
   .cz .topo .col-nome { flex: 1; display: flex; flex-direction: column; gap: 6px; }
   .cz .topo .col-nome .nome { flex: none; }
@@ -311,7 +311,7 @@
   var PRODUTOS_PESO = ["Pão francês","Pão multigrãos","Pão baguete","Pão de hambúrguer","Pão bisnaguinha","Pão brioche","Pão caseiro","Pastel de frango","Cuca de banana","Muffin","Cookie","Brownie de chocolate","Tostex","Pizza"];
   var PRODUTOS_UN = ["Panetone","Chocotone","Coxinha proteica","Pizza de frango","Pizza vegana","Fatia de bolo recheado"];
   function unidadeDe(p) { return PRODUTOS_UN.indexOf(p) >= 0 ? "un" : "kg"; }
-  var LOJAS = ["Pituba", "Barra"];
+  var LOJAS = ["Pituba", "Barra", "Alphaville"]; // Alphaville de volta a pedido da Ariane (14/12/2026)
 
   var perfil = null, itens = [], pedidos = [], carregado = false, ocupado = false;
   var aba = "cozinha", produto = "Cookie", qtdKg = "2", qtdUn = 10, nfTxt = "";
