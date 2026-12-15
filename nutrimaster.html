@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>App Gooki – Pedidos NutriMaster</title>
 <link rel="icon" href="data:,">
-<script src="config.js?v=20261214"></script>
+<script src="config.js?v=20261215"></script>
 <style>
   :root {
     --laranja: #F58444;
@@ -247,6 +247,7 @@
         <label class="campo"><span>Produto</span><select id="produto"></select></label>
         <div id="lancar-un" class="oculto"></div>
         <label class="campo" id="lancar-peso"><span>Quantidade (kg)</span><input type="text" inputmode="decimal" id="qtd-kg" value="2"></label>
+        <label class="campo"><span>Observação (opcional)</span><input type="text" id="obs" maxlength="80" placeholder="ex.: coco e chocolate" autocomplete="off"></label>
         <button type="button" class="btn laranja grande" id="btn-lancar">➕ Lançar pedido</button>
       </div>
       <div class="h3">Pedidos lançados</div>
@@ -309,14 +310,14 @@
   var K = new URLSearchParams(location.search).get("k") || "";
   var LARANJA_CLARO = "#FBD9C4", AMARELO = "#F2B140", ROSA = "#D41B62";
   var PRODUTOS_PESO = ["Pão francês","Pão multigrãos","Pão baguete","Pão de hambúrguer","Pão bisnaguinha","Pão brioche","Pão caseiro","Pastel de frango","Cuca de banana","Muffin","Cookie","Brownie de chocolate","Tostex","Pizza"];
-  var PRODUTOS_UN = ["Panetone","Chocotone","Coxinha proteica","Pizza de frango","Pizza vegana","Fatia de bolo recheado"];
+  var PRODUTOS_UN = ["Pão de forma","Panetone","Chocotone","Coxinha proteica","Pizza de frango","Pizza vegana","Fatia de bolo recheado"];
   function unidadeDe(p) { return PRODUTOS_UN.indexOf(p) >= 0 ? "un" : "kg"; }
   var LOJAS = ["Pituba", "Barra", "Alphaville"]; // Alphaville de volta a pedido da Ariane (14/12/2026)
 
   var perfil = null, itens = [], pedidos = [], carregado = false, ocupado = false;
   var aba = "cozinha", produto = "Cookie", qtdKg = "2", qtdUn = 10, nfTxt = "";
   var selId = null, pesoTxt = "", recUn = 0, modalId = null, aviso = "", relPop = null;
-  var lojaSel = "Pituba", filtroLoja = "Todas";
+  var lojaSel = "Pituba", filtroLoja = "Todas", obsTxt = "";
 
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -414,6 +415,7 @@
       '<button type="button" aria-label="Mais uma unidade" data-cont="' + nome + '" data-passo="1">+</button>' +
       '</div></div>';
   }
+  function nomeObs(it) { return esc(it.produto) + (it.obs ? " · " + esc(it.obs) : ""); }
   function lojaChipHTML(loja) { return '<span class="loja-chip">🏪 ' + esc(loja) + '</span>'; }
   function naCaixaHTML(it) {
     return '<button type="button" class="nacaixa' + (it.na_caixa ? " on" : "") + '" aria-pressed="' + it.na_caixa + '" data-caixa="' + esc(it.id) + '">' +
@@ -481,24 +483,28 @@
   function renderAriane() {
     var sel = $("produto");
     if (!sel.options.length) {
-      var h = '<optgroup label="Por peso (kg)">';
-      PRODUTOS_PESO.forEach(function (p) { h += '<option value="' + esc(p) + '">' + esc(p) + '</option>'; });
-      h += '</optgroup><optgroup label="Por unidade (un)">';
-      PRODUTOS_UN.forEach(function (p) { h += '<option value="' + esc(p) + '">' + esc(p) + '</option>'; });
-      sel.innerHTML = h + '</optgroup>';
+      // Ordem da lista da Lucra: Pão de forma (un) logo depois do Pão brioche.
+      var h = "";
+      PRODUTOS_PESO.forEach(function (p) {
+        h += '<option value="' + esc(p) + '">' + esc(p) + '</option>';
+        if (p === "Pão brioche") h += '<option value="Pão de forma">Pão de forma (un)</option>';
+      });
+      PRODUTOS_UN.forEach(function (p) { if (p !== "Pão de forma") h += '<option value="' + esc(p) + '">' + esc(p) + '</option>'; });
+      sel.innerHTML = h;
     }
     sel.value = produto;
     var ls = $("loja");
     if (!ls.options.length) ls.innerHTML = LOJAS.map(function (l) { return '<option value="' + esc(l) + '">' + esc(l) + '</option>'; }).join("");
     ls.value = lojaSel;
     if (document.activeElement !== $("nf")) $("nf").value = nfTxt;
+    if (document.activeElement !== $("obs")) $("obs").value = obsTxt;
     var un = unidadeDe(produto) === "un";
     $("lancar-un").classList.toggle("oculto", !un);
     $("lancar-peso").classList.toggle("oculto", un);
     if (un) $("lancar-un").innerHTML = contadorHTML(qtdUn, "Quantidade (unidades inteiras)", "lancar");
     var h2 = "";
     itens.forEach(function (it) {
-      h2 += '<div class="card">' + lojaChipHTML(it.loja) + '<div class="nome">' + esc(it.produto) + '</div><div class="qtd">' + pedidoResumo(it) + '</div><div class="st">' +
+      h2 += '<div class="card">' + lojaChipHTML(it.loja) + '<div class="nome">' + nomeObs(it) + '</div><div class="qtd">' + pedidoResumo(it) + '</div><div class="st">' +
         (it.nf ? "NF-e " + esc(it.nf) + " · " : "") + esc(it.data) + '<br>' +
         (it.recebido === null ? "⏳ Aguardando a cozinha" : it.unidade === "un" ? "🔢 Já contado" : "⚖️ Já pesado") + '</div></div>';
     });
@@ -510,7 +516,7 @@
     itens.forEach(function (it) {
       var ativo = it.id === selId;
       h += '<div class="card' + (ativo ? " sel" : "") + '"><button type="button" class="pick" data-sel="' + esc(it.id) + '">' +
-        lojaChipHTML(it.loja) + '<div class="nome">' + (ativo ? "▶ " : "") + esc(it.produto) + '</div>' +
+        lojaChipHTML(it.loja) + '<div class="nome">' + (ativo ? "▶ " : "") + nomeObs(it) + '</div>' +
         '<div style="font-size:20px">Pedido: ' + pedidoResumo(it) + '</div>' +
         '<div class="st" style="font-size:20px">' + (it.recebido === null ? "⏳ Sem registro" : (it.unidade === "un" ? "Recebido: " : "Pesado: ") + recebidoResumo(it)) + '</div>' +
         '</button>' + naCaixaHTML(it) + '</div>';
@@ -542,7 +548,7 @@
       var cls = st === "zero" ? " vermelho" : st === "divergente" ? " amarelo" : "";
       var clic = st === "zero" || st === "divergente";
       h += '<div class="cz' + cls + '"' + (clic ? ' role="button" tabindex="0" data-detalhe="' + esc(it.id) + '"' : '') + '>';
-      h += '<div class="topo">' + bolinhaHTML(st) + '<div class="col-nome">' + lojaChipHTML(it.loja) + '<div class="nome">' + esc(it.produto) + '</div></div>' + (it.unidade === "un" ? '<span class="tag-un">un</span>' : '') + '</div>';
+      h += '<div class="topo">' + bolinhaHTML(st) + '<div class="col-nome">' + lojaChipHTML(it.loja) + '<div class="nome">' + nomeObs(it) + '</div></div>' + (it.unidade === "un" ? '<span class="tag-un">un</span>' : '') + '</div>';
       h += '<div class="dois"><div><div class="r">Pedido</div><div class="v">' + pedidoResumo(it) + '</div></div>' +
         '<div><div class="r">' + (it.unidade === "un" ? "Recebido" : "Pesado") + '</div><div class="v">' + recebidoResumo(it) + '</div></div></div>';
       if (st === "divergente" && d) h += '<div class="faixa-alerta amarelo"><span>⚠️ ' + fmtDiferenca(it, d) + '</span><span class="ver">Ver detalhe ›</span></div>';
@@ -591,9 +597,10 @@
     var rid = lancar.rid && lancar.key === [lojaSel, nf, produto, pedido].join("|") ? lancar.rid : "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
     lancar.rid = rid; lancar.key = [lojaSel, nf, produto, pedido].join("|");
     ocupado = true; $("btn-lancar").disabled = true; $("btn-lancar").textContent = "Salvando…";
-    api("nm_criar", { loja: lojaSel, nf: nf, itens: JSON.stringify([{ produto: produto, pedido: pedido, unidade: un ? "un" : "kg" }]), rid: rid }).then(function () {
+    api("nm_criar", { loja: lojaSel, nf: nf, itens: JSON.stringify([{ produto: produto, pedido: pedido, unidade: un ? "un" : "kg", obs: String(obsTxt || "").trim().slice(0, 80) }]), rid: rid }).then(function () {
       lancar.rid = null;
-      aviso = "✅ Pedido lançado: " + lojaSel + " · " + produto + " · " + (un ? pedido + " un" : fmtKg(pedido));
+      aviso = "✅ Pedido lançado: " + lojaSel + " · " + produto + (String(obsTxt || "").trim() ? " · " + String(obsTxt).trim() : "") + " · " + (un ? pedido + " un" : fmtKg(pedido));
+      obsTxt = "";
       return carregar();
     }).catch(function (e) { if (e.code !== "PAIR") { aviso = "⚠️ " + e.message + " Nada foi perdido: toque em Lançar de novo."; } })
       .then(function () { ocupado = false; $("btn-lancar").disabled = false; $("btn-lancar").textContent = "➕ Lançar pedido"; render(); if (aviso) toast(aviso); });
@@ -730,7 +737,7 @@
       h += '<div class="rel-tab"><div class="rel-lin cab-l"><span>Produto</span><span>Pedido</span><span>Recebido</span><span>Diferença</span></div>';
       p.itens.forEach(function (it) {
         var s = statusDe(it);
-        h += '<div class="rel-lin ' + (s === "divergente" ? "amarelo" : s === "zero" ? "rosa" : "") + '"><span class="p">' + esc(it.produto) + '</span><span>' + fmtPedidoRel(it) + '</span>' +
+        h += '<div class="rel-lin ' + (s === "divergente" ? "amarelo" : s === "zero" ? "rosa" : "") + '"><span class="p">' + nomeObs(it) + '</span><span>' + fmtPedidoRel(it) + '</span>' +
           '<span>' + esc(fmtRecebidoRel(it)) + '</span><span class="d">' + esc(fmtDifRel(it) || "—") + ' ' + marcaRel(s) + '</span></div>';
       });
       var c = contagemRel(p.itens);
@@ -796,6 +803,7 @@
     if (e.target.id === "qtd-kg") qtdKg = e.target.value;
     if (e.target.id === "peso-txt") pesoTxt = e.target.value;
     if (e.target.id === "nf") nfTxt = e.target.value;
+    if (e.target.id === "obs") obsTxt = e.target.value;
   });
   document.addEventListener("change", function (e) {
     if (e.target.id === "produto") { produto = e.target.value; render(); }

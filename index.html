@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&display=swap">
 <link rel="icon" href="data:,">
-<script src="config.js?v=20261214"></script>
+<script src="config.js?v=20261215"></script>
 <style>
 :root{--or:#F58444;--am:#F2B140;--rosa:#D41B62;--verde:#ABC743;--tq:#0B9A9D;--red:#B71C1C;--ink:#000;--paper:#FFFBF6}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -382,7 +382,7 @@ document.addEventListener('click', function(ev){
   else if(a==='trocaPin'){ S.pinMode='change'; S.pinNext='aparelhos'; S.tela='pin'; render(); }
   else if(a==='goSaida'){ S.tela='saida'; S.sel=null; S.filtro=''; render(); }
   else if(a==='home'){ S.tela='home'; S.sel=null; render(); }
-  else if(a==='nm'){ location.href='nutrimaster.html?k='+encodeURIComponent(K)+'&v=20261214b'; }
+  else if(a==='nm'){ location.href='nutrimaster.html?k='+encodeURIComponent(K)+'&v=20261215'; }
   else if(a==='pedidos'){ if(S.pedidosUrl) location.href=S.pedidosUrl; else toast('Link do painel de pedidos não configurado.'); }
   else if(a==='pick'){ var it=byId(id); S.sel=id; S.q=stepOf(it); if(S.msg&&!(Date.now()<S.undoUntil)) S.msg=null; render(); window.scrollTo(0,0); }
   else if(a==='menos'||a==='mais'){ var it2=byId(S.sel), st=stepOf(it2), cur=readQ('qtd')||0; cur = a==='mais'? cur+st : Math.max(0, cur-st); S.q=Math.round(cur*1000)/1000; $('qtd').value=fmt(S.q); }
