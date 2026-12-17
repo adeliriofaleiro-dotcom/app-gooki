@@ -10,7 +10,7 @@
   var ETAPAS = ["Planejado", "Revisado", "Executado", "Acompanhado"];
   var PRIO = { alta: 0, media: 1, seguinte: 2 };
   var EMO = { verde: "🟢", amarelo: "🟡", vermelho: "🔴" };
-  var COR = { verde: "#ABC743", amarelo: "#F2B140", vermelho: "#B71C1C", none: "#D9D0C5" };
+  var COR = { verde: "#ABC743", amarelo: "#F2B140", vermelho: "#3A2412", none: "#E7D8C4" };
   var CLICK_KEY = "gooki_painel_cliques_v1";
 
   function dia(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
@@ -263,6 +263,37 @@
     if (st === "agora") return "Agora";
     return "Falta";
   }
+  function rotuloClique(id) {
+    var mapa = {
+      "card:pedidos": "Card de pedidos",
+      "card:estoque": "Card de estoque",
+      "card:recompra": "Card de recompra",
+      "card:marco": "Card do próximo marco",
+      uso: "Uso neste celular"
+    }, resto, sol, i;
+    if (mapa[id]) return mapa[id];
+    if (id.indexOf("loja:") === 0) return "Loja " + id.slice(5);
+    if (id.indexOf("copiar:") === 0) return "Copiou o lembrete da loja " + id.slice(7);
+    if (id.indexOf("sol:") === 0) {
+      sol = acharSolucao(id.slice(4));
+      return sol ? "Abriu o detalhe da ferramenta " + sol.nome : "Abriu o detalhe de uma ferramenta";
+    }
+    if (id.indexOf("mapa:") === 0) {
+      for (i = 0; i < MAPA.length; i++) if (MAPA[i].id === id.slice(5)) return MAPA[i].nome;
+      return "Passo do mapa";
+    }
+    if (id.indexOf("abrir:") === 0) {
+      resto = id.slice(6);
+      if (resto.indexOf("loja-") === 0) return "Abriu os pedidos da loja " + resto.slice(5);
+      if (resto === "nm" || resto === "pedidos") return "Abriu Pedidos NutriMaster";
+      if (resto === "lucra") return "Abriu o Relatório Lucra";
+      if (resto === "estoque") return "Abriu o Controle de Estoque";
+      sol = acharSolucao(resto);
+      if (sol) return "Abriu o detalhe da ferramenta " + sol.nome;
+      return "Abriu um link";
+    }
+    return "Toque no painel";
+  }
 
   var SOLUCOES = [
     { id: "nm", nome: "Pedidos NutriMaster", status: "noar", tipo: "nm", quem: "A Ariane lança. A cozinha pesa e conta no tablet.", oQue: "Pedido de cada loja, peso ou quantidade recebida e o que já está na caixa.", dados: "Na planilha do estoque, na parte de pedidos da NutriMaster." },
@@ -322,7 +353,7 @@
     textoQuando: textoQuando, textoMedia: textoMedia, textoRegra: textoRegra, mensagemLoja: mensagemLoja,
     resumoEstoque: resumoEstoque, resumoPedidos: resumoPedidos, resumoRecompra: resumoRecompra,
     proximoMarco: proximoMarco, filtrarMapa: filtrarMapa, hrefSolucao: hrefSolucao, acharSolucao: acharSolucao,
-    rotuloPrioridade: rotuloPrioridade, pior: pior
+    rotuloPrioridade: rotuloPrioridade, rotuloClique: rotuloClique, pior: pior
   };
 
   if (typeof document === "undefined") return;
@@ -374,7 +405,8 @@
     }
     return h + "</div>";
   }
-  function cardTopo(id, titulo, model, erro, aviso) {
+  function cardTopo(id, titulo, model, erro, aviso, pulsa) {
+    var ponto = pulsa ? '<span class="ponto-alerta pulso" aria-hidden="true"></span>' : "";
     if (erro) {
       return '<button type="button" class="tcard aviso-card" data-abre="' + esc(id) + '"><span class="tt">' + esc(titulo) + '</span><span class="grande aviso-txt">Aviso</span><span class="linha">' + esc(erro) + "</span></button>";
     }
@@ -383,12 +415,19 @@
     }
     var nome = model.grande && String(model.grande).length > 16 ? " grande nome" : " grande";
     return '<button type="button" class="tcard nv-' + esc(model.nivel) + '" data-abre="' + esc(id) + '">' +
-      '<span class="tt">' + EMO[model.nivel] + " " + esc(titulo) + "</span>" +
+      '<span class="tt">' + ponto + EMO[model.nivel] + " " + esc(titulo) + "</span>" +
       '<span class="' + nome.trim() + '">' + esc(model.grande) + "</span>" +
       '<span class="linha">' + esc(model.linha) + "</span>" +
       '<span class="sub">' + esc(model.sub) + "</span>" +
       (aviso ? '<span class="sub aviso-txt">' + esc(aviso) + "</span>" : "") +
       "</button>";
+  }
+  function quaisPulsam(ped, est, rec) {
+    var ids = [];
+    if (rec && rec.nivel === "vermelho") ids.push("recompra");
+    if (ped && ped.nivel === "vermelho") ids.push("pedidos");
+    if (est && est.nivel === "vermelho") ids.push("estoque");
+    return ids.slice(0, 2);
   }
 
   function renderNav() {
@@ -419,11 +458,13 @@
     if (m) marco = { nivel: m.etapas.indexOf("espera") >= 0 || m.etapas.indexOf("agora") >= 0 ? "amarelo" : "verde", grande: m.nome, linha: m.agora, sub: "30 dias" };
     if (estado.estoqueAviso) avisos.push(estado.estoqueAviso);
     if (estado.nmAviso) avisos.push(estado.nmAviso);
+    var pulsa = quaisPulsam(ped, est, rec);
+    function acende(id) { return pulsa.indexOf(id) >= 0; }
     $("topo").innerHTML =
-      cardTopo("pedidos", "Pedidos NutriMaster", ped, estado.nmErro, null) +
-      cardTopo("estoque", "Estoque", est, estado.estoqueErro, null) +
-      cardTopo("recompra", "Recompra", rec, estado.nmErro, null) +
-      cardTopo("marco", "Próximo marco", marco, null, null);
+      cardTopo("pedidos", "Pedidos NutriMaster", ped, estado.nmErro, null, acende("pedidos")) +
+      cardTopo("estoque", "Estoque", est, estado.estoqueErro, null, acende("estoque")) +
+      cardTopo("recompra", "Recompra", rec, estado.nmErro, null, acende("recompra")) +
+      cardTopo("marco", "Próximo marco", marco, null, null, false);
     var av = $("aviso-topo");
     av.textContent = avisos.join(" ");
     av.classList.toggle("oculto", !avisos.length);
@@ -578,7 +619,7 @@
     for (i = 0; i < rec.lojas.length; i++) {
       h += '<div class="lin"><span>' + EMO[rec.lojas[i].nivel] + " " + esc(rec.lojas[i].loja) + "</span><span>" + esc(rec.lojas[i].rotulo) + "</span></div>";
     }
-    h += '<p class="nota">Toque na loja aqui embaixo para o lembrete. Nada é enviado sozinho.</p>';
+    h += '<p class="nota">Feche esta janela e toque na loja abaixo para ver o lembrete. Nada é enviado sozinho.</p>';
     abrirModal("card:recompra", "Recompra das 3 lojas", h, rec.nivel);
   }
   function popupMarco() {
@@ -643,20 +684,6 @@
     }
     h += "<p class=\"nota\">Estes números ficam só neste celular, por enquanto.</p>";
     abrirModal("uso", "Uso neste celular", h, "amarelo", true);
-  }
-  function rotuloClique(id) {
-    var mapa = {
-      "card:pedidos": "Card de pedidos", "card:estoque": "Card de estoque", "card:recompra": "Card de recompra", "card:marco": "Card do próximo marco", uso: "Uso neste celular"
-    };
-    if (mapa[id]) return mapa[id];
-    if (id.indexOf("loja:") === 0) return "Loja " + id.slice(5);
-    if (id.indexOf("sol:") === 0) { var s = acharSolucao(id.slice(4)); return s ? s.nome : id; }
-    if (id.indexOf("mapa:") === 0) {
-      var i;
-      for (i = 0; i < MAPA.length; i++) if (MAPA[i].id === id.slice(5)) return MAPA[i].nome;
-    }
-    if (id.indexOf("abrir:") === 0) return "Abriu " + id.slice(6);
-    return id;
   }
   function acharMapa(id) {
     var i;

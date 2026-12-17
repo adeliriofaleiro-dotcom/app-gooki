@@ -144,4 +144,16 @@ var src = fs.readFileSync("painel.js", "utf8");
 assert.strictEqual(src.toLowerCase().indexOf("fornecedor"), -1);
 assert.strictEqual(src.indexOf("R$"), -1);
 
+assert.strictEqual(R.rotuloClique("abrir:loja-Pituba"), "Abriu os pedidos da loja Pituba");
+assert.strictEqual(R.rotuloClique("abrir:nm"), "Abriu Pedidos NutriMaster");
+assert.strictEqual(R.rotuloClique("abrir:pedidos"), "Abriu Pedidos NutriMaster");
+assert.strictEqual(R.rotuloClique("sol:metricool"), "Abriu o detalhe da ferramenta Metricool");
+assert.strictEqual(R.rotuloClique("abrir:hubnexxo"), "Abriu o detalhe da ferramenta HubNexxo");
+assert.strictEqual(R.rotuloClique("copiar:Barra"), "Copiou o lembrete da loja Barra");
+assert.ok(R.rotuloClique("abrir:loja-Pituba").indexOf("loja-") < 0);
+["abrir:nm", "abrir:loja-Pituba", "sol:metricool", "copiar:Barra"].forEach(function (id) {
+  var t = R.rotuloClique(id);
+  assert.ok(t.indexOf(":") < 0, t);
+});
+
 console.log("painel.test.js ok");
