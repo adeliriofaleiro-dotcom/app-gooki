@@ -23,6 +23,7 @@ main{padding:18px;max-width:1100px;margin:0 auto}
 h2{font-size:32px;margin:4px 0 8px;font-weight:700}
 .note{font-size:18px;color:#333;margin:0 0 14px}
 button{font-family:inherit;color:#000}
+a.pill{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .pill{min-height:56px;padding:12px 26px;border-radius:999px;font-size:20px;font-weight:700;cursor:pointer;line-height:1.2;background:#fff;border:3px solid var(--or)}
 .pill.pri{background:var(--or)}
 .pill.on{background:var(--or);border-color:#000}
@@ -137,6 +138,7 @@ function start(){
     document.title = S.perfil==='ariane' ? 'App Gooki – Ariane' : 'App Gooki';
     if(!S.paired){ S.itens=[]; try{ localStorage.removeItem('ag_itens_'+K); }catch(e){} S.tela='pair'; render(); return; }
     S.tela = S.perfil==='ariane' ? 'inicio' : 'home';
+    if(S.perfil==='ariane') aplicarHashAriane();
     render(); return load();
   }).catch(function(e){ if(/negado/i.test(e.message)) invalid(); else { $('main').innerHTML='<div class="banner err">'+esc(e.message)+'</div><div class="row"><button class="pill pri" onclick="location.reload()">Tentar de novo</button></div>'; } });
   setInterval(function(){ if(S.perfil && S.paired && S.tela!=='pin' && !S.sel && !S.entSel && document.visibilityState==='visible') load(); }, 60000);
@@ -151,13 +153,20 @@ function load(){
 }
 
 // ------------------------------------------------ telas
+function aplicarHashAriane(){
+  var h=(location.hash||'').replace(/^#/,'').split(/[?&]/)[0];
+  if(!/^(inicio|entrada|comprar|saida|aparelhos)$/.test(h)) return;
+  if(S.secure && /^(entrada|comprar|aparelhos)$/.test(h) && !ses()){ S.pinNext=h; S.pinMode=S.pinSet?'enter':'create'; S.tela='pin'; }
+  else { S.tela=h; if(h==='aparelhos') loadDevs(); }
+}
 function nav(){
   var n=$('nav');
   if(S.perfil!=='ariane' || !S.paired){ n.style.display='none'; return; }
   n.style.display='flex';
   var tabs=[['inicio','🏠 Início'],['entrada','⬅️ Entrada'],['comprar','🛒 Comprar'],['saida','➡️ Saída']];
   if(S.secure||S.adm) tabs.push(['aparelhos','🔐 Aparelhos']);
-  n.innerHTML = tabs.map(function(t){ return '<button class="pill'+(S.tela===t[0]?' on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>'; }).join('')+
+  n.innerHTML = '<a class="pill pri" href="painel.html?k='+encodeURIComponent(K)+'">📊 Painel</a>'+
+    tabs.map(function(t){ return '<button class="pill'+(S.tela===t[0]?' on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>'; }).join('')+
     (S.pedidosUrl?'<button class="pill" data-act="pedidos" id="navPed">📋 Pedidos dos clientes</button>':'')+
     (S.nm?'<button class="pill" data-act="nm" id="navNm">🥖 Pedidos NutriMaster</button>':'');
 }
@@ -382,7 +391,7 @@ document.addEventListener('click', function(ev){
   else if(a==='trocaPin'){ S.pinMode='change'; S.pinNext='aparelhos'; S.tela='pin'; render(); }
   else if(a==='goSaida'){ S.tela='saida'; S.sel=null; S.filtro=''; render(); }
   else if(a==='home'){ S.tela='home'; S.sel=null; render(); }
-  else if(a==='nm'){ location.href='nutrimaster.html?k='+encodeURIComponent(K)+'&v=20261215b'; }
+  else if(a==='nm'){ location.href='nutrimaster.html?k='+encodeURIComponent(K)+'&v=20261217a'; }
   else if(a==='pedidos'){ if(S.pedidosUrl) location.href=S.pedidosUrl; else toast('Link do painel de pedidos não configurado.'); }
   else if(a==='pick'){ var it=byId(id); S.sel=id; S.q=stepOf(it); if(S.msg&&!(Date.now()<S.undoUntil)) S.msg=null; render(); window.scrollTo(0,0); }
   else if(a==='menos'||a==='mais'){ var it2=byId(S.sel), st=stepOf(it2), cur=readQ('qtd')||0; cur = a==='mais'? cur+st : Math.max(0, cur-st); S.q=Math.round(cur*1000)/1000; $('qtd').value=fmt(S.q); }
@@ -401,6 +410,12 @@ document.addEventListener('input', function(ev){
   if(ev.target.id==='filtro'){ S.filtro=ev.target.value; var l=$('lista'); if(l){ var act=S.tela==='entrada'?'entPick':'pick'; l.innerHTML=filtrados().map(function(i){return itemBtn(i,false,act);}).join(''); } }
 });
 window.addEventListener('online',function(){net(true);}); window.addEventListener('offline',function(){net(false);});
+window.addEventListener('hashchange', function(){
+  if(S.perfil!=='ariane' || !S.paired || S.tela==='pair') return;
+  aplicarHashAriane();
+  render();
+  window.scrollTo(0,0);
+});
 start();
 })();
 </script>

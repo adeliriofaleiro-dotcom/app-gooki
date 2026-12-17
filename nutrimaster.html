@@ -374,7 +374,16 @@
       if (r.secure && !r.paired) { irParear(); return; }
       if (!r.nm) { gate("<b>A API ainda não tem os Pedidos NutriMaster.</b> Avise a Ariane."); return; }
       perfil = r.perfil;
+      var abaUrl = new URLSearchParams(location.search).get("aba") || "";
       aba = ehAriane() ? "cruzamento" : "cozinha";
+      if (ehAriane() && ["ariane", "cozinha", "cruzamento", "relatorio"].indexOf(abaUrl) >= 0) aba = abaUrl;
+      if (ehAriane()) {
+        var linkPainel = document.createElement("a");
+        linkPainel.className = "btn contorno-preto";
+        linkPainel.href = "painel.html?k=" + encodeURIComponent(K);
+        linkPainel.textContent = "📊 Painel";
+        $("voltar-inicio").insertAdjacentElement("beforebegin", linkPainel);
+      }
       var cp = $("chip-perfil"); cp.textContent = ehAriane() ? "Ariane" : "Cozinha"; cp.classList.remove("oculto");
       document.title = "App Gooki – Pedidos NutriMaster" + (ehAriane() ? " – Ariane" : "");
       return carregar();

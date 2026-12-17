@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#F58444">
+<title>App Gooki – Painel Geral</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&display=swap">
+<script src="config.js?v=20261215b"></script>
+<style>
+:root{--or:#F58444;--am:#F2B140;--verde:#ABC743;--ink:#3A2412;--paper:#FFFBF6;--card:#fff;--linha:rgba(58,36,18,.28)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'Josefin Sans','Century Gothic','Trebuchet MS',sans-serif;font-size:18px;line-height:1.35}
+body.travado{overflow:hidden}
+header{background:var(--or);color:var(--ink);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;z-index:6}
+header h1{margin:0;font-size:28px;font-weight:700}
+header h1 small{display:block;font-size:16px;font-weight:700}
+.net{font-size:16px;font-weight:700;background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:4px 12px}
+.net.off{background:var(--ink);color:#fff;border-color:var(--ink)}
+.uso{font:inherit;font-weight:700;background:transparent;color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;min-height:40px;padding:0 12px;cursor:pointer}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;background:var(--am);-webkit-overflow-scrolling:touch}
+nav a{flex:0 0 auto}
+a.pill,button.pill{font:inherit;font-weight:700;color:var(--ink);background:#fff;border:1.5px solid var(--or);border-radius:999px;min-height:56px;padding:10px 18px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+a.pill.on,button.pill.pri{background:var(--or);color:var(--ink)}
+a.pill:focus,button:focus,.tcard:focus,.lcard:focus,.hcard:focus,.mcard:focus,.chip:focus{outline:2px solid var(--ink);outline-offset:2px}
+main{padding:8px 14px 48px;max-width:1100px;margin:0 auto}
+section{margin-top:18px}
+h2{font-size:28px;margin:0 0 4px}
+.nota{color:rgba(58,36,18,.78);margin:0 0 12px}
+.quatro{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tcard{font:inherit;text-align:left;background:var(--card);border:1.5px solid var(--linha);border-radius:22px;padding:14px;min-height:148px;display:flex;flex-direction:column;gap:4px;cursor:pointer;color:var(--ink)}
+.tcard.nv-verde{border-top:8px solid var(--verde)}
+.tcard.nv-amarelo{border-top:8px solid var(--am)}
+.tcard.nv-vermelho{border-top:8px solid var(--ink)}
+.tcard.espera{cursor:default}
+.tcard.aviso-card{border-style:dashed}
+.tt{font-weight:700;font-size:16px}
+.grande{font-size:34px;font-weight:700;line-height:1.05}
+.grande.nome{font-size:22px}
+.linha{font-weight:700}
+.sub{font-size:16px}
+.aviso-txt{color:rgba(58,36,18,.78)}
+.lojas{display:grid;grid-template-columns:1fr;gap:12px}
+.lcard,.hcard,.mcard{font:inherit;text-align:left;background:var(--card);border:1.5px solid var(--linha);border-radius:22px;padding:14px;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;gap:6px}
+.lcard.nv-verde{border-left:8px solid var(--verde)}
+.lcard.nv-amarelo{border-left:8px solid var(--am)}
+.lcard.nv-vermelho{border-left:8px solid var(--ink)}
+.rotulo{font-size:22px;font-weight:700}
+.quando,.media,.porque{font-size:17px}
+.barra{display:flex;height:14px;border-radius:999px;overflow:hidden;background:#F3E6D4;border:1.5px solid var(--linha);margin-top:4px}
+.barra > i{display:block;height:100%}
+.grade{display:grid;grid-template-columns:1fr;gap:12px}
+.hcard{min-height:112px;justify-content:space-between}
+.hn{font-size:22px;font-weight:700}
+.quatro > *,.lojas > *,.grade > *{min-width:0}
+nav{max-width:100%}
+.selo{display:inline-flex;align-items:center;border-radius:999px;padding:4px 10px;font-weight:700;font-size:16px;max-width:100%;color:var(--ink)}
+.selo.noar{background:var(--verde)}
+.selo.andamento,.selo.aviso-selo{background:var(--am)}
+.selo.prio{background:#fff;border:1.5px solid var(--linha)}
+.selo.area{background:#fff6e4;border:1.5px solid var(--or)}
+.selos{display:flex;gap:8px;flex-wrap:wrap}
+.etapas{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.et{border-radius:999px;padding:4px 8px;font-size:16px;font-weight:700;background:#F3E6D4;color:var(--ink)}
+.et.feito{background:var(--verde)}
+.et.agora{background:var(--am);border:1.5px solid var(--linha)}
+.et.espera{background:#fff;border:1.5px dashed var(--linha);color:rgba(58,36,18,.72)}
+.seta{font-weight:700}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.chip{font:inherit;font-weight:700;min-height:52px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--linha);background:#fff;color:var(--ink);cursor:pointer}
+.chip.on{background:var(--or);border-color:var(--or);color:var(--ink)}
+.aviso-bloco{background:#fff;border:1.5px solid var(--linha);border-radius:16px;padding:12px;font-weight:700;color:var(--ink)}
+.gate{padding:28px 18px;max-width:640px;margin:0 auto}
+.gate h2{font-size:32px}
+.so{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.oculto{display:none!important}
+.modal{position:fixed;inset:0;background:rgba(58,36,18,.4);z-index:20;display:flex;align-items:flex-end;justify-content:center;padding:10px}
+.caixa{background:var(--paper);border-radius:24px 24px 18px 18px;width:100%;max-width:560px;max-height:92vh;overflow:auto;border:1.5px solid var(--linha)}
+.modal-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;font-size:24px;position:sticky;top:0;color:var(--ink)}
+.modal-top.nv-verde{background:var(--verde)}
+.modal-top.nv-amarelo{background:var(--am)}
+.modal-top.nv-vermelho{background:var(--ink);color:#fff}
+.fechar{font:inherit;font-weight:700;min-width:56px;min-height:56px;border-radius:16px;border:1.5px solid var(--linha);background:#fff;color:var(--ink);cursor:pointer}
+#modalCorpo{padding:8px 16px 20px;display:flex;flex-direction:column;gap:10px}
+.lead{font-size:20px;font-weight:700;margin:0}
+.lin{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #f0e4d4;font-size:18px}
+.lin b{text-align:right}
+.obs{background:#fff6e4;border-radius:16px;padding:12px;font-weight:700;margin:0}
+.campo{display:flex;flex-direction:column;gap:6px;font-weight:700}
+textarea{font:inherit;font-size:18px;border:1.5px solid var(--linha);border-radius:16px;padding:10px;min-height:120px;width:100%;color:var(--ink);background:#fff}
+.copy{min-height:1.2em;font-weight:700;margin:0}
+.vezes{color:#6b5344;font-size:15px;margin:4px 0 0}
+.modal-et .et{display:flex;flex-direction:column;align-items:flex-start;border-radius:14px;padding:8px 10px}
+.modal-et .et small{font-weight:700}
+.ponto-alerta{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--ink);margin-right:6px;vertical-align:middle}
+@keyframes gooki-pulso{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:.45}}
+.pulso{animation:gooki-pulso 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.pulso{animation:none}}
+@media(min-width:800px){
+  .quatro{grid-template-columns:repeat(4,1fr)}
+  .lojas{grid-template-columns:repeat(3,1fr)}
+  .grade{grid-template-columns:repeat(2,1fr)}
+  .modal{align-items:center}
+  .caixa{border-radius:24px}
+  header h1{font-size:32px}
+}
+@media(max-width:799px){
+  header{padding:10px 12px}
+  header h1{font-size:24px}
+  nav{padding:8px 10px}
+  a.pill,button.pill{min-height:48px;padding:8px 14px}
+  main{padding:2px 12px 28px}
+  section{margin-top:12px}
+  h2{font-size:22px}
+  .nota{margin:0 0 8px;font-size:16px}
+  .quatro,.lojas,.grade{gap:8px}
+  .tcard{min-height:112px;padding:10px 12px;border-radius:16px}
+  .grande{font-size:28px}
+  .lcard,.hcard,.mcard{padding:10px 12px;border-radius:16px}
+  .hcard{min-height:0}
+  #hub{grid-template-columns:1fr 1fr}
+  .chip{min-height:44px}
+  textarea{min-height:96px}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>App Gooki<small>Painel Geral</small></h1>
+  <div style="display:flex;gap:8px;align-items:center">
+    <button type="button" class="uso oculto" id="btnUso" data-act="uso">Uso</button>
+    <span class="net" id="net">…</span>
+  </div>
+</header>
+<nav id="nav" aria-label="Módulos"></nav>
+<main id="app" class="oculto">
+  <section>
+    <h2>Neste momento</h2>
+    <p class="nota">Toque num card para ver o detalhe.</p>
+    <div class="quatro" id="topo"></div>
+    <p class="nota aviso-txt oculto" id="aviso-topo"></p>
+  </section>
+  <section>
+    <h2>Recompra das lojas</h2>
+    <p class="nota">Pituba, Barra e Alphaville. Toque na loja para o último pedido e um lembrete.</p>
+    <div class="lojas" id="lojas"></div>
+  </section>
+  <section>
+    <h2>Soluções</h2>
+    <p class="nota">Toque para saber o que é, quem usa e onde ficam os dados.</p>
+    <div class="grade" id="hub"></div>
+  </section>
+  <section>
+    <h2>Mapa de evolução</h2>
+    <div id="filtros"></div>
+    <p class="nota" id="legenda-etapas"></p>
+    <div class="grade" id="mapa"></div>
+  </section>
+</main>
+<div id="gate" class="gate"><p>Carregando…</p></div>
+<div class="modal oculto" id="modal">
+  <div class="caixa" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+    <div class="modal-top" id="modalTop"></div>
+    <div id="modalCorpo"></div>
+  </div>
+</div>
+<script src="painel.js?v=20261217b"></script>
+</body>
+</html>
