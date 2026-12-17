@@ -361,9 +361,10 @@
 
   var R = root.GookiPainelRegras;
   var EXEC = root.GOOKI_EXEC || (root.APP_GOOKI_CONFIG && root.APP_GOOKI_CONFIG.exec) || "";
+  var SINAIS_URL = "https://sinais.gooki.com.br";
   var K = "";
   try { K = new URLSearchParams(location.search).get("k") || ""; } catch (e) { K = ""; }
-  var estado = { perfil: null, pedidosUrl: "", nm: false, estoque: null, estoqueErro: null, estoqueAviso: null, pedidos: null, nmErro: null, nmAviso: null, filtroH: "30", filtroA: "todas", modal: null, carregando: false, aba: "geral", eixo: "todos", swot: "todas", stSug: "pendente", subOp: "operacional", nfFiltro: "geradas", marca: "9014316", store: null };
+  var estado = { perfil: null, pedidosUrl: "", nm: false, estoque: null, estoqueErro: null, estoqueAviso: null, pedidos: null, nmErro: null, nmAviso: null, filtroH: "30", filtroA: "todas", modal: null, carregando: false, aba: "geral", eixo: "todos", swot: "todas", stSug: "pendente", subOp: "operacional", nfFiltro: "geradas", marca: "9014316", store: null, sinaisRemotos: [], sinaisErro: "", fotoPendente: null, fotoBlobUrls: [] };
   if (root.GookiComandoRegras) estado.store = root.GookiComandoRegras.lerStore(localStorage);
   try {
     var salvo = JSON.parse(sessionStorage.getItem("gooki_painel_filtro") || "null");
@@ -570,6 +571,7 @@
       store: estado.store || (C ? C.vazio() : null),
       eixo: estado.eixo, swot: estado.swot, status: estado.stSug, sub: estado.subOp, nfFiltro: estado.nfFiltro, marca: estado.marca,
       estoque: est, pedidos: ped, estoqueErro: estado.estoqueErro || "", nmErro: estado.nmErro || "",
+      sinaisRemotos: estado.sinaisRemotos || [], sinaisErro: estado.sinaisErro || "",
       links: {
         nm: hrefSolucao(acharSolucao("nm"), { k: K }),
         estoque: hrefSolucao(acharSolucao("estoque"), { k: K }),
@@ -616,6 +618,7 @@
     registrarClique("aba:" + qual);
     fecharModal();
     render();
+    if (qual === "mercado") carregarSinais();
     window.scrollTo(0, 0);
   }
   function tratarComando(a, t) {
@@ -730,21 +733,49 @@
       return true;
     }
     if (a === "sinal") {
-      sinal = C.acharSinal(estado.store, id);
+      sinal = C.acharSinal(estado.store, id, estado.sinaisRemotos);
       abrirModal("sinal:" + id, sinal ? sinal.titulo : "Sinal", C.htmlPopupSinal(sinal, estado.store), "amarelo");
       return true;
     }
+    if (a === "sinal-vivo") {
+      sinal = (estado.sinaisRemotos || []).filter(function (x) { return x && x.id === id; })[0] || null;
+      abrirModal("sinal:" + id, sinal ? (sinal.title || "Sinal do mercado") : "Sinal", C.htmlPopupSinalVivo(sinal, estado.store), sinal && sinal.urgency === "urgent" ? "vermelho" : "verde");
+      if (sinal && sinal.has_photo) carregarFotoSinal(sinal.id);
+      return true;
+    }
     if (a === "ver-anotacoes") { abrirModal("sinal:anotacoes", "Suas anotações", C.htmlPopupAnotacoes(estado.store), "verde"); return true; }
-    if (a === "novo-sinal") { abrirModal("novo-sinal", "Sinal de mercado", C.htmlFormSinal(), "amarelo"); return true; }
+    if (a === "novo-sinal") {
+      estado.fotoPendente = null;
+      abrirModal("novo-sinal", "Registrar sinal do mercado", C.htmlFormSinal(), "amarelo");
+      return true;
+    }
+    if (a === "set-urgencia") {
+      var uVal = qual === "urgent" ? "urgent" : "normal";
+      var inp = $("sinal-urgencia");
+      if (inp) inp.value = uVal;
+      var btns = document.querySelectorAll('[data-act="set-urgencia"]');
+      for (var bi = 0; bi < btns.length; bi++) {
+        var ativo = btns[bi].getAttribute("data-qual") === uVal;
+        btns[bi].classList.toggle("on", ativo);
+        btns[bi].setAttribute("aria-pressed", ativo ? "true" : "false");
+      }
+      return true;
+    }
+    if (a === "remover-foto") {
+      estado.fotoPendente = null;
+      var finp = $("sinal-foto"), fprev = $("sinal-foto-prev"), frm = $("sinal-foto-rm"), fst = $("sinal-foto-status");
+      if (finp) finp.value = "";
+      if (fprev) { fprev.src = ""; fprev.classList.add("oculto"); }
+      if (frm) frm.classList.add("oculto");
+      if (fst) fst.textContent = "Toque para escolher uma foto ou print do celular (comprimido automaticamente).";
+      return true;
+    }
     if (a === "salvar-sinal") {
-      res = C.registrarSinal(estado.store, { titulo: campoValor("sinal-titulo"), onde: campoValor("sinal-onde"), nota: campoValor("sinal-nota") });
-      if (!res.ok) { mostrarErro(res.erro); return true; }
-      gravar(res.store, { tipo: "sinal", quando: new Date().toISOString(), resumo: "Registrou um sinal de mercado", dados: { id: res.item.id } });
-      abrirModal("salvou-sinal", "Sinal registrado", '<p class="lead">A anotação ficou neste celular. Você pode enviá-la para Sugestões.</p>', "verde");
+      enviarSinalVivo();
       return true;
     }
     if (a === "enviar-sinal") {
-      sinal = C.acharSinal(estado.store, id);
+      sinal = C.acharSinal(estado.store, id, estado.sinaisRemotos);
       if (!sinal) { mostrarErro("Não achei este sinal."); return true; }
       res = C.enviarParaSugestoes(estado.store, sinal);
       gravar(res.store, { tipo: "enviar-sinal", quando: new Date().toISOString(), resumo: "Enviou um sinal para Sugestões", dados: { id: id } });
@@ -770,12 +801,134 @@
     var b = $("modal").querySelector(".fechar");
     if (b) b.focus();
   }
+  function limparBlobUrls() {
+    while (estado.fotoBlobUrls && estado.fotoBlobUrls.length) {
+      try { URL.revokeObjectURL(estado.fotoBlobUrls.pop()); } catch (e) {}
+    }
+  }
   function fecharModal() {
     if (root.GookiDispositivos) root.GookiDispositivos.fecharModal();
+    limparBlobUrls();
+    estado.fotoPendente = null;
     estado.modal = null;
     $("modal").classList.add("oculto");
     $("modalCorpo").innerHTML = "";
     document.body.classList.remove("travado");
+  }
+  function sinaisHeaders(comJson) {
+    var h = { Authorization: "Bearer " + K, "X-Gooki-Key": K };
+    if (comJson) h["Content-Type"] = "application/json";
+    return h;
+  }
+  function carregarSinais() {
+    if (!K || typeof fetch !== "function") return Promise.resolve();
+    return fetch(SINAIS_URL + "/signals", { headers: sinaisHeaders(false), cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (j) {
+        if (j && Array.isArray(j.signals)) {
+          estado.sinaisRemotos = j.signals;
+          estado.sinaisErro = "";
+          if (estado.aba === "mercado") render();
+        }
+      }, function () {
+        estado.sinaisErro = "Não consegui sincronizar os sinais na nuvem agora (mostrando os salvos).";
+        if (estado.aba === "mercado") render();
+      });
+  }
+  function carregarFotoSinal(id) {
+    var wrap = $("sinalFotoWrap");
+    if (!wrap || !K) return;
+    fetch(SINAIS_URL + "/signals/" + encodeURIComponent(id) + "/photo", { headers: sinaisHeaders(false), cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.blob(); })
+      .then(function (blob) {
+        var url = URL.createObjectURL(blob);
+        estado.fotoBlobUrls.push(url);
+        var alvo = $("sinalFotoWrap");
+        if (!alvo || alvo.getAttribute("data-foto-id") !== id) return;
+        alvo.innerHTML = "";
+        var img = document.createElement("img");
+        img.className = "foto-prev";
+        img.alt = "Foto anexada ao sinal";
+        img.src = url;
+        alvo.appendChild(img);
+      }, function () {
+        var alvo = $("sinalFotoWrap");
+        if (alvo && alvo.getAttribute("data-foto-id") === id) {
+          alvo.innerHTML = '<p class="nota" style="margin:0">Não consegui carregar a foto agora.</p>';
+        }
+      });
+  }
+  function comprimirImagem(file) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onerror = function () { reject(new Error("Não consegui ler a imagem.")); };
+      reader.onload = function () {
+        var img = new Image();
+        img.onerror = function () { reject(new Error("Formato de imagem inválido.")); };
+        img.onload = function () {
+          function gerar(maxDim, qual) {
+            var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+              else { w = Math.round(w * maxDim / h); h = maxDim; }
+            }
+            var c = document.createElement("canvas");
+            c.width = Math.max(1, w);
+            c.height = Math.max(1, h);
+            var ctx = c.getContext("2d");
+            ctx.drawImage(img, 0, 0, c.width, c.height);
+            var dataUrl = c.toDataURL("image/jpeg", qual);
+            var b64 = dataUrl.split(",")[1] || "";
+            return { dataUrl: dataUrl, base64: b64, mime: "image/jpeg", kb: Math.round((b64.length * 3 / 4) / 1024) };
+          }
+          var out = gerar(1000, 0.78);
+          if (out.base64.length > 380000) out = gerar(800, 0.62);
+          if (out.base64.length > 395000) out = gerar(640, 0.5);
+          if (out.base64.length > 400000) { reject(new Error("Foto ainda muito grande. Tente um print mais leve.")); return; }
+          resolve(out);
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+  function enviarSinalVivo() {
+    var C = root.GookiComandoRegras;
+    var titulo = String(campoValor("sinal-titulo") || "").trim();
+    var onde = String(campoValor("sinal-onde") || "Salvador/BA").trim() || "Salvador/BA";
+    var nota = String(campoValor("sinal-nota") || "").trim();
+    var urg = String(campoValor("sinal-urgencia") || "normal") === "urgent" ? "urgent" : "normal";
+    if (!nota && !titulo) { mostrarErro("Escreva o que você percebeu ou viu antes de enviar."); return; }
+    var textoFinal = nota || titulo;
+    var tituloFinal = titulo || textoFinal.slice(0, 80);
+    var btn = $("btnSalvarSinal");
+    if (btn) { btn.disabled = true; btn.textContent = urg === "urgent" ? "Acionando equipe…" : "Enviando…"; }
+    var payload = { title: tituloFinal, where: onde, text: textoFinal, urgency: urg };
+    if (estado.fotoPendente && estado.fotoPendente.base64) {
+      payload.photo_base64 = estado.fotoPendente.base64;
+      payload.photo_mime = estado.fotoPendente.mime || "image/jpeg";
+    }
+    fetch(SINAIS_URL + "/signals", { method: "POST", headers: sinaisHeaders(true), body: JSON.stringify(payload) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j || !j.ok) throw new Error((j && j.error) || ("HTTP " + r.status)); return j; }); })
+      .then(function (j) {
+        estado.fotoPendente = null;
+        if (j.signal) estado.sinaisRemotos = [j.signal].concat(estado.sinaisRemotos || []);
+        registrarClique("salvou-sinal");
+        render();
+        if (urg === "urgent") {
+          var msgU = j.webhook_sent
+            ? '<p class="lead">Enviado como Urgente — equipe acionada agora!</p><p class="nota">Seu sinal' + (j.signal && j.signal.has_photo ? " com foto" : "") + " já disparou o alerta imediato para pesquisa e consenso da equipe.</p>"
+            : '<p class="lead">Sinal urgente salvo na nuvem.</p><p class="nota">O sinal foi registrado com prioridade urgente, mas o alerta imediato não confirmou agora (status ' + esc(String(j.webhook_status || "erro")) + ").</p>";
+          abrirModal("salvou-sinal", "Urgente enviado", msgU, "vermelho", true);
+        } else {
+          abrirModal("salvou-sinal", "Salvo para a revisão semanal", '<p class="lead">Salvo para a revisão semanal.</p><p class="nota">Seu sinal' + (j.signal && j.signal.has_photo ? " com foto" : "") + " entrou na pauta da revisão semanal das quartas-feiras.</p>", "verde", true);
+        }
+      }, function () {
+        var res = C.registrarSinal(estado.store, { titulo: tituloFinal, onde: onde, nota: textoFinal });
+        if (res.ok) gravar(res.store, { tipo: "sinal", quando: new Date().toISOString(), resumo: "Registrou um sinal de mercado (offline)", dados: { id: res.item.id } });
+        estado.fotoPendente = null;
+        abrirModal("salvou-sinal", "Salvo neste celular", '<p class="lead">Sem conexão com o servidor agora.</p><p class="nota">A anotação em texto ficou guardada neste celular para não perder sua ideia.</p>', "amarelo", true);
+      });
   }
   function abrirDispositivos() {
     if (estado.perfil !== "ariane" || !root.GookiDispositivos) return;
@@ -954,6 +1107,7 @@
   }
 
   function carregar() {
+    carregarSinais();
     if (estado.carregando) return;
     estado.carregando = true;
     var fins = 0;
@@ -1039,6 +1193,23 @@
       carregar();
     }, 60000);
   }
+
+  document.addEventListener("change", function (ev) {
+    if (!ev.target || ev.target.id !== "sinal-foto") return;
+    var file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    var fst = $("sinal-foto-status"), fprev = $("sinal-foto-prev"), frm = $("sinal-foto-rm");
+    if (fst) fst.textContent = "Comprimindo foto…";
+    comprimirImagem(file).then(function (img) {
+      estado.fotoPendente = img;
+      if (fprev) { fprev.src = img.dataUrl; fprev.classList.remove("oculto"); }
+      if (frm) frm.classList.remove("oculto");
+      if (fst) fst.textContent = "Foto pronta (" + img.kb + " KB).";
+    }, function (err) {
+      estado.fotoPendente = null;
+      if (fst) fst.textContent = (err && err.message) || "Não consegui usar essa foto.";
+    });
+  });
 
   document.addEventListener("click", function (ev) {
     var t = ev.target.closest("[data-abre],[data-loja],[data-sol],[data-mapa],[data-act],[data-fh],[data-fa],[data-ir]");

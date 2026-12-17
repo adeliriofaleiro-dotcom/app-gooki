@@ -161,6 +161,19 @@ textarea{min-height:96px}
 .fontes-lista{display:flex;flex-direction:column;gap:8px;margin:10px 0;padding:12px 14px;background:var(--paper);border:1px solid var(--linha);border-radius:12px}
 .fontes-tt{font-size:14px;font-weight:500;color:var(--muted)}
 .fontes-lista a{color:var(--ink);font-size:16px;font-weight:500;text-decoration:underline;word-break:break-word}
+.urg-toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.urg-pill{font:inherit;text-align:left;min-height:52px;padding:10px 12px;border-radius:14px;border:1px solid var(--linha);background:var(--card);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:3px}
+.urg-pill b{font-size:15px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.urg-pill small{font-size:14px;font-weight:400;color:var(--muted);line-height:1.35}
+.urg-pill.on{border-color:rgba(58,36,18,.35);background:var(--chip)}
+.urg-pill.urg.on{border-color:var(--alerta);background:var(--alerta-bg);color:var(--alerta)}
+.urg-pill.urg.on small{color:var(--alerta)}
+.foto-box{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:14px;border:1px dashed rgba(58,36,18,.25);background:var(--card);cursor:pointer}
+.foto-box input[type="file"]{font-size:15px;min-height:44px;width:100%}
+.foto-status{font-size:14px;color:var(--muted);line-height:1.4}
+.foto-prev{max-width:100%;max-height:240px;border-radius:12px;object-fit:contain;border:1px solid var(--linha);background:var(--paper)}
+.sinal-foto-wrap{display:flex;flex-direction:column;gap:8px;padding:10px;background:var(--card);border:1px solid var(--linha);border-radius:12px}
+.sinal-texto{white-space:pre-wrap;font-size:16px;line-height:1.55;margin:0;color:var(--ink)}
 @media(min-width:800px){.swot-grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
@@ -210,7 +223,7 @@ textarea{min-height:96px}
   </div>
 </div>
 <script src="dispositivos.js?v=20261217f"></script>
-<script src="comando.js?v=20261217g"></script>
-<script src="painel.js?v=20261217f"></script>
+<script src="comando.js?v=20261217h"></script>
+<script src="painel.js?v=20261217h"></script>
 </body>
 </html>

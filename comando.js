@@ -748,6 +748,8 @@
       pedidos: ctx.pedidos || null,
       estoqueErro: ctx.estoqueErro || "",
       nmErro: ctx.nmErro || "",
+      sinaisRemotos: Array.isArray(ctx.sinaisRemotos) ? ctx.sinaisRemotos : [],
+      sinaisErro: ctx.sinaisErro || "",
       links: ctx.links || { nm: "", estoque: "", pedidos: "" }
     };
   }
@@ -1127,15 +1129,93 @@
       h += '<span class="tt">' + esc(s.titulo) + '</span>';
       h += '<span class="sub">' + esc(s.resumo || s.onde) + '</span></button>';
     });
-    var n = (ctx.store.sinais || []).length;
-    h += '</div><button type="button" class="scard nv-verde" style="margin-top:12px" data-act="ver-anotacoes"><span class="tt">Suas anotações</span><span class="sub">' + (n ? n + (n === 1 ? " sinal registrado" : " sinais registrados") : "Nenhuma anotação ainda") + "</span></button>";
-    h += '<div class="row" style="justify-content:flex-start;margin-top:10px"><button type="button" class="pill pri" data-act="novo-sinal">+ Registrar sinal de mercado</button></div></section>';
+    h += '</div><h3 class="sub-sec">Seus sinais para a equipe</h3>';
+    if (ctx.sinaisErro) h += '<p class="nota">' + esc(ctx.sinaisErro) + '</p>';
+    var remotos = ctx.sinaisRemotos || [];
+    var vistos = {};
+    remotos.forEach(function (r) { if (r && r.id) vistos[r.id] = true; });
+    var locais = (ctx.store.sinais || []).filter(function (s) { return s && !vistos[s.id]; });
+    if (remotos.length || locais.length) {
+      h += '<div class="grade">';
+      remotos.forEach(function (r) {
+        var urg = r.urgency === "urgent";
+        var nv = urg ? "vermelho" : "verde";
+        var selo = urg
+          ? '<span class="selo urgente"><span class="ponto-alerta pulso" aria-hidden="true"></span>Urgente</span>'
+          : (r.category === "oportuno" ? '<span class="selo oportuno">Oportuno</span>' : '<span class="selo">Normal · Semanal</span>');
+        var meta = (r.where || "Salvador/BA") + (r.created_at ? " · " + formatarDataSinal(r.created_at) : "") + (r.has_photo ? " · Foto anexada" : "");
+        h += '<button type="button" class="scard nv-' + nv + '" data-act="sinal-vivo" data-id="' + esc(r.id) + '">';
+        h += selo;
+        h += '<span class="tt">' + esc(r.title || (r.text || "").slice(0, 80)) + '</span>';
+        h += '<span class="sub">' + esc(meta) + '</span></button>';
+      });
+      locais.slice().reverse().forEach(function (l) {
+        h += '<button type="button" class="scard nv-verde" data-act="sinal" data-id="' + esc(l.id) + '">';
+        h += '<span class="selo">Salvo neste celular</span>';
+        h += '<span class="tt">' + esc(l.titulo) + '</span>';
+        h += '<span class="sub">' + esc(l.onde || "Salvador/BA") + '</span></button>';
+      });
+      h += '</div>';
+    } else {
+      h += '<div class="box-suave" style="border-radius:14px;padding:14px"><p class="nota" style="margin:0">Nenhum sinal enviado ainda. Registre percepções, fotos ou prints abaixo para a revisão semanal ou alerta urgente da equipe.</p></div>';
+    }
+    h += '<div class="row" style="justify-content:flex-start;margin-top:12px"><button type="button" class="pill pri" data-act="novo-sinal">+ Registrar sinal do mercado</button></div></section>';
     return h;
   }
-  function acharSinal(store, id) {
+  function formatarDataSinal(iso) {
+    if (!iso) return "";
+    try {
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return String(iso).slice(0, 10);
+      var dd = String(d.getDate()).padStart(2, "0");
+      var mm = String(d.getMonth() + 1).padStart(2, "0");
+      var hh = String(d.getHours()).padStart(2, "0");
+      var mi = String(d.getMinutes()).padStart(2, "0");
+      return dd + "/" + mm + " " + hh + ":" + mi;
+    } catch (e) { return ""; }
+  }
+  function acharSinal(store, id, remotos) {
     var lista = sinaisExemplo().concat(normalizar(store).sinais || []), i;
     for (i = 0; i < lista.length; i++) if (lista[i].id === id) return lista[i];
+    if (Array.isArray(remotos)) {
+      for (i = 0; i < remotos.length; i++) {
+        if (remotos[i] && remotos[i].id === id) {
+          var r = remotos[i];
+          return {
+            id: r.id,
+            titulo: r.title || (r.text || "").slice(0, 80),
+            onde: r.where || "Salvador/BA",
+            nota: r.text || "",
+            urgency: r.urgency || "normal",
+            category: r.category || "",
+            created_at: r.created_at || "",
+            has_photo: !!r.has_photo,
+            photo_url: r.photo_url || null,
+            remoto: true
+          };
+        }
+      }
+    }
     return null;
+  }
+  function htmlPopupSinalVivo(sinal, store) {
+    if (!sinal) return '<p class="aviso-bloco">Sinal não encontrado.</p>';
+    var urg = sinal.urgency === "urgent";
+    var ja = !!(normalizar(store).enviados || {})[sinal.id];
+    var h = '<div class="selos">';
+    h += urg
+      ? '<span class="selo urgente"><span class="ponto-alerta pulso" aria-hidden="true"></span>Urgente · Equipe acionada</span>'
+      : '<span class="selo">Normal · Revisão semanal</span>';
+    h += '<span class="selo">' + esc(sinal.where || sinal.onde || "Salvador/BA") + '</span>';
+    if (sinal.created_at) h += '<span class="selo">' + esc(formatarDataSinal(sinal.created_at)) + '</span>';
+    h += '</div>';
+    h += '<p class="sinal-texto">' + esc(sinal.text || sinal.nota || "") + '</p>';
+    if (sinal.has_photo) {
+      h += '<div class="sinal-foto-wrap" id="sinalFotoWrap" data-foto-id="' + esc(sinal.id) + '"><p class="nota" style="margin:0">Carregando foto anexada…</p></div>';
+    }
+    if (ja) h += '<p class="obs">Já está em Sugestões estratégicas.</p>';
+    else h += '<button type="button" class="pill pri" data-act="enviar-sinal" data-id="' + esc(sinal.id) + '">Enviar para Sugestões</button>';
+    return h;
   }
   function htmlPopupSinal(sinal, store) {
     if (!sinal) return '<p class="aviso-bloco">Sinal não encontrado.</p>';
@@ -1173,12 +1253,23 @@
     return h;
   }
   function htmlFormSinal() {
-    var h = '<p class="lead">Registrar sinal de mercado</p>';
-    h += '<label class="campo">O que você viu<input id="sinal-titulo" maxlength="140"></label>';
-    h += select("sinal-onde", "Onde", [["Salvador/BA", "Salvador/BA"], ["Nacional", "Nacional"]]);
-    h += '<label class="campo">Anotação<textarea id="sinal-nota" maxlength="500" placeholder="Movimento de concorrente ou produto parecido"></textarea></label>';
+    var h = '<p class="lead">Compartilhe uma percepção, ideia ou print para a equipe pesquisar.</p>';
+    h += '<label class="campo">Resumo curto (opcional)<input id="sinal-titulo" maxlength="140" placeholder="Ex.: Concorrente lançou panetone sem açúcar refinado"></label>';
+    h += select("sinal-onde", "Onde", [["Salvador/BA", "Salvador/BA"], ["Nacional", "Nacional"], ["Instagram / Redes", "Instagram / Redes"], ["Loja / Cliente", "Loja / Cliente"]]);
+    h += '<label class="campo">O que você percebeu ou quer pesquisar<textarea id="sinal-nota" maxlength="1500" placeholder="Conte o que viu, preço, ideia ou dúvida para a equipe avaliar"></textarea></label>';
+    h += '<div class="campo"><span>Quando a equipe deve agir</span>';
+    h += '<input type="hidden" id="sinal-urgencia" value="normal">';
+    h += '<div class="urg-toggle" role="group" aria-label="Prioridade do sinal">';
+    h += '<button type="button" class="urg-pill on" data-act="set-urgencia" data-qual="normal" aria-pressed="true"><b>Normal</b><small>Revisão semanal (quartas)</small></button>';
+    h += '<button type="button" class="urg-pill urg" data-act="set-urgencia" data-qual="urgent" aria-pressed="false"><b><span class="ponto-alerta pulso" aria-hidden="true"></span>Urgente</b><small>Mobilizar equipe agora</small></button>';
+    h += '</div></div>';
+    h += '<div class="campo"><span>Anexar foto ou print (opcional)</span>';
+    h += '<label class="foto-box"><input type="file" id="sinal-foto" accept="image/*"><span class="foto-status" id="sinal-foto-status">Toque para escolher uma foto ou print do celular (comprimido automaticamente).</span></label>';
+    h += '<img id="sinal-foto-prev" class="foto-prev oculto" alt="Prévia da foto anexada">';
+    h += '<button type="button" class="pill oculto" id="sinal-foto-rm" data-act="remover-foto">Remover foto</button>';
+    h += '</div>';
     h += '<p id="formErro" class="aviso-bloco oculto"></p>';
-    h += '<button type="button" class="pill pri" data-act="salvar-sinal">Salvar sinal</button>';
+    h += '<button type="button" class="pill pri" id="btnSalvarSinal" data-act="salvar-sinal">Enviar sinal</button>';
     return h;
   }
   function trilhaDe(store, area) {
@@ -1222,7 +1313,7 @@
     htmlAbas: htmlAbas, htmlAba: htmlAba, htmlPopupSugestao: htmlPopupSugestao, htmlFormSugestao: htmlFormSugestao,
     htmlPopupFluxo: htmlPopupFluxo, htmlPopupReceita: htmlPopupReceita, htmlPopupValores: htmlPopupValores,
     htmlPopupContas: htmlPopupContas, htmlPopupNFs: htmlPopupNFs, htmlFormNF: htmlFormNF,
-    htmlPopupMetricas: htmlPopupMetricas, htmlPopupSinal: htmlPopupSinal, htmlPopupAnotacoes: htmlPopupAnotacoes,
+    htmlPopupMetricas: htmlPopupMetricas, htmlPopupSinal: htmlPopupSinal, htmlPopupSinalVivo: htmlPopupSinalVivo, htmlPopupAnotacoes: htmlPopupAnotacoes,
     htmlFormSinal: htmlFormSinal, htmlTrilha: htmlTrilha
   };
 })(typeof window !== "undefined" ? window : globalThis);

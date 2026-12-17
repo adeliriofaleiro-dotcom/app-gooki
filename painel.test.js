@@ -375,4 +375,21 @@ assert.strictEqual(cssPainel.indexOf("font-weight:700"), -1);
 assert.ok(htmlPainel.indexOf('href="manifest.webmanifest"') >= 0);
 assert.strictEqual(JSON.parse(fs.readFileSync("manifest.webmanifest", "utf8")).start_url, undefined);
 
+// Sinais vivos do mercado (Cloudflare KV + foto + urgência)
+var formSinal = C.htmlFormSinal();
+assert.ok(formSinal.indexOf('id="sinal-foto"') >= 0);
+assert.ok(formSinal.indexOf('accept="image/*"') >= 0);
+assert.ok(formSinal.indexOf('data-qual="urgent"') >= 0);
+assert.ok(formSinal.indexOf('data-qual="normal"') >= 0);
+var sinalRemoto = { id: "sig-test-1", title: "Concorrente lançou kit Natal", where: "Salvador/BA", text: "Vi na vitrine hoje", urgency: "urgent", has_photo: true, created_at: "2026-12-17T20:00:00.000Z" };
+var htmlMercVivo = C.htmlAba("mercado", { store: C.vazio(), sinaisRemotos: [sinalRemoto] });
+assert.ok(htmlMercVivo.indexOf("Concorrente lançou kit Natal") >= 0);
+assert.ok(htmlMercVivo.indexOf("Foto anexada") >= 0);
+assert.ok(htmlMercVivo.indexOf("sinal-vivo") >= 0);
+assert.strictEqual((htmlMercVivo.match(/ponto-alerta pulso/g) || []).length, 3);
+var popVivo = C.htmlPopupSinalVivo(sinalRemoto, C.vazio());
+assert.ok(popVivo.indexOf('id="sinalFotoWrap"') >= 0);
+assert.ok(popVivo.indexOf("Urgente") >= 0);
+assert.strictEqual(C.acharSinal(C.vazio(), "sig-test-1", [sinalRemoto]).titulo, "Concorrente lançou kit Natal");
+
 console.log("painel.test.js ok");
