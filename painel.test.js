@@ -340,6 +340,12 @@ assert.ok(nutri.indexOf('id="btnDispositivos"') < 0);
 assert.ok(nutri.indexOf(">Dispositivos<") < 0);
 assert.ok(nutri.indexOf("controlarModal") < 0);
 assert.ok(htmlPainel.indexOf('class="uso oculto" id="btnDispositivos"') >= 0);
+assert.ok(htmlPainel.indexOf("<title>Gestão</title>") >= 0);
+assert.ok(htmlPainel.indexOf("<h1>Gestão<small>Centro de Comando</small></h1>") >= 0);
+assert.ok(src.indexOf('document.title = "Gestão"') >= 0);
+assert.ok(startPainel.indexOf('document.title = "App Gooki"') >= 0);
+assert.ok(index.indexOf("<h1>App Gooki</h1>") >= 0);
+assert.ok(index.indexOf("<title>App Gooki</title>") >= 0);
 
 ["painel.html", "index.html"].forEach(function (f) {
   var t = fs.readFileSync(f, "utf8");

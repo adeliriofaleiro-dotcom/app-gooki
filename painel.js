@@ -1007,7 +1007,7 @@
       estado.perfil = "ariane";
       estado.pedidosUrl = r.pedidosUrl || "";
       estado.nm = !!r.nm;
-      document.title = "App Gooki – Centro de Comando";
+      document.title = "Gestão";
       function abrir() {
         showApp();
         render();

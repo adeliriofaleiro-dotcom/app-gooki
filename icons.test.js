@@ -29,8 +29,8 @@ assert.ok(svg.indexOf("<svg") >= 0);
 });
 
 var manifest = JSON.parse(fs.readFileSync("manifest.webmanifest", "utf8"));
-assert.strictEqual(manifest.name, "App Gooki");
-assert.strictEqual(manifest.short_name, "App Gooki");
+assert.strictEqual(manifest.name, "Gestão");
+assert.strictEqual(manifest.short_name, "Gestão");
 assert.strictEqual(manifest.theme_color, "#F58444");
 assert.strictEqual(manifest.display, "standalone");
 assert.strictEqual(manifest.start_url, undefined);
@@ -49,9 +49,10 @@ assert.ok(maskable && String(maskable.purpose).indexOf("maskable") >= 0);
   assert.ok(html.indexOf('<link rel="icon" type="image/svg+xml" href="icons/icon.svg">') >= 0, file);
   assert.ok(html.indexOf('<meta name="theme-color" content="#F58444">') >= 0, file);
   assert.ok(html.indexOf('<meta name="apple-mobile-web-app-capable" content="yes">') >= 0, file);
-  assert.ok(html.indexOf('<meta name="apple-mobile-web-app-title" content="App Gooki">') >= 0, file);
   assert.ok(html.indexOf('<meta name="apple-mobile-web-app-status-bar-style" content="default">') >= 0, file);
   assert.strictEqual(html.indexOf('href="data:,'), -1, file);
 });
+assert.ok(fs.readFileSync("painel.html", "utf8").indexOf('<meta name="apple-mobile-web-app-title" content="Gestão">') >= 0);
+assert.ok(fs.readFileSync("index.html", "utf8").indexOf('<meta name="apple-mobile-web-app-title" content="App Gooki">') >= 0);
 
 console.log("icons.test.js ok");
