@@ -33,10 +33,7 @@ assert.strictEqual(manifest.name, "App Gooki");
 assert.strictEqual(manifest.short_name, "App Gooki");
 assert.strictEqual(manifest.theme_color, "#F58444");
 assert.strictEqual(manifest.display, "standalone");
-assert.ok(manifest.start_url == null || manifest.start_url === "." || manifest.start_url === "./");
-["/", "/index.html", "/painel.html", "index.html", "painel.html"].forEach(function (ruim) {
-  assert.notStrictEqual(manifest.start_url, ruim);
-});
+assert.strictEqual(manifest.start_url, undefined);
 var srcs = manifest.icons.map(function (icone) { return icone.src; });
 pngs.forEach(function (item) {
   assert.ok(srcs.indexOf(item[0]) >= 0, "manifest referencia " + item[0]);

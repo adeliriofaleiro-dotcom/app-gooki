@@ -3,7 +3,6 @@
   "short_name": "App Gooki",
   "description": "Gestão Gooki",
   "lang": "pt-BR",
-  "start_url": ".",
   "scope": "./",
   "display": "standalone",
   "background_color": "#FFFBF6",
