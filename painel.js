@@ -642,6 +642,12 @@
       render();
       return true;
     }
+    if (a === "swot") {
+      var qSwot = C.acharSwot(qual);
+      if (!qSwot) return true;
+      abrirModal("swot:" + qSwot.id, "SWOT · " + qSwot.nome, C.htmlPopupSwot(qSwot), qSwot.nivel);
+      return true;
+    }
     if (a === "abrir-sug") {
       ctx = ctxComando();
       sug = C.acharSugestao(C.montarSugestoes(ctx.store, ctx.estoque, ctx.pedidos), id);
