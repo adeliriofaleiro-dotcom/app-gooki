@@ -635,10 +635,10 @@
     else if (!est) h += '<p class="nota">Buscando o estoque…</p>';
     else {
       var partes = [
-        { n: est.ok || 0, cor: "#ABC743" },
-        { n: est.atencao || 0, cor: "#F2B140" },
-        { n: est.baixo || 0, cor: "#3A2412" },
-        { n: est.semMinimo || 0, cor: "#E7D8C4" }
+        { n: est.ok || 0, cor: "#C4B09A" },
+        { n: est.atencao || 0, cor: "#E4D5C3" },
+        { n: est.baixo || 0, cor: "#B8382B" },
+        { n: est.semMinimo || 0, cor: "#F6F1EA" }
       ];
       h += '<div class="rosca-box"><div class="rosca" style="' + conic(partes) + '" role="img" aria-label="Situação do estoque"><span></span></div>';
       h += '<div><div class="lin"><span>Ok</span><b>' + (est.ok || 0) + '</b></div><div class="lin"><span>Atenção</span><b>' + (est.atencao || 0) + '</b></div><div class="lin"><span>Acabando</span><b>' + (est.baixo || 0) + "</b></div></div></div>";
@@ -704,7 +704,7 @@
     h += '<span class="sub">Competência (NF-e faturada): ' + moeda(m.competencia) + "</span>";
     h += '<div class="trilho" aria-hidden="true"><i style="width:' + pct(m.competencia, META) + '%;background:#ABC743"></i></div>';
     h += '<span class="sub">Caixa real (Banco Inter): ' + moeda(m.caixa) + "</span>";
-    h += '<div class="trilho" aria-hidden="true"><i style="width:' + pct(m.caixa, META) + '%;background:#F58444"></i></div>';
+    h += '<div class="trilho" aria-hidden="true"><i style="width:' + pct(m.caixa, META) + '%;background:#ABC743"></i></div>';
     h += '<span class="sub">Atualizar valores do mês</span></button>';
     h += '<button type="button" class="scard nv-amarelo" data-act="contas">';
     h += '<span class="tt">' + (abertas.length ? '<span class="ponto-alerta pulso" aria-hidden="true"></span>' : "") + "Contas a pagar · HubNexxo</span>";
@@ -807,7 +807,7 @@
     if (marca.id === "9014316") {
       h += '<div class="box-suave"><p class="lead">Melhores horários no Instagram · Bahia</p><div class="horas">';
       HORARIOS_GOOKI.forEach(function (hora, i) {
-        var alt = [96, 68, 46][i], cor = ["#ABC743", "#F2B140", "#F58444"][i];
+        var alt = [64, 44, 28][i], cor = ["#C4B09A", "#DDD0C2", "#EFE6DC"][i];
         h += '<div class="hora"><i style="height:' + alt + "px;background:" + cor + '"></i><span>' + hora + "h</span></div>";
       });
       h += '</div><p class="nota">A altura mostra só a ordem desta leitura (20h, depois 19h, depois 18h). Não é alcance.</p></div>';

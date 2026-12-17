@@ -9,8 +9,7 @@
   var LOJAS = ["Pituba", "Barra", "Alphaville"];
   var ETAPAS = ["Planejado", "Revisado", "Executado", "Acompanhado"];
   var PRIO = { alta: 0, media: 1, seguinte: 2 };
-  var EMO = { verde: "🟢", amarelo: "🟡", vermelho: "🔴" };
-  var COR = { verde: "#ABC743", amarelo: "#F2B140", vermelho: "#3A2412", none: "#E7D8C4" };
+  var COR = { verde: "#C4B09A", amarelo: "#E4D5C3", vermelho: "#B8382B", none: "#F6F1EA" };
   var CLICK_KEY = "gooki_painel_cliques_v1";
 
   function dia(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
@@ -254,8 +253,8 @@
     });
   }
   function rotuloPrioridade(p) {
-    if (p === "alta") return "🟢 Alta";
-    if (p === "media") return "🟡 Média";
+    if (p === "alta") return "Alta";
+    if (p === "media") return "Média";
     return "🔵 Fase seguinte";
   }
   function rotuloEtapa(st) {
@@ -432,7 +431,7 @@
     }
     var nome = model.grande && String(model.grande).length > 16 ? " grande nome" : " grande";
     return '<button type="button" class="tcard nv-' + esc(model.nivel) + '" data-abre="' + esc(id) + '">' +
-      '<span class="tt">' + ponto + EMO[model.nivel] + " " + esc(titulo) + "</span>" +
+      '<span class="tt">' + ponto + esc(titulo) + "</span>" +
       '<span class="' + nome.trim() + '">' + esc(model.grande) + "</span>" +
       '<span class="linha">' + esc(model.linha) + "</span>" +
       '<span class="sub">' + esc(model.sub) + "</span>" +
@@ -503,7 +502,7 @@
     for (i = 0; i < lojas.length; i++) {
       r = lojas[i];
       h += '<button type="button" class="lcard nv-' + r.nivel + '" data-loja="' + esc(r.loja) + '">' +
-        '<span class="tt">' + EMO[r.nivel] + " " + esc(r.loja) + "</span>" +
+        '<span class="tt">' + esc(r.loja) + "</span>" +
         '<span class="rotulo">' + esc(r.rotulo) + "</span>" +
         '<span class="quando">' + esc(textoQuando(r)) + "</span>" +
         '<span class="media">' + esc(textoMedia(r)) + "</span>" +
@@ -512,9 +511,8 @@
     }
     box.innerHTML = h;
   }
-  function barraDias(r) {
-    var nivel = r && r.nivel;
-    return [{ p: 1, cor: COR[nivel] || COR.amarelo }];
+  function barraDias() {
+    return [{ p: 1, cor: "#E7D8C4" }];
   }
 
   function renderHub() {
@@ -523,8 +521,8 @@
       s = SOLUCOES[i];
       href = hrefSolucao(s, ctx);
       if (s.tipo === "pedidos" && !href) st = '<span class="selo aviso-selo">Link não veio</span>';
-      else if (s.status === "andamento") st = '<span class="selo andamento">🟡 Em andamento</span>';
-      else st = '<span class="selo noar">🟢 No ar</span>';
+      else if (s.status === "andamento") st = '<span class="selo andamento">Em andamento</span>';
+      else st = '<span class="selo noar">No ar</span>';
       h += '<button type="button" class="hcard" data-sol="' + esc(s.id) + '"><span class="hn">' + esc(s.nome) + "</span>" + st + "</button>";
     }
     $("hub").innerHTML = h;
@@ -802,7 +800,7 @@
     h += '<p class="lead">' + esc(rec.sub) + (rec.total ? " · " + esc(rec.grande) + " na caixa." : "") + "</p>";
     for (i = 0; i < rec.lojas.length; i++) {
       L = rec.lojas[i];
-      h += '<div class="lin"><span>' + EMO[L.nivel] + " " + esc(L.loja) + "</span><span>" + esc(L.texto) + (L.data ? " · " + esc(L.data) : "") + "</span></div>";
+      h += '<div class="lin"><span>' + esc(L.loja) + "</span><span>" + esc(L.texto) + (L.data ? " · " + esc(L.data) : "") + "</span></div>";
     }
     h += '<p class="nota">Conta só o que tem quantidade. O zero do cardápio não entra na caixa.</p>';
     h += '<a class="pill pri" data-ir="pedidos" href="' + esc(hrefSolucao(acharSolucao("nm"), { k: K })) + '">Abrir pedidos</a>';
@@ -821,9 +819,9 @@
       { p: pedaco(r.baixo), cor: COR.vermelho },
       { p: pedaco(r.semMinimo), cor: COR.none }
     ]);
-    h += '<div class="lin"><span>🟢 Ok</span><b>' + r.ok + "</b></div>";
-    h += '<div class="lin"><span>🟡 Atenção</span><b>' + r.atencao + "</b></div>";
-    h += '<div class="lin"><span>🔴 Acabando</span><b>' + r.baixo + "</b></div>";
+    h += '<div class="lin"><span>Ok</span><b>' + r.ok + "</b></div>";
+    h += '<div class="lin"><span>Atenção</span><b>' + r.atencao + "</b></div>";
+    h += '<div class="lin"><span>Acabando</span><b>' + r.baixo + "</b></div>";
     if (r.semMinimo) h += '<div class="lin"><span>⚪ Sem mínimo</span><b>' + r.semMinimo + "</b></div>";
     if (r.outro) h += '<p class="nota">Alguns itens vieram sem situação e não entraram na conta.</p>';
     h += '<p class="nota">Para olhar = atenção + acabando. O item em si abre no estoque.</p>';
@@ -838,7 +836,7 @@
     var rec = resumoRecompra(estado.pedidos, dia(new Date())), h = "", i;
     h += "<p class=\"lead\">" + esc(rec.grande) + " no ritmo. " + esc(rec.sub) + ".</p>";
     for (i = 0; i < rec.lojas.length; i++) {
-      h += '<div class="lin"><span>' + EMO[rec.lojas[i].nivel] + " " + esc(rec.lojas[i].loja) + "</span><span>" + esc(rec.lojas[i].rotulo) + "</span></div>";
+      h += '<div class="lin"><span>' + esc(rec.lojas[i].loja) + "</span><span>" + esc(rec.lojas[i].rotulo) + "</span></div>";
     }
     h += '<p class="nota">Feche esta janela e toque na loja abaixo para ver o lembrete. Nada é enviado sozinho.</p>';
     abrirModal("card:recompra", "Recompra das 3 lojas", h, rec.nivel);
@@ -851,7 +849,7 @@
   function popupLoja(nome) {
     if (estado.nmErro || !estado.pedidos) return;
     var r = ritmoLoja(estado.pedidos, nome, dia(new Date())), c, h = "", msg;
-    h += '<p class="lead">' + EMO[r.nivel] + " " + esc(r.rotulo) + "</p>";
+    h += '<p class="lead">' + esc(r.rotulo) + "</p>";
     h += '<div class="lin"><span>Quando</span><b>' + esc(textoQuando(r)) + "</b></div>";
     h += '<div class="lin"><span>Intervalo</span><b>' + esc(textoMedia(r)) + "</b></div>";
     if (r.ultimo) {

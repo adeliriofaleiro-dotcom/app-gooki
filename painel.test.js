@@ -328,4 +328,23 @@ assert.ok(nutri.indexOf(">Dispositivos<") < 0);
 assert.ok(nutri.indexOf("controlarModal") < 0);
 assert.ok(htmlPainel.indexOf('class="uso oculto" id="btnDispositivos"') >= 0);
 
+["painel.html", "index.html"].forEach(function (f) {
+  var t = fs.readFileSync(f, "utf8");
+  assert.strictEqual(t.indexOf("font-weight:700"), -1, f + " ainda usa 700");
+  assert.strictEqual(t.indexOf("font-weight:800"), -1, f + " ainda usa 800");
+  assert.ok(t.indexOf("font-weight:600") >= 0, f + " sem o peso 600 do título");
+  assert.ok(t.indexOf("#FFFBF6") >= 0, f);
+  assert.ok(t.indexOf("#F6F1EA") >= 0, f);
+  assert.ok(t.indexOf("rgba(58,36,18,.08)") >= 0 || t.indexOf("rgba(58, 36, 18, .08)") >= 0, f);
+});
+var cssPainel = htmlPainel.split("<style>")[1].split("</style>")[0];
+assert.ok(cssPainel.indexOf("#FDECE9") >= 0);
+assert.ok(cssPainel.indexOf("#B8382B") >= 0);
+assert.ok(cssPainel.indexOf("#7A5A3C") >= 0);
+assert.ok(cssPainel.indexOf("prefers-reduced-motion") >= 0);
+assert.ok(cssPainel.indexOf(":has(.pulso)") >= 0);
+assert.strictEqual(cssPainel.indexOf("font-weight:700"), -1);
+assert.ok(htmlPainel.indexOf('href="manifest.webmanifest"') >= 0);
+assert.strictEqual(JSON.parse(fs.readFileSync("manifest.webmanifest", "utf8")).start_url, undefined);
+
 console.log("painel.test.js ok");
