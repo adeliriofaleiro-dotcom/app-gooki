@@ -264,6 +264,8 @@
     return "Falta";
   }
   function rotuloClique(id) {
+    var extra = root.GookiComandoRegras && root.GookiComandoRegras.rotuloExtra(id);
+    if (extra) return extra;
     var mapa = {
       "card:pedidos": "Card de pedidos",
       "card:estoque": "Card de estoque",
@@ -362,12 +364,19 @@
   var EXEC = root.GOOKI_EXEC || (root.APP_GOOKI_CONFIG && root.APP_GOOKI_CONFIG.exec) || "";
   var K = "";
   try { K = new URLSearchParams(location.search).get("k") || ""; } catch (e) { K = ""; }
-  var estado = { perfil: null, pedidosUrl: "", nm: false, estoque: null, estoqueErro: null, estoqueAviso: null, pedidos: null, nmErro: null, nmAviso: null, filtroH: "30", filtroA: "todas", modal: null, carregando: false };
+  var estado = { perfil: null, pedidosUrl: "", nm: false, estoque: null, estoqueErro: null, estoqueAviso: null, pedidos: null, nmErro: null, nmAviso: null, filtroH: "30", filtroA: "todas", modal: null, carregando: false, aba: "geral", eixo: "todos", swot: "todas", stSug: "pendente", subOp: "operacional", nfFiltro: "geradas", marca: "9014316", store: null };
+  if (root.GookiComandoRegras) estado.store = root.GookiComandoRegras.lerStore(localStorage);
   try {
     var salvo = JSON.parse(sessionStorage.getItem("gooki_painel_filtro") || "null");
     if (salvo && ["30", "60", "90", "espera"].indexOf(salvo.h) >= 0) estado.filtroH = salvo.h;
     if (salvo && ["todas", "Vendas", "Clientes", "Financeiro", "Operação", "Digital"].indexOf(salvo.a) >= 0) estado.filtroA = salvo.a;
   } catch (e2) {}
+  try {
+    var abaSalva = sessionStorage.getItem("gooki_painel_aba");
+    if (["geral", "sugestoes", "operacao", "redes", "mercado"].indexOf(abaSalva) >= 0) estado.aba = abaSalva;
+    var subSalva = sessionStorage.getItem("gooki_painel_sub");
+    if (["operacional", "financeiro", "nfs"].indexOf(subSalva) >= 0) estado.subOp = subSalva;
+  } catch (e3) {}
 
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -458,7 +467,7 @@
     if (m) marco = { nivel: m.etapas.indexOf("espera") >= 0 || m.etapas.indexOf("agora") >= 0 ? "amarelo" : "verde", grande: m.nome, linha: m.agora, sub: "30 dias" };
     if (estado.estoqueAviso) avisos.push(estado.estoqueAviso);
     if (estado.nmAviso) avisos.push(estado.nmAviso);
-    var pulsa = quaisPulsam(ped, est, rec);
+    var pulsa = estado.aba === "geral" ? quaisPulsam(ped, est, rec) : [];
     function acende(id) { return pulsa.indexOf(id) >= 0; }
     $("topo").innerHTML =
       cardTopo("pedidos", "Pedidos NutriMaster", ped, estado.nmErro, null, acende("pedidos")) +
@@ -546,12 +555,196 @@
     return h + "</span></button>";
   }
 
+  function ctxComando() {
+    var hoje = dia(new Date());
+    var C = root.GookiComandoRegras;
+    var est = (estado.estoque && !estado.estoqueErro) ? resumoEstoque(estado.estoque) : null;
+    var ped = (estado.pedidos && !estado.nmErro) ? resumoPedidos(estado.pedidos, hoje) : null;
+    return {
+      store: estado.store || (C ? C.vazio() : null),
+      eixo: estado.eixo, swot: estado.swot, status: estado.stSug, sub: estado.subOp, nfFiltro: estado.nfFiltro, marca: estado.marca,
+      estoque: est, pedidos: ped, estoqueErro: estado.estoqueErro || "", nmErro: estado.nmErro || "",
+      links: {
+        nm: hrefSolucao(acharSolucao("nm"), { k: K }),
+        estoque: hrefSolucao(acharSolucao("estoque"), { k: K }),
+        pedidos: estado.pedidosUrl || ""
+      }
+    };
+  }
+  function renderAbas() {
+    var el = $("abas"), C = root.GookiComandoRegras;
+    if (!el || !C) return;
+    el.innerHTML = C.htmlAbas(estado.aba);
+  }
   function render() {
     renderNav();
+    renderAbas();
+    var geral = estado.aba === "geral";
+    var boxG = $("aba-geral"), boxO = $("aba-outras");
+    if (boxG) boxG.classList.toggle("oculto", !geral);
+    if (boxO) boxO.classList.toggle("oculto", geral);
     renderTopo();
     renderLojas();
     renderHub();
     renderMapa();
+    if (!boxO) return;
+    if (geral) boxO.innerHTML = "";
+    else if (root.GookiComandoRegras) boxO.innerHTML = root.GookiComandoRegras.htmlAba(estado.aba, ctxComando());
+  }
+  function campoValor(id) { var n = $(id); return n ? n.value : ""; }
+  function mostrarErro(msg) {
+    var n = $("formErro");
+    if (!n) return;
+    n.textContent = msg;
+    n.classList.remove("oculto");
+  }
+  function gravar(store, evento) {
+    var C = root.GookiComandoRegras;
+    estado.store = C.salvarStore(localStorage, store, evento);
+    render();
+  }
+  function trocarAba(qual) {
+    if (["geral", "sugestoes", "operacao", "redes", "mercado"].indexOf(qual) < 0) return;
+    estado.aba = qual;
+    try { sessionStorage.setItem("gooki_painel_aba", qual); } catch (e) {}
+    registrarClique("aba:" + qual);
+    fecharModal();
+    render();
+    window.scrollTo(0, 0);
+  }
+  function tratarComando(a, t) {
+    var C = root.GookiComandoRegras;
+    if (!C) return false;
+    var qual = t.getAttribute("data-qual"), id = t.getAttribute("data-id"), ctx, lista, sug, res, sinal;
+    if (a === "aba") { trocarAba(qual); return true; }
+    if (a === "filtro-eixo") { estado.eixo = qual || "todos"; render(); return true; }
+    if (a === "filtro-swot") { estado.swot = qual || "todas"; render(); return true; }
+    if (a === "filtro-status") { estado.stSug = qual || "pendente"; render(); return true; }
+    if (a === "sub") {
+      if (["operacional", "financeiro", "nfs"].indexOf(qual) < 0) return true;
+      estado.subOp = qual;
+      try { sessionStorage.setItem("gooki_painel_sub", qual); } catch (e) {}
+      registrarClique("sub:" + qual);
+      render();
+      return true;
+    }
+    if (a === "filtro-nf") { estado.nfFiltro = qual || "geradas"; render(); return true; }
+    if (a === "marca") {
+      if (!C.marcaPermitida(qual)) return true;
+      estado.marca = qual;
+      registrarClique(qual === "9014755" ? "marca:arianefaleiro" : "marca:gooki");
+      render();
+      return true;
+    }
+    if (a === "abrir-sug") {
+      ctx = ctxComando();
+      sug = C.acharSugestao(C.montarSugestoes(ctx.store, ctx.estoque, ctx.pedidos), id);
+      if (!sug) return true;
+      abrirModal("sugestao:" + id, sug.titulo, C.htmlPopupSugestao(sug), sug.nivel);
+      return true;
+    }
+    if (a === "nova-sug") { abrirModal("nova-sugestao", "Nova sugestão", C.htmlFormSugestao(), "amarelo"); return true; }
+    if (a === "salvar-sug") {
+      res = C.novaSugestao(estado.store, {
+        titulo: campoValor("sug-titulo"), eixo: campoValor("sug-eixo"), swot: campoValor("sug-swot"), nivel: campoValor("sug-nivel"),
+        dado: campoValor("sug-dado"), acao: campoValor("sug-acao"), especialista: campoValor("sug-esp"), medir: campoValor("sug-medir")
+      });
+      if (!res.ok) { mostrarErro(res.erro); return true; }
+      gravar(res.store, { tipo: "sugestao", quando: new Date().toISOString(), resumo: "Registrou uma sugestão nova", dados: { id: res.item.id } });
+      abrirModal("salvou-sugestao", "Sugestão salva", '<p class="lead">Ela entrou nas pendentes.</p><p class="nota">Ficou neste celular, com gancho pronto para a planilha.</p>', "verde");
+      return true;
+    }
+    if (a === "decidir") {
+      ctx = ctxComando();
+      sug = C.acharSugestao(C.montarSugestoes(ctx.store, ctx.estoque, ctx.pedidos), id);
+      if (!sug) { mostrarErro("Não achei esta sugestão."); return true; }
+      gravar(C.registrarDecisao(estado.store, sug, t.getAttribute("data-status")), { tipo: "decisao", quando: new Date().toISOString(), resumo: C.rotuloExtra("decisao:" + t.getAttribute("data-status") + ":" + id), dados: { id: id, status: t.getAttribute("data-status") } });
+      registrarClique("decisao:" + t.getAttribute("data-status") + ":" + id);
+      mostrarErro("Decisão salva neste celular.");
+      return true;
+    }
+    if (a === "fluxo") {
+      ctx = ctxComando();
+      abrirModal("fluxo:" + qual, ( { pedidos: "Pedidos", producao: "Produção", estoque: "Estoque e lote", etiquetas: "Etiquetas", entregas: "Entregas", historico: "Histórico" }[qual] || "Passo"), C.htmlPopupFluxo(qual, ctx), qual === "estoque" && ctx.estoque && ctx.estoque.baixo > 0 ? "vermelho" : "amarelo");
+      return true;
+    }
+    if (a === "receita") { abrirModal("receita:" + id, "Ficha", C.htmlPopupReceita(id, estado.store), "amarelo"); return true; }
+    if (a === "salvar-versao") {
+      res = C.registrarVersao(estado.store, id, { versao: campoValor("ver-versao"), data: campoValor("ver-data"), nota: campoValor("ver-nota") });
+      if (!res.ok) { mostrarErro(res.erro); return true; }
+      gravar(res.store, { tipo: "versao", quando: new Date().toISOString(), resumo: "Registrou uma versão de ficha", dados: { id: id } });
+      abrirModal("salvou-versao", "Versão salva", '<p class="lead">A versão ficou neste celular.</p>', "verde");
+      return true;
+    }
+    if (a === "valores") { abrirModal("financeiro:valores", "Valores do mês", C.htmlPopupValores(estado.store), "amarelo"); return true; }
+    if (a === "salvar-valores") {
+      res = C.atualizarValores(estado.store, { competencia: campoValor("fin-comp"), caixa: campoValor("fin-caixa") });
+      if (!res.ok) { mostrarErro(res.erro); return true; }
+      gravar(res.store, { tipo: "valores", quando: new Date().toISOString(), resumo: "Atualizou os valores do mês", dados: {} });
+      abrirModal("salvou-valores", "Valores atualizados", '<p class="lead">Competência e caixa real ficaram neste celular.</p>', "verde");
+      return true;
+    }
+    if (a === "contas") { abrirModal("contas:hub", "Contas a pagar", C.htmlPopupContas(estado.store), "amarelo"); return true; }
+    if (a === "pagar-conta" || a === "reabrir-conta") {
+      res = C.marcarConta(estado.store, id, a === "pagar-conta");
+      if (!res.ok) { mostrarErro(res.erro); return true; }
+      gravar(res.store, { tipo: "conta", quando: new Date().toISOString(), resumo: a === "pagar-conta" ? "Marcou uma conta como paga" : "Reabriu uma conta", dados: { id: id } });
+      registrarClique(a === "pagar-conta" ? "pagou-conta" : "reabriu-conta");
+      abrirModal("contas:hub", "Contas a pagar", C.htmlPopupContas(estado.store), "amarelo", true);
+      return true;
+    }
+    if (a === "salvar-conta") {
+      res = C.novaConta(estado.store, { nome: campoValor("conta-nome"), vencimento: campoValor("conta-venc"), valor: campoValor("conta-valor"), obs: campoValor("conta-obs") });
+      if (!res.ok) { mostrarErro(res.erro); return true; }
+      gravar(res.store, { tipo: "boleto", quando: new Date().toISOString(), resumo: "Registrou um boleto", dados: { id: res.item.id } });
+      abrirModal("salvou-conta", "Boleto anotado", '<p class="lead">Ele entrou nas contas a pagar.</p>', "verde");
+      return true;
+    }
+    if (a === "ver-nfs") { abrirModal("nf:lista", "Notas", C.htmlPopupNFs(estado.store, estado.nfFiltro), "amarelo"); return true; }
+    if (a === "nova-nf") { abrirModal("nova-nf", "Registrar NF", C.htmlFormNF(), "amarelo"); return true; }
+    if (a === "salvar-nf") {
+      res = C.registrarNF(estado.store, { numero: campoValor("nf-numero"), cliente: campoValor("nf-cliente"), valor: campoValor("nf-valor"), data: campoValor("nf-data"), status: campoValor("nf-status"), link: campoValor("nf-link"), obs: campoValor("nf-obs") });
+      if (!res.ok) { mostrarErro(res.erro); return true; }
+      gravar(res.store, { tipo: "nota", quando: new Date().toISOString(), resumo: "Registrou uma nota", dados: { numero: res.nf.numero } });
+      abrirModal("salvou-nf", "Nota registrada", '<p class="lead">A nota ficou no histórico deste celular.</p>', "verde");
+      return true;
+    }
+    if (a === "metricas") { abrirModal("redes:metricas", "Métricas da semana", C.htmlPopupMetricas(estado.marca, estado.store), "verde"); return true; }
+    if (a === "salvar-metricas") {
+      res = C.salvarMetricas(estado.store, id || estado.marca, { alcance: campoValor("met-alcance"), seguidores: campoValor("met-seguidores"), cliques: campoValor("met-cliques"), nota: campoValor("met-nota") });
+      if (!res.ok) { mostrarErro(res.erro); return true; }
+      gravar(res.store, { tipo: "metricas", quando: new Date().toISOString(), resumo: "Anotou as métricas da semana", dados: { marca: id || estado.marca } });
+      abrirModal("salvou-metricas", "Métricas anotadas", '<p class="lead">Ficou neste celular, sem número inventado.</p>', "verde");
+      return true;
+    }
+    if (a === "sinal") {
+      sinal = C.acharSinal(estado.store, id);
+      abrirModal("sinal:" + id, sinal ? sinal.titulo : "Sinal", C.htmlPopupSinal(sinal, estado.store), "amarelo");
+      return true;
+    }
+    if (a === "ver-anotacoes") { abrirModal("sinal:anotacoes", "Suas anotações", C.htmlPopupAnotacoes(estado.store), "verde"); return true; }
+    if (a === "novo-sinal") { abrirModal("novo-sinal", "Sinal de mercado", C.htmlFormSinal(), "amarelo"); return true; }
+    if (a === "salvar-sinal") {
+      res = C.registrarSinal(estado.store, { titulo: campoValor("sinal-titulo"), onde: campoValor("sinal-onde"), nota: campoValor("sinal-nota") });
+      if (!res.ok) { mostrarErro(res.erro); return true; }
+      gravar(res.store, { tipo: "sinal", quando: new Date().toISOString(), resumo: "Registrou um sinal de mercado", dados: { id: res.item.id } });
+      abrirModal("salvou-sinal", "Sinal registrado", '<p class="lead">A anotação ficou neste celular. Você pode enviá-la para Sugestões.</p>', "verde");
+      return true;
+    }
+    if (a === "enviar-sinal") {
+      sinal = C.acharSinal(estado.store, id);
+      if (!sinal) { mostrarErro("Não achei este sinal."); return true; }
+      res = C.enviarParaSugestoes(estado.store, sinal);
+      gravar(res.store, { tipo: "enviar-sinal", quando: new Date().toISOString(), resumo: "Enviou um sinal para Sugestões", dados: { id: id } });
+      registrarClique("enviou-sinal");
+      abrirModal("enviou-sinal", res.ja ? "Já estava em Sugestões" : "Enviado para Sugestões", '<p class="lead">' + (res.ja ? "Este sinal já virou um card." : "O card entrou nas pendentes de Sugestões estratégicas.") + "</p>", "verde", true);
+      return true;
+    }
+    if (a === "trilha") {
+      abrirModal(qual === "financeira" ? "trilha:financeira" : "trilha:operacional", qual === "financeira" ? "Trilha financeira" : "Trilha operacional", C.htmlTrilha(C.trilhaDe(estado.store, qual === "financeira" ? "financeira" : "operacional"), qual === "financeira" ? "Trilha financeira" : "Trilha operacional"), "amarelo");
+      return true;
+    }
+    return false;
   }
 
   function abrirModal(idClique, titulo, corpo, nivel, jaContado) {
@@ -713,11 +906,14 @@
   function showGate(html) {
     $("app").classList.add("oculto");
     $("nav").innerHTML = "";
+    $("nav").style.display = "none";
+    var outras = $("aba-outras"); if (outras) outras.innerHTML = "";
     $("gate").classList.remove("oculto");
     $("gate").innerHTML = html;
   }
   function showApp() {
     $("gate").classList.add("oculto");
+    $("nav").style.display = "";
     $("app").classList.remove("oculto");
     var u = $("btnUso");
     if (u) u.classList.remove("oculto");
@@ -756,6 +952,12 @@
   }
 
   function start() {
+    if (/[?&]perfil=cozinha(&|$)/.test(location.search)) {
+      document.title = "App Gooki";
+      showGate('<div class="so"><h2>Esta tela é só da Ariane</h2><p>A cozinha continua no tablet, como sempre.</p><a class="pill pri" href="index.html?k=' + encodeURIComponent(K) + '">Voltar para a cozinha</a></div>');
+      var rede = $("net"); if (rede) rede.textContent = "";
+      return;
+    }
     if (!EXEC) { showGate("<h2>App ainda não ligado</h2><p>Falta publicar a conexão. Avise a Ariane.</p>"); net(false); return; }
     if (!K) { showGate("<h2>Link inválido</h2><p>Peça o link atualizado para a Ariane.</p>"); $("net").textContent = ""; return; }
     api("hello").then(function (r) {
@@ -769,7 +971,7 @@
       estado.perfil = "ariane";
       estado.pedidosUrl = r.pedidosUrl || "";
       estado.nm = !!r.nm;
-      document.title = "App Gooki – Painel Geral";
+      document.title = "App Gooki – Centro de Comando";
       showApp();
       render();
       return carregar();
@@ -802,6 +1004,7 @@
     }
     if (t.hasAttribute("data-act")) {
       var a = t.getAttribute("data-act");
+      if (tratarComando(a, t)) return;
       if (a === "fechar") fecharModal();
       else if (a === "uso") popupUso();
       else if (a === "copiar") copiarMensagem(t.getAttribute("data-loja-copia"));

@@ -1,6 +1,7 @@
 "use strict";
 var assert = require("assert");
 var fs = require("fs");
+require("./comando.js");
 require("./painel.js");
 var R = global.GookiPainelRegras;
 var hoje = new Date(2026, 11, 17);
@@ -155,5 +156,153 @@ assert.ok(R.rotuloClique("abrir:loja-Pituba").indexOf("loja-") < 0);
   var t = R.rotuloClique(id);
   assert.ok(t.indexOf(":") < 0, t);
 });
+
+var C = global.GookiComandoRegras;
+assert.strictEqual(C.moeda(null), "A preencher");
+assert.strictEqual(C.moeda(468.7), "R$ 468,70");
+assert.strictEqual(C.moeda(36000), "R$ 36.000,00");
+assert.strictEqual(C.medidor(C.vazio()).competencia, null);
+assert.strictEqual(C.medidor(C.vazio()).alvo, 36000);
+
+var marcas = C.filtrarMarcas([
+  { id: "9014316", nome: "Gooki" },
+  { id: "999", nome: "MarcaProibidaX" },
+  { id: "9014755", nome: "@arianefaleiro" }
+]);
+assert.strictEqual(marcas.length, 2);
+assert.ok(JSON.stringify(marcas).indexOf("MarcaProibidaX") < 0);
+assert.ok(JSON.stringify(marcas).indexOf("999") < 0);
+assert.deepStrictEqual(marcas.map(function (m) { return m.id; }), ["9014316", "9014755"]);
+
+var op = C.textoOperacao({ baixo: 2, atencao: 1 }, { abertos: 4 });
+assert.ok(op.dado.indexOf("2") >= 0);
+assert.ok(op.dado.indexOf("4") >= 0);
+assert.ok(op.dado.indexOf("NutriMaster") >= 0);
+assert.strictEqual(op.nivel, "amarelo");
+var lista0 = C.montarSugestoes(C.vazio(), { baixo: 2, atencao: 0 }, { abertos: 1 });
+var sem = C.semaforo(lista0);
+assert.strictEqual(sem.filter(function (s) { return s.eixo === "Vendas"; })[0].nivel, "vermelho");
+assert.strictEqual(sem.filter(function (s) { return s.eixo === "Finanças"; })[0].nivel, "amarelo");
+assert.strictEqual(sem.filter(function (s) { return s.eixo === "Digital"; })[0].nivel, "vermelho");
+assert.strictEqual(sem.filter(function (s) { return s.eixo === "Operação"; })[0].nivel, "amarelo");
+var pulsos = C.pulsosSugestao(lista0);
+assert.deepStrictEqual(pulsos, ["site", "natal"]);
+
+function porId(id) { return lista0.filter(function (s) { return s.id === id; })[0]; }
+var popSite = C.htmlPopupSugestao(porId("site"));
+assert.ok(popSite.indexOf("Force Login") >= 0);
+assert.ok(popSite.indexOf("0 visitas") >= 0);
+assert.ok(popSite.indexOf("Digi") >= 0);
+assert.ok(popSite.indexOf("Aprovar") >= 0 && popSite.indexOf("Adiar") >= 0 && popSite.indexOf("Descartar") >= 0);
+var popNatal = C.htmlPopupSugestao(porId("natal"));
+assert.ok(popNatal.indexOf("R$ 468,70") >= 0);
+assert.ok(popNatal.indexOf("Chocotone 380g") >= 0);
+assert.ok(popNatal.indexOf("Estrategista") >= 0);
+var popHub = C.htmlPopupSugestao(porId("hubnexxo"));
+assert.ok(popHub.indexOf("18/12/2026") >= 0);
+assert.ok(popHub.indexOf("INSS/IRRF") >= 0);
+assert.ok(popHub.indexOf("Renato Vale") >= 0);
+assert.ok(popHub.indexOf("A preencher") >= 0 || popHub.indexOf("não veio") >= 0);
+assert.ok(C.htmlPopupSugestao(porId("operacao")).indexOf("Cláudia") >= 0);
+assert.ok(C.htmlPopupSugestao(porId("redes")).indexOf("20h") >= 0);
+assert.ok(C.htmlPopupSugestao(porId("redes")).indexOf("9014316") >= 0);
+assert.ok(C.htmlPopupSugestao(porId("redes")).indexOf("9014755") >= 0);
+
+var memC = {};
+var storageC = {
+  getItem: function (k) { return Object.prototype.hasOwnProperty.call(memC, k) ? memC[k] : null; },
+  setItem: function (k, v) { memC[k] = String(v); }
+};
+var evs = [];
+global.GOOKI_SYNC_PLANILHA = function (ev) { evs.push(ev); };
+var decidida = C.registrarDecisao(C.vazio(), porId("site"), "aprovada");
+C.salvarStore(storageC, decidida, { tipo: "decisao", resumo: "Aprovou a sugestão do site trancado" });
+assert.strictEqual(evs.length, 1);
+var deNovo = C.lerStore(storageC);
+assert.strictEqual(C.montarSugestoes(deNovo, null, null).filter(function (s) { return s.id === "site"; })[0].status, "aprovada");
+var pendentes = C.filtrarSugestoes(C.montarSugestoes(deNovo, null, null), { status: "pendente", eixo: "todos", swot: "todas" });
+assert.ok(!pendentes.some(function (s) { return s.id === "site"; }));
+
+var ex = C.sinaisExemplo()[0];
+var enviado = C.enviarParaSugestoes(C.vazio(), ex);
+assert.strictEqual(enviado.ja, false);
+assert.ok(enviado.store.novas[0].titulo.indexOf("Exemplo") === 0);
+var deNovoEnv = C.enviarParaSugestoes(enviado.store, ex);
+assert.strictEqual(deNovoEnv.ja, true);
+assert.strictEqual(deNovoEnv.store.novas.length, 1);
+var comSinal = C.montarSugestoes(enviado.store, null, null);
+assert.ok(comSinal.some(function (s) { return s.id === enviado.id; }));
+
+var nfs = C.vazio();
+nfs = C.registrarNF(nfs, { numero: "10", cliente: "NutriMaster Pituba", valor: "10,50", data: "17/12/2026", status: "gerada", link: "", obs: "" }).store;
+nfs = C.registrarNF(nfs, { numero: "11", cliente: "NutriMaster Barra", valor: "20", data: "17/12/2026", status: "enviada", link: "", obs: "" }).store;
+nfs = C.registrarNF(nfs, { numero: "12", cliente: "NutriMaster Alphaville", valor: "5", data: "17/12/2026", status: "cancelada", link: "", obs: "" }).store;
+assert.strictEqual(C.filtrarNFs(nfs.nfs, "geradas").length, 1);
+assert.strictEqual(C.filtrarNFs(nfs.nfs, "enviadas").length, 1);
+assert.strictEqual(C.filtrarNFs(nfs.nfs, "pendentes").length, 1);
+assert.strictEqual(C.filtrarNFs(nfs.nfs, "geradas")[0].cliente, "NutriMaster Pituba");
+var ruimNF = C.registrarNF(C.vazio(), { numero: "", cliente: "X", valor: "1", data: "17/12/2026", status: "gerada" });
+assert.strictEqual(ruimNF.ok, false);
+
+var ver = C.registrarVersao(C.vazio(), "pao", { versao: "2", nota: "Ajustou a farinha", data: "17/12/2026" });
+assert.strictEqual(ver.ok, true);
+assert.strictEqual(C.versoesDe(ver.store, "pao").length, 1);
+assert.ok(ver.store.atividades[0].texto.indexOf("Pão Multigrãos sem açúcar refinado") >= 0);
+
+var ctxSug = { store: C.vazio(), eixo: "todos", swot: "todas", status: "pendente", estoque: { baixo: 1, atencao: 0 }, pedidos: { abertos: 2, lojas: [] } };
+var htmlSug = C.htmlAba("sugestoes", ctxSug);
+assert.strictEqual((htmlSug.match(/ponto-alerta pulso/g) || []).length, 2);
+assert.ok(htmlSug.indexOf("Forças") >= 0);
+var htmlRedes = C.htmlAba("redes", { store: C.vazio(), marca: "999" });
+assert.ok(htmlRedes.indexOf("MarcaProibidaX") < 0);
+assert.ok(htmlRedes.indexOf("9014316") >= 0);
+assert.ok(htmlRedes.indexOf("amo.gooki") >= 0);
+assert.strictEqual((htmlRedes.match(/ponto-alerta pulso/g) || []).length, 1);
+assert.ok(htmlRedes.indexOf("A coletar na próxima leitura") < 0);
+var htmlAri = C.htmlAba("redes", { store: C.vazio(), marca: "9014755" });
+assert.ok(htmlAri.indexOf("@arianefaleiro") >= 0);
+assert.ok(htmlAri.indexOf("A coletar na próxima leitura") >= 0);
+assert.ok(htmlAri.indexOf("Facebook") < 0);
+var htmlMerc = C.htmlAba("mercado", { store: C.vazio() });
+assert.strictEqual((htmlMerc.match(/Exemplo/g) || []).length >= 3, true);
+assert.ok(htmlMerc.indexOf("cliente") >= 0);
+assert.strictEqual((htmlMerc.match(/ponto-alerta pulso/g) || []).length, 0);
+var htmlFin = C.htmlAba("operacao", { store: C.vazio(), sub: "financeiro" });
+assert.ok(htmlFin.indexOf("R$ 36.000,00") >= 0);
+assert.ok(htmlFin.indexOf("A preencher") >= 0);
+assert.ok(htmlFin.indexOf("18/12/2026") >= 0);
+assert.strictEqual((htmlFin.match(/ponto-alerta pulso/g) || []).length, 1);
+var htmlOp = C.htmlAba("operacao", { store: C.vazio(), sub: "operacional", estoque: { ok: 3, atencao: 1, baixo: 2, semMinimo: 0 }, pedidos: { abertos: 1, lojas: [{ loja: "Pituba", na: 0, total: 2, texto: "0 de 2 na caixa" }] } });
+assert.ok(htmlOp.indexOf("Pão Multigrãos sem açúcar refinado") >= 0);
+assert.ok(htmlOp.indexOf("Brownie Funcional sem açúcar refinado") >= 0);
+assert.ok(htmlOp.indexOf("POP Higienização") >= 0);
+assert.strictEqual((htmlOp.match(/ponto-alerta pulso/g) || []).length, 1);
+
+assert.strictEqual(R.rotuloClique("aba:sugestoes"), "Abriu a aba Sugestões estratégicas");
+assert.strictEqual(R.rotuloClique("decisao:aprovada:site"), "Aprovou a sugestão do site trancado");
+assert.strictEqual(R.rotuloClique("copiar:Barra"), "Copiou o lembrete da loja Barra");
+["aba:redes", "decisao:adiada:natal", "fluxo:etiquetas", "receita:pao", "enviou-sinal"].forEach(function (id) {
+  var t = R.rotuloClique(id);
+  assert.ok(t && t.indexOf(":") < 0, t || id);
+});
+
+["comando.js", "painel.js", "painel.html"].forEach(function (f) {
+  var t = fs.readFileSync(f, "utf8");
+  assert.strictEqual(t.toLowerCase().indexOf("granola"), -1, f);
+  assert.ok(!/sem açúcar(?! refinado)/i.test(t), f);
+  assert.strictEqual(t.toLowerCase().indexOf("fornecedor"), -1, f);
+});
+var htmlPainel = fs.readFileSync("painel.html", "utf8");
+assert.ok(htmlPainel.indexOf("Neste momento") >= 0);
+assert.ok(htmlPainel.indexOf("Recompra das lojas") >= 0);
+assert.ok(htmlPainel.indexOf("comando.js") >= 0);
+assert.ok(htmlPainel.indexOf('id="abas"') >= 0);
+var startPainel = src.split("function start()")[1].split("function carregar")[0];
+assert.ok(startPainel.indexOf("perfil=cozinha") >= 0);
+assert.ok(startPainel.indexOf("perfil=cozinha") < startPainel.indexOf('api("hello")'));
+var startIndex = index.split("function start()")[1].split("function invalid")[0];
+assert.ok(startIndex.indexOf("perfil=cozinha") < startIndex.indexOf("aplicarHashAriane"));
+assert.ok(home.indexOf("R$") < 0);
+assert.ok(home.indexOf("Centro de Comando") < 0);
 
 console.log("painel.test.js ok");

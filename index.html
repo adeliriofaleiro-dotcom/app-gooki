@@ -133,7 +133,7 @@ function start(){
     }, function(e){ S.tokTry=''; throw e; });
   }
   tryHello().then(function(r){
-    S.perfil=r.perfil; S.pedidosUrl=r.pedidosUrl||''; S.nm=NM_ON && !!r.nm; S.secure=!!r.secure; S.adm=!!r.adm; S.paired=!S.secure||!!r.paired;
+    S.perfil=r.perfil; if(/[?&]perfil=cozinha(&|$)/.test(location.search)) S.perfil='cozinha'; S.pedidosUrl=r.pedidosUrl||''; S.nm=NM_ON && !!r.nm; S.secure=!!r.secure; S.adm=!!r.adm; S.paired=!S.secure||!!r.paired;
     if(!S.secure && FORCEPAIR){ S.paired=false; S.pre=true; } S.pinSet=!!r.pinSet;
     document.title = S.perfil==='ariane' ? 'App Gooki – Ariane' : 'App Gooki';
     if(!S.paired){ S.itens=[]; try{ localStorage.removeItem('ag_itens_'+K); }catch(e){} S.tela='pair'; render(); return; }

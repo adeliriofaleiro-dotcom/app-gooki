@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#F58444">
-<title>App Gooki – Painel Geral</title>
+<title>App Gooki – Centro de Comando</title>
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&display=swap">
@@ -108,6 +108,38 @@ textarea{font:inherit;font-size:18px;border:1.5px solid var(--linha);border-radi
   .caixa{border-radius:24px}
   header h1{font-size:32px}
 }
+.abas-cmd{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;-webkit-overflow-scrolling:touch}
+.aba{flex:0 0 auto;font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:#fff;border:1.5px solid var(--linha);border-radius:999px;min-height:48px;padding:8px 16px;cursor:pointer}
+.aba.on{background:var(--or);border-color:var(--or);color:var(--ink)}
+.aba-corpo{display:flex;flex-direction:column;gap:18px}
+.semaf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sem{font:inherit;text-align:left;border:1.5px solid var(--linha);border-radius:18px;min-height:92px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:4px;color:var(--ink)}
+.sem b{font-size:18px}
+.sem span{font-size:16px}
+.sem.nv-verde{background:var(--verde)}
+.sem.nv-amarelo{background:var(--am)}
+.sem.nv-vermelho{background:var(--ink);color:#fff}
+.scard{font:inherit;text-align:left;background:#fff;color:var(--ink);border:1.5px solid var(--linha);border-radius:22px;padding:16px;min-height:112px;display:flex;flex-direction:column;gap:8px;cursor:pointer}
+.scard.nv-verde{border-top:8px solid var(--verde)}
+.scard.nv-amarelo{border-top:8px solid var(--am)}
+.scard.nv-vermelho{border-top:8px solid var(--ink)}
+.selo.swot{background:#fff;border:1.5px solid var(--linha);align-self:flex-start;color:var(--ink)}
+.fluxo{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fpasso{font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:#fff;border:1.5px solid var(--linha);border-radius:18px;min-height:72px;padding:12px;cursor:pointer;flex:1 1 132px}
+.box-suave{background:#fff;border:1.5px solid var(--linha);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.rosca-box{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.rosca{width:112px;height:112px;border-radius:50%;position:relative;flex:0 0 auto}
+.rosca span{position:absolute;inset:28px;background:var(--paper);border-radius:50%}
+.trilho{height:14px;border-radius:999px;background:#F3E6D4;border:1.5px solid var(--linha);overflow:hidden}
+.trilho i{display:block;height:100%}
+.barra-lin{display:flex;justify-content:space-between;gap:10px;font-size:16px;font-weight:700}
+.horas{display:flex;align-items:flex-end;gap:16px;height:150px;padding-top:8px}
+.hora{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;height:100%}
+.hora i{display:block;width:100%;max-width:72px;border-radius:14px 14px 8px 8px}
+.hora span{font-size:16px;font-weight:700}
+.acoes{display:flex;flex-wrap:wrap;gap:8px}
+.campo input,.campo select{font:inherit;font-size:18px;border:1.5px solid var(--linha);border-radius:16px;padding:10px 12px;min-height:52px;width:100%;color:var(--ink);background:#fff}
+@media(min-width:800px){.semaf{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:799px){
   header{padding:10px 12px}
   header h1{font-size:24px}
@@ -130,7 +162,7 @@ textarea{font:inherit;font-size:18px;border:1.5px solid var(--linha);border-radi
 </head>
 <body>
 <header>
-  <h1>App Gooki<small>Painel Geral</small></h1>
+  <h1>App Gooki<small>Centro de Comando</small></h1>
   <div style="display:flex;gap:8px;align-items:center">
     <button type="button" class="uso oculto" id="btnUso" data-act="uso">Uso</button>
     <span class="net" id="net">…</span>
@@ -138,6 +170,8 @@ textarea{font:inherit;font-size:18px;border:1.5px solid var(--linha);border-radi
 </header>
 <nav id="nav" aria-label="Módulos"></nav>
 <main id="app" class="oculto">
+  <div class="abas-cmd" id="abas" role="tablist" aria-label="Centro de Comando"></div>
+  <div id="aba-geral">
   <section>
     <h2>Neste momento</h2>
     <p class="nota">Toque num card para ver o detalhe.</p>
@@ -160,6 +194,8 @@ textarea{font:inherit;font-size:18px;border:1.5px solid var(--linha);border-radi
     <p class="nota" id="legenda-etapas"></p>
     <div class="grade" id="mapa"></div>
   </section>
+  </div>
+  <div id="aba-outras" class="oculto"></div>
 </main>
 <div id="gate" class="gate"><p>Carregando…</p></div>
 <div class="modal oculto" id="modal">
@@ -168,6 +204,7 @@ textarea{font:inherit;font-size:18px;border:1.5px solid var(--linha);border-radi
     <div id="modalCorpo"></div>
   </div>
 </div>
-<script src="painel.js?v=20261217b"></script>
+<script src="comando.js?v=20261217c"></script>
+<script src="painel.js?v=20261217c"></script>
 </body>
 </html>
