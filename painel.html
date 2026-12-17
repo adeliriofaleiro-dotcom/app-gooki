@@ -145,6 +145,26 @@ textarea{font:inherit;font-size:18px;border:1.5px solid var(--linha);border-radi
 .hora span{font-size:16px;font-weight:700}
 .acoes{display:flex;flex-wrap:wrap;gap:8px}
 .campo input,.campo select{font:inherit;font-size:18px;border:1.5px solid var(--linha);border-radius:16px;padding:10px 12px;min-height:52px;width:100%;color:var(--ink);background:#fff}
+.radar-tag{display:inline-block;margin:0 0 10px;padding:4px 12px;border-radius:999px;background:#fff;border:1px solid var(--linha);color:#7A5A3C;font-size:14px;font-weight:500}
+.sub-sec{font-size:18px;font-weight:600;color:var(--ink);margin:16px 0 8px}
+.swot-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.swot-card{font:inherit;text-align:left;background:#fff;border:1px solid var(--linha);border-top:4px solid var(--linha);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;cursor:pointer;color:var(--ink)}
+.swot-card.nv-verde{border-top-color:var(--verde)}
+.swot-card.nv-amarelo{border-top-color:var(--am)}
+.swot-card.nv-vermelho{border-top-color:var(--or)}
+.swot-tt{font-size:15px;font-weight:600}
+.swot-sub{font-size:14px;font-weight:400;color:#7A5A3C;line-height:1.3}
+.swot-lista{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:16px;font-weight:400;line-height:1.4}
+.faixas{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:12px 14px;margin:0 0 14px;display:flex;flex-direction:column;gap:10px}
+.faixas-tt{margin:0;font-size:15px;font-weight:600;color:var(--ink)}
+.faixa-item{display:flex;flex-direction:column;gap:4px}
+.faixa-top{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:500;color:var(--ink)}
+.faixa-top b{font-weight:600;white-space:nowrap}
+.faixa-det{font-size:13px;font-weight:400;color:#7A5A3C}
+.fontes-lista{display:flex;flex-direction:column;gap:6px;margin:10px 0;padding:10px 12px;background:var(--paper);border:1px solid var(--linha);border-radius:14px}
+.fontes-tt{font-size:13px;font-weight:600;color:#7A5A3C}
+.fontes-lista a{color:var(--ink);font-size:14px;font-weight:500;text-decoration:underline;word-break:break-word}
+@media(min-width:800px){.swot-grid{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:800px){.semaf{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:799px){
   header{padding:10px 12px}
@@ -212,7 +232,7 @@ textarea{font:inherit;font-size:18px;border:1.5px solid var(--linha);border-radi
   </div>
 </div>
 <script src="dispositivos.js?v=20261217d"></script>
-<script src="comando.js?v=20261217c"></script>
-<script src="painel.js?v=20261217d"></script>
+<script src="comando.js?v=20261217e"></script>
+<script src="painel.js?v=20261217e"></script>
 </body>
 </html>

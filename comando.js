@@ -17,7 +17,7 @@
   var LEITURA = "17/12/2026";
   var AGENDA_ATE = "17/01/2027";
   var HORARIOS_GOOKI = [20, 19, 18];
-  var ESPECIALISTAS = ["Estrategista", "Cláudia", "Lucra Gooki", "Digi", "Tom Designer", "Renato Vale"];
+  var ESPECIALISTAS = ["Estrategista", "Cláudia", "Lucra Gooki", "Digi", "Tom Designer", "Renato Vale", "Renato Cozinha"];
   var EIXOS = ["Vendas", "Operação", "Finanças", "Digital"];
   var SWOTS = ["Forças", "Fraquezas", "Oportunidades", "Ameaças"];
   var RECEITAS = [
@@ -37,21 +37,187 @@
     { id: "entregas", nome: "Entregas" },
     { id: "historico", nome: "Histórico" }
   ];
+  var RADAR_ATUALIZADO = "Atualizado em 17/12/2026 · Radar diário ativo";
+  var SWOT_EQUIPE = [
+    {
+      id: "forcas", nome: "Forças", nivel: "verde", dono: "Estrategista · Renato Cozinha",
+      resumo: "Cozinha inclusiva dedicada, B2B validado e tração orgânica no Instagram.",
+      pontos: [
+        "Produção própria em Stella Maris 100% sem glúten, sem leite (laudo ≤0,1 g/100 g de lactose) e sem açúcar refinado.",
+        "Distribuição B2B já validada com a cliente NutriMaster (Pituba, Barra e Alphaville) + linha diária de pães multigrãos, pizzas e brownies.",
+        "Crescimento orgânico real no @amo.gooki (Metricool 9014316): 4.133 seguidores em 16/12/2026, 5.690 visualizações e +99 seguidores líquidos em 5 dias (12–16/12).",
+        "Autoridade clínica da Ariane como nutricionista para educar e diferenciar a marca."
+      ]
+    },
+    {
+      id: "fraquezas", nome: "Fraquezas", nivel: "vermelho", dono: "Digi · Cláudia",
+      resumo: "Site trancado (0 visitas), loja sem estoque de Natal e agenda social vazia.",
+      pontos: [
+        "gooki.com.br trancado pelo plugin Force Login: 0 visitas em 30 dias, 20 em todo 2026 e 0 cliques vindos do Instagram.",
+        "loja.gooki.com.br sem panetone nem chocotone em estoque (3 rascunhos, Chocotone 380g esgotado e 4 pedidos pendentes somando R$ 468,70).",
+        "Agenda do Metricool vazia (0 posts agendados até 17/01/2027) mesmo com alta entrega de Reels.",
+        "4 projetos internos ainda em migração no Trello (Painel de Pedidos, WooCommerce, Entregas e substituição do Omie)."
+      ]
+    },
+    {
+      id: "oportunidades", nome: "Oportunidades", nivel: "amarelo", dono: "Lucra Gooki · Estrategista",
+      resumo: "Vazio de Natal sem glúten em Salvador e lista pronta de 18 parceiros B2B.",
+      pontos: [
+        "Vitrine editorial de Natal 2026 em Salvador (BN Hall, 16/12/2026): 0 de 13 confeitarias artesanais listam panetone 100% sem glúten, sem leite e sem açúcar refinado.",
+        "Lista de 18 potenciais parceiros B2B pronta no Trello (com Raquel) + portfólio definitivo e tabela regressiva já atualizados.",
+        "Converter o tráfego orgânico de Reels do @amo.gooki (5.690 views em 5 dias) direto para pedidos no site e WhatsApp.",
+        "Referência de preços em Salvador (fatia funcional a R$ 28,90; panetones artesanais de R$ 38 a R$ 229) confirma espaço para margem saudável."
+      ]
+    },
+    {
+      id: "ameacas", nome: "Ameaças", nivel: "amarelo", dono: "Estrategista · Renato Vale",
+      resumo: "Concorrentes já em pontos nobres de Salvador e vencimentos fiscais imediatos.",
+      pontos: [
+        "Mairoca inaugurou loja física no Corredor da Vitória (mar/2025), opera delivery na Pituba e lançou menu de Natal com 23 itens sem contaminação cruzada.",
+        "Caco & Tal já ocupa vitrines B2B de shoppings em Salvador (Tea Shop no Salvador Shopping e Mundo Verde no Shopping Barra).",
+        "Janela de encomendas de Natal em Salvador fecha entre 20/12 e 21/12/2026 — atraso na publicação custa a receita sazonal.",
+        "Vencimentos fiscais imediatos na HubNexxo em 18/12/2026 (INSS/IRRF da matriz e 13º INSS)."
+      ]
+    }
+  ];
+  var FAIXAS_MERCADO = [
+    {
+      rotulo: "Panetones artesanais em Salvador (13 casas · 16/12/2026)",
+      faixa: "R$ 38 – R$ 229",
+      detalhe: "0 de 13 oferecem versão 100% sem glúten, sem leite e sem açúcar refinado",
+      pct: 92, destaque: true
+    },
+    {
+      rotulo: "Panetones nacionais com restrição (400g–500g · nov–dez/2026)",
+      faixa: "R$ 44,90 – R$ 119,90",
+      detalhe: "Mundo Verde R$ 44,90 · Belive R$ 74,90 · Di Mangiare R$ 74,95 · Biscoitê R$ 89,90 · Ofner R$ 119,90",
+      pct: 64, destaque: false
+    },
+    {
+      rotulo: "Fatia funcional sem glúten/lactose em Salvador (Doce Equilíbrio)",
+      faixa: "R$ 28,90",
+      detalhe: "Referência de ticket unitário para confeitaria funcional na capital baiana",
+      pct: 32, destaque: false
+    }
+  ];
   var SINAIS_EXEMPLO = [
     {
-      id: "ex-pao", exemplo: true, onde: "Salvador/BA",
-      titulo: "Pães sem açúcar refinado na vitrine de dezembro",
-      nota: "Exemplo, ainda sem varredura. A ideia é observar se outras marcas de Salvador destacam pães sem açúcar refinado no fim do ano. A NutriMaster é cliente e não entra neste radar."
+      id: "merc-mairoca", exemplo: false, prioridade: true, onde: "Salvador/BA",
+      coleta: "17/12/2026",
+      titulo: "Mairoca — loja no Corredor da Vitória + ceia natalina",
+      resumo: "100% sem glúten/lactose, nutricionista à frente, 23 itens de Natal e delivery na Pituba.",
+      posicionamento: "Confeitaria e alimentação saudável 100% sem glúten, sem lactose e livre de contaminação cruzada, liderada pela nutricionista Maira Medeiros.",
+      mix: "Doces, bolos, biscoitos, pães, quiches, sanduíches, tortas salgadas, congelados e cardápio de ceia natalina (23 itens, panetones recheados e latas presenteáveis em vidro).",
+      precos: "Preços não publicados nas matérias; posicionamento de vitrine nobre (Corredor da Vitória) e embalagens presenteáveis em vidro.",
+      canais: "Loja física no Corredor da Vitória (inaugurada em mar/2025) com café/brunch/almoço + delivery oficial na Pituba.",
+      forcas: "Autoridade de nutricionista na curadoria, produção livre de contaminação cruzada e linha natalina presenteável estruturada.",
+      lacuna: "Foco em loja própria e varejo direto de alto custo fixo; a Gooki tem escala fabril em Stella Maris e modelo B2B validado em múltiplos bairros (NutriMaster Pituba, Barra e Alphaville).",
+      nota: "Concorrente direto em Salvador/BA com nutricionista à frente, loja física no Corredor da Vitória, delivery na Pituba e cardápio natalino de 23 itens sem contaminação cruzada.",
+      fontes: [
+        { nome: "Farol da Bahia — Loja Corredor da Vitória (28/03/2025)", url: "https://www.faroldabahia.com.br/noticia/corredor-da-vitoria-ganha-nova-opcao-de-alimentacao-saudavel-com-inauguracao-da-primeira-loja-mairoca" },
+        { nome: "Anota Bahia — Ceias sem glúten e sem lactose", url: "https://anotabahia.com/mairoca-apresenta-ceias-de-final-de-ano-sem-gluten-e-sem-lactose/" },
+        { nome: "Anota Bahia — Posicionamento Mairoca", url: "https://anotabahia.com/confeitaria-em-salvador-traz-produtos-sem-gluten-lactose-e-acucar/" }
+      ]
     },
     {
-      id: "ex-brownie", exemplo: true, onde: "Nacional",
-      titulo: "Brownie funcional sem açúcar refinado como presente",
-      nota: "Exemplo, ainda sem varredura. Sobremesa funcional sem açúcar refinado aparece como ideia de presente. Não é leitura de uma loja real."
+      id: "merc-natal-ssa", exemplo: false, prioridade: true, onde: "Salvador/BA",
+      coleta: "17/12/2026",
+      titulo: "Vitrine de Natal 2026 em Salvador sem opção inclusiva",
+      resumo: "13 confeitarias no BN Hall (16/12/2026) de R$ 38 a R$ 229 — 0 sem glúten e sem leite.",
+      posicionamento: "Levantamento editorial do Bahia Notícias (16/12/2026) reunindo 13 confeitarias artesanais de Salvador para encomendas de última hora de panetones e chocotones.",
+      mix: "Panetones tradicionais, trufados, brownietones e cookietones (Tortarelli, Isola, Coffeetown, Almacen Pepe, CamuCaju, Le Lapin, Priscilla Diniz, Craquelatto, entre outras).",
+      precos: "R$ 38 a R$ 229 (Tortarelli R$ 38–159,90; Isola R$ 100–120/500g; Coffeetown R$ 74,90–219; Almacen Pepe chocotone R$ 149,90/kg e pão doce diet R$ 209,90/kg; Le Lapin R$ 120–185).",
+      canais: "WhatsApp, sites próprios e retirada em loja; encomendas fecham entre 20/12 e 21/12/2026.",
+      forcas: "Presença na imprensa local e pedidos abertos até 20–21/12 com entrega rápida.",
+      lacuna: "Nenhuma das 13 casas listadas anuncia panetone/chocotone 100% sem glúten, sem leite e sem açúcar refinado — janela imediata para a Gooki publicar o Chocotone 380g e comunicar no Instagram.",
+      nota: "Em 16/12/2026 o BN Hall listou 13 casas de panetone artesanal em Salvador (R$ 38 a R$ 229), nenhuma 100% sem glúten, sem leite e sem açúcar refinado. Encomendas fecham em 20–21/12.",
+      fontes: [
+        { nome: "Bahia Notícias / BN Hall — Panetones Natal 2026 Salvador (16/12/2026)", url: "https://www.bahianoticias.com.br/bnhall/noticia/11548-deixou-para-a-ultima-hora-confira-locais-para-encomendar-panetones-para-o-natal-em-salvador" }
+      ]
     },
     {
-      id: "ex-cesta", exemplo: true, onde: "Salvador/BA",
-      titulo: "Cestas semanais de pães para famílias",
-      nota: "Exemplo, ainda sem varredura. Entrega recorrente de pães em Salvador/BA, sem pesquisa de campo. A NutriMaster é cliente e não entra neste radar."
+      id: "merc-caco", exemplo: false, prioridade: false, onde: "Salvador/BA",
+      coleta: "17/12/2026",
+      titulo: "Caco & Tal — B2B em shoppings de Salvador",
+      resumo: "Sem glúten, sem lácteos e sem açúcar refinado; já distribui na Tea Shop e Mundo Verde.",
+      posicionamento: "Confeitaria funcional autoral em Salvador (Rua Alexandre Gusmão, 50), sem glúten, sem lácteos e sem açúcar refinado, com foco em substituições da confeitaria clássica.",
+      mix: "Tortas, banoffes, eclairs, brigadeiros com biomassa de banana e quiches salgados.",
+      precos: "Preços não publicados na matéria; posicionamento premium funcional.",
+      canais: "Modelo híbrido B2B + B2C: distribui para Tea Shop (Salvador Shopping), Mundo Verde (Shopping Barra) e Comeliê Fit (Feira de Santana), além de delivery e retirada (seg–sex, 9h–18h).",
+      forcas: "Presença consolidada em pontos B2B estratégicos dentro de shoppings de Salvador.",
+      lacuna: "Não atua com panificação diária (pães multigrãos/caseiros) nem opera aos sábados; a Gooki pode avançar sobre a lista de 18 parceiros B2B com giro diário de pães, pizzas e brownies.",
+      nota: "Concorrente direto em Salvador que já atua no B2B dentro do Salvador Shopping (Tea Shop) e Shopping Barra (Mundo Verde), focado em doces funcionais e quiches.",
+      fontes: [
+        { nome: "Jornal Correio — Cinco confeitarias saudáveis em Salvador", url: "https://www.correio24horas.com.br/colunistas/vanessa-brunt/cinco-confeitarias-de-salvador-com-lanches-saudaveis-0824" }
+      ]
+    },
+    {
+      id: "merc-doce-eq", exemplo: false, prioridade: false, onde: "Salvador/BA",
+      coleta: "17/12/2026",
+      titulo: "Doce Equilíbrio — iFood + fatia a R$ 28,90",
+      resumo: "Caminho das Árvores; zero lactose, sem trigo e sem açúcar refinado (Stevia/Taumatina).",
+      posicionamento: "Doceria funcional idealizada pela nutricionista integrativa Lívia Moreira, voltada a diabéticos e intolerantes.",
+      mix: "Bolos com farinha de amêndoas e arroz, doces funcionais com Stevia/Taumatina ou açúcar de coco/mascavo, tortas festivas e bolos caseiros.",
+      precos: "Fatia de bolo funcional (zero lactose, sem trigo e sem açúcar refinado) publicada a R$ 28,90 no Jornal Correio.",
+      canais: "Retirada no Caminho das Árvores (seg–sáb), iFood e delivery próprio via WhatsApp (encomendas com 48h).",
+      forcas: "Canal ativo no iFood e autoridade de nutricionista integrativa com preço unitário firme.",
+      lacuna: "Operação focada em doces sob encomenda (48h), sem panificação diária nem rede B2B; valida que o público de Salvador paga R$ 28,90 por uma fatia funcional bem posicionada.",
+      nota: "Doceria funcional no Caminho das Árvores com presença no iFood e fatia de bolo zero lactose/trigo/açúcar refinado publicada a R$ 28,90.",
+      fontes: [
+        { nome: "Jornal Correio — Cinco confeitarias saudáveis em Salvador", url: "https://www.correio24horas.com.br/colunistas/vanessa-brunt/cinco-confeitarias-de-salvador-com-lanches-saudaveis-0824" }
+      ]
+    },
+    {
+      id: "merc-panetone-br", exemplo: false, prioridade: false, onde: "Nacional",
+      coleta: "17/12/2026",
+      titulo: "Benchmark nacional de panetones com restrição (2026)",
+      resumo: "R$ 44,90 a R$ 119,90 (Mundo Verde, Belive, Di Mangiare, Biscoitê, Ofner e Schär).",
+      posicionamento: "Referências nacionais avaliadas no Folha Prova (26/11/2026) e varejo online de panetones para dietas com restrição alimentar.",
+      mix: "Panetones e chocotones 400g–500g com restrições de glúten, lactose e/ou sem açúcar refinado (incluindo fermentação natural da Schär, destaque em 10/12/2026).",
+      precos: "Mundo Verde R$ 44,90 (400g) · Belive R$ 74,90 (420g sem glúten/lactose/açúcar refinado) · Di Mangiare R$ 74,95 (500g sem glúten/leite) · Biscoitê R$ 89,90 (400g) · Ofner R$ 119,90 (500g, favorito da degustação).",
+      canais: "Redes próprias, empórios funcionais, Amazon BR e e-commerce nacional.",
+      forcas: "Distribuição nacional e referência clara de preço e qualidade sensorial (umidade da massa e equilíbrio do chocolate foram os critérios decisivos no Folha Prova).",
+      lacuna: "A maioria das grandes marcas corta só 1 ou 2 alergênicos ou perde umidade na massa; a Gooki reúne os três pilares (sem glúten, sem leite e sem açúcar refinado) com produção artesanal fresca em Salvador.",
+      nota: "Preços nacionais de panetones com restrição em nov–dez/2026 vão de R$ 44,90 (Mundo Verde) a R$ 119,90 (Ofner), com Belive (420g) a R$ 74,90 e Di Mangiare (500g) a R$ 74,95.",
+      fontes: [
+        { nome: "Guia Folha — Degustação Panetones com restrição (26/11/2026)", url: "https://guia.folha.uol.com.br/guloseimas/2026/11/panetones-sem-acucar-ou-lactose-surpreendem-no-sabor-e-disfarcam-restricoes-em-degustacao.shtml" },
+        { nome: "Empório Quatro Estrelas — Belive 420g (R$ 74,90)", url: "https://www.emporioquatroestrelas.com.br/products/panettone-zero-acucar-sem-gluten-e-lactose-com-frutas-cristalizadas-420g-belive17988-1" },
+        { nome: "Amazon BR — Di Mangiare 500g (R$ 74,95)", url: "https://www.amazon.com.br/Panetone-500g-Sem-Gl%C3%BAten-Leite/dp/B0CM7WJBLP" },
+        { nome: "Curitiba Honesta — Panettone Schär (10/12/2026)", url: "https://curitibahonesta.com.br/panettone-sem-gluten-e-sem-lactose-da-schar-e-elaborado-com-fermentacao-natural/" }
+      ]
+    },
+    {
+      id: "merc-freebakery", exemplo: false, prioridade: false, onde: "Nacional",
+      coleta: "17/12/2026",
+      titulo: "Free Bakery (POA) — modelo fábrica + página de revenda B2B",
+      resumo: "Padaria inclusiva sem glúten e sem leite com captação ativa de lojistas no site.",
+      posicionamento: "Padaria inclusiva livre de glúten e leite, com opções veganas, focada em segurança alimentar e inclusão à mesa.",
+      mix: "Pães de sementes e farinhas integrais + confeitaria inclusiva.",
+      precos: "Catálogo sob consulta no WhatsApp e canal dedicado a revendedores.",
+      canais: "Loja física, tele-entrega e bloco dedicado no site para captação de lojistas (“É lojista e gostaria de revender nossos produtos?”).",
+      forcas: "Transforma o próprio site institucional em funil de novos clientes B2B sem depender só de prospecção ativa.",
+      lacuna: "Modelo fácil de replicar assim que gooki.com.br for destrancado: colocar botão “Quero revender Gooki” conectado ao portfólio e à tabela regressiva.",
+      nota: "Referência nacional em padaria inclusiva sem glúten/leite que usa o site institucional para captar lojistas e revendedores B2B.",
+      fontes: [
+        { nome: "Site oficial Free Bakery", url: "https://freebakery.com.br/" }
+      ]
+    },
+    {
+      id: "merc-amoane-life", exemplo: false, prioridade: false, onde: "Nacional",
+      coleta: "17/12/2026",
+      titulo: "Amoane & Empório Life — narrativa de cozinha 100% dedicada",
+      resumo: "Posicionamento claro: validade curta como prova de comida de verdade, sem conservantes.",
+      posicionamento: "Referências paulistas em panificação artesanal 100% sem glúten (Amoane também sem leite e principais alergênicos; Empório Life com mais de 300 produtos próprios).",
+      mix: "Pães artesanais (arroz integral, grão-de-bico, castanha de caju, linhaça dourada), congelados, kits festa e doces sem açúcar refinado.",
+      precos: "Cardápio digital estruturado por momento de consumo (café, almoço, lanche, congelados e kits festa).",
+      canais: "Loja física, cardápio online e encomendas organizadas por ocasião.",
+      forcas: "Transformam o que parece limite (validade curta, ausência de conservantes) no principal argumento de confiança e valor percebido.",
+      lacuna: "A Gooki pode adotar essa mesma clareza na home destrancada e nos Reels do @amo.gooki: cozinha dedicada + rótulo limpo + validade curta como sinônimo de frescor real.",
+      nota: "Referências nacionais que usam a narrativa de cozinha 100% dedicada e validade curta sem conservantes para elevar percepção de valor.",
+      fontes: [
+        { nome: "Amoane — Padaria sem glúten e sem leite", url: "https://www.amoane.com.br/" },
+        { nome: "Empório Life Gourmet — Padaria artesanal sem glúten", url: "https://www.emporiolifegourmet.com.br/" }
+      ]
     }
   ];
   var NOME_SUG = {
@@ -59,53 +225,87 @@
     natal: "de Natal da loja",
     hubnexxo: "dos vencimentos da HubNexxo",
     operacao: "da operação",
-    redes: "das redes"
+    b2b: "da lista de 18 parceiros B2B",
+    redes: "das redes",
+    cozinha: "do pão caseiro e brigadeiro de proteína"
   };
   var SUGESTOES = [
     {
       id: "site", selo: "Urgente", nivel: "vermelho", eixos: ["Digital", "Vendas"], swot: "Fraquezas",
+      impacto: "Alto", esforco: "Baixo",
       titulo: "O site gooki.com.br está trancado",
-      resumo: "0 visitas nos últimos 30 dias. 20 em todo 2026.",
-      dado: "Leitura de 17/12/2026: gooki.com.br está trancado pelo plugin Force Login. Foram 0 visitas nos últimos 30 dias e 20 visitas em todo o ano de 2026.",
-      acao: "Liberar as páginas públicas e deixar o Force Login só na área interna. Em seguida, abrir a home sem senha, num celular que não esteja logado.",
+      resumo: "0 visitas em 30 dias e 0 cliques do Instagram (mesmo com 5.690 views em 5 dias).",
+      dado: "Leitura de 17/12/2026: gooki.com.br está trancado pelo plugin Force Login (0 visitas nos últimos 30 dias e 20 em todo 2026). Enquanto isso, o @amo.gooki (Metricool 9014316) teve 5.690 visualizações e +99 seguidores líquidos entre 12 e 16/12/2026, com 0 cliques no site.",
+      acao: "Liberar as páginas públicas e deixar o Force Login só na área interna. Incluir botão direto “Quero revender Gooki” (como faz a Free Bakery) e link para a loja.",
+      passo: "Desativar Force Login nas páginas públicas hoje e testar a abertura da home sem senha num celular deslogado.",
       especialista: "Digi",
-      medir: "Visitas da home nos próximos 30 dias, comparadas com as 0 visitas deste último mês."
+      medir: "Visitas da home e cliques no site vindos do Instagram nos próximos 30 dias (saindo de 0)."
     },
     {
       id: "natal", selo: "Urgente", nivel: "vermelho", eixos: ["Vendas"], swot: "Ameaças",
+      impacto: "Alto", esforco: "Baixo",
       titulo: "A loja entrou no Natal sem panetone nem chocotone",
-      resumo: "Nada à venda. 3 rascunhos e 4 pedidos pendentes em dezembro.",
-      dado: "Leitura de 17/12/2026 em loja.gooki.com.br: nenhum panetone nem chocotone em estoque. Há 3 produtos em rascunho e o Chocotone 380g está sem estoque. Em dezembro há 4 pedidos pendentes, somando R$ 468,70.",
-      acao: "Publicar o que já está em rascunho ou avisar o prazo real de quem pediu. Separar o Chocotone 380g assim que a produção tiver peça.",
+      resumo: "Chocotone 380g esgotado, 4 pedidos pendentes (R$ 468,70) e 0 rivais inclusivos no BN Hall.",
+      dado: "Leitura de 17/12/2026 em loja.gooki.com.br: nenhum panetone nem chocotone em estoque, 3 rascunhos e 4 pedidos pendentes (R$ 468,70). No levantamento do Bahia Notícias (16/12/2026) com 13 confeitarias de Salvador (R$ 38 a R$ 229), nenhuma anuncia versão 100% sem glúten, sem leite e sem açúcar refinado — e as encomendas fecham em 20–21/12.",
+      acao: "Publicar hoje o lote real do Chocotone 380g (ou prazo fechado de produção), destravar os 4 pedidos pendentes e soltar um Reel de última chamada no @amo.gooki (referência nacional: R$ 74,90 a R$ 119,90).",
+      passo: "Confirmar quantas peças a cozinha entrega até 22/12, liberar estoque na loja e avisar os 4 clientes pendentes.",
       especialista: "Estrategista",
-      medir: "Quantos desses 4 pedidos saem do pendente e se o Chocotone 380g volta com estoque."
+      medir: "Queda dos 4 pedidos pendentes para 0 e total de Chocotones 380g vendidos até 23/12/2026."
     },
     {
       id: "hubnexxo", selo: "Atenção", nivel: "amarelo", eixos: ["Finanças"], swot: "Ameaças",
+      impacto: "Alto", esforco: "Baixo",
       titulo: "Vencimentos da HubNexxo amanhã",
       resumo: "18/12/2026: INSS/IRRF da matriz e 13º INSS de dezembro.",
       dado: "Leitura de 17/12/2026: vencem em 18/12/2026 o INSS/IRRF da matriz e o 13º INSS referente a 12/2026, na HubNexxo. O valor de cada guia não veio nesta leitura.",
-      acao: "Abrir a HubNexxo, conferir as duas guias e pagar ou agendar ainda hoje. O valor fica anotado quando a Ariane registrar o boleto.",
+      acao: "Abrir a HubNexxo, conferir as duas guias e pagar ou agendar ainda hoje para evitar multa e juros. O valor fica anotado quando a Ariane registrar o boleto.",
+      passo: "Acessar a HubNexxo ainda hoje, baixar as duas guias e marcar como pagas na aba Operacional > Financeiro.",
       especialista: "Renato Vale",
-      medir: "As duas guias marcadas como pagas neste painel, na data de 18/12/2026 ou antes."
+      medir: "As duas guias marcadas como pagas neste painel em 18/12/2026 ou antes."
     },
     {
       id: "operacao", selo: "Atenção", nivel: "amarelo", eixos: ["Operação"], swot: "Fraquezas", dinamico: true,
+      impacto: "Médio", esforco: "Baixo",
       titulo: "Armário e pedidos NutriMaster",
       resumo: "",
       dado: "",
       acao: "Abrir o estoque no que está acabando e fechar a caixa dos pedidos que já podem sair. Pituba, Barra e Alphaville são as lojas da cliente NutriMaster.",
+      passo: "Conferir os itens em nível baixo na visão da Ariane e alinhar com a cozinha o fechamento das caixas NutriMaster.",
       especialista: "Cláudia",
-      medir: "Itens acabando zerados e pedidos NutriMaster com tudo na caixa."
+      medir: "Itens acabando zerados e pedidos NutriMaster com tudo na caixa sem atraso."
+    },
+    {
+      id: "b2b", selo: "Atenção", nivel: "amarelo", eixos: ["Vendas", "Finanças"], swot: "Oportunidades",
+      impacto: "Alto", esforco: "Médio",
+      titulo: "Ativar a lista de 18 parceiros B2B em Salvador",
+      resumo: "Meta de R$ 36.000/mês; portfólio pronto no Trello enquanto rival já está nos shoppings.",
+      dado: "Trello (Projetos Gooki — Ariane & Raquel): o portfólio definitivo e a tabela regressiva já foram concluídos, e o card “Contatar potenciais parceiros da lista de 18” está aguardando execução. No radar de Salvador, a Caco & Tal já distribui B2B na Tea Shop (Salvador Shopping) e Mundo Verde (Shopping Barra).",
+      acao: "Selecionar os 5 pontos de maior potencial da lista de 18 com a Raquel (priorizando bairros com alta demanda saudável e sem conflito com a NutriMaster) e disparar visita com amostra + tabela regressiva.",
+      passo: "Definir hoje os 5 primeiros contatos da lista de 18 com a Raquel e agendar envio de kits de degustação para a próxima semana.",
+      especialista: "Lucra Gooki",
+      medir: "Número de novos pontos B2B ativos em 30 dias e avanço rumo à meta mensal de R$ 36.000."
     },
     {
       id: "redes", selo: "Oportunidade", nivel: "verde", eixos: ["Digital"], swot: "Oportunidades",
+      impacto: "Médio", esforco: "Baixo",
       titulo: "As redes estão ligadas e a agenda está vazia",
-      resumo: "0 posts agendados até 17/01. No Instagram da Gooki: 20h, 19h e 18h.",
-      dado: "Leitura de 17/12/2026: o Metricool está conectado na Gooki (9014316, amo.gooki) e em @arianefaleiro (9014755). De 17/12/2026 a 17/01/2027 há 0 posts agendados. No Instagram da Gooki, os melhores horários na Bahia são 20h, 19h e 18h. O horário de @arianefaleiro fica a coletar na próxima leitura.",
-      acao: "Agendar ao menos uma publicação da Gooki num desses horários e outra do perfil @arianefaleiro.",
+      resumo: "4.133 seguidores (+99 em 5 dias), 5.690 views, mas 0 posts agendados até 17/01.",
+      dado: "Leitura real de 17/12/2026 no Metricool: Gooki (9014316, @amo.gooki) tem 4.133 seguidores (16/12), publicou 6 Reels em 30 dias, somou 5.690 visualizações e +107 novos seguidores entre 12 e 16/12/2026 (saldo +99), mas está com 0 posts agendados até 17/01/2027 (mesmo caso de @arianefaleiro, 9014755). Melhores horários da Gooki na Bahia: 20h, 19h e 18h.",
+      acao: "Agendar 3 Reels curtos da Gooki às 19h–20h (1 de Natal/Chocotone, 1 de cozinha 100% dedicada sem glúten/leite/açúcar refinado e 1 de bastidores dos pães) + 1 conteúdo educativo em @arianefaleiro.",
+      passo: "Aprovar o roteiro dos 3 Reels com a Digi e colocar na fila do Metricool ainda esta semana.",
       especialista: "Digi",
-      medir: "A agenda do Metricool deixar de mostrar zero posts até 17/01/2027."
+      medir: "Agenda do Metricool preenchida até janeiro/2027 e manutenção do ganho líquido de seguidores com cliques reais no site."
+    },
+    {
+      id: "cozinha", selo: "Oportunidade", nivel: "verde", eixos: ["Operação", "Vendas"], swot: "Forças",
+      impacto: "Médio", esforco: "Médio",
+      titulo: "Padronizar pão caseiro e testar brigadeiro de proteína",
+      resumo: "Cards ativos no Trello; fatia funcional em Salvador chega a R$ 28,90.",
+      dado: "Trello (Ariane & Raquel): estão abertos os cards “Substituir o pão de forma da GL pelo pão caseiro” e “Testar o brigadeiro de proteína”. No mercado de Salvador (Jornal Correio), doces funcionais atingem R$ 28,90 por fatia (Doce Equilíbrio), sinalizando boa margem para itens autorais sem açúcar refinado.",
+      acao: "Fechar ficha técnica (rendimento, custo por unidade e validade) do pão caseiro e do lote-piloto do brigadeiro de proteína antes de incluir no portfólio de janeiro/2027.",
+      passo: "Definir data do teste na cozinha com o Renato Cozinha e registrar ficha técnica + margem estimada com a Lucra Gooki.",
+      especialista: "Renato Cozinha",
+      medir: "Ficha técnica fechada, custo unitário calculado e teste de aceitação concluído com clientes."
     }
   ];
 
@@ -458,6 +658,7 @@
     if (id === "aba:operacao") return "Abriu a aba Operacional e financeiro";
     if (id === "aba:redes") return "Abriu a aba Redes sociais";
     if (id === "aba:mercado") return "Abriu a aba Mercado e tendências";
+    if (id.indexOf("swot:") === 0) return "Abriu a leitura SWOT de " + id.slice(5);
     if (id.indexOf("sugestao:") === 0) return "Abriu a sugestão " + nomeSugestao(id.slice(9));
     if (id.indexOf("decisao:") === 0) {
       p = id.split(":");
@@ -536,11 +737,38 @@
       return '<button type="button" class="sem nv-' + s.nivel + on + '" data-act="filtro-eixo" data-qual="' + esc(s.eixo) + '"><b>' + esc(s.eixo) + "</b><span>" + s.pendentes + (s.pendentes === 1 ? " pendente" : " pendentes") + "</span></button>";
     }).join("") + "</div>";
   }
+  function acharSwot(id) {
+    var i;
+    for (i = 0; i < SWOT_EQUIPE.length; i++) if (SWOT_EQUIPE[i].id === id) return SWOT_EQUIPE[i];
+    return null;
+  }
+  function htmlSwotResumo() {
+    var h = '<div class="swot-grid" aria-label="SWOT sintético da equipe">';
+    SWOT_EQUIPE.forEach(function (q) {
+      h += '<button type="button" class="swot-card nv-' + esc(q.nivel) + '" data-act="swot" data-qual="' + esc(q.id) + '">';
+      h += '<span class="swot-tt">' + esc(q.nome) + '</span>';
+      h += '<span class="swot-sub">' + esc(q.resumo) + '</span>';
+      h += '</button>';
+    });
+    return h + '</div>';
+  }
+  function htmlPopupSwot(q) {
+    if (!q) return '<p class="aviso-bloco">Leitura SWOT não encontrada.</p>';
+    var h = '<p class="lead">SWOT · ' + esc(q.nome) + ' · ' + esc(q.dono) + '</p>';
+    h += '<p class="nota">' + esc(RADAR_ATUALIZADO) + '</p>';
+    h += '<ul class="swot-lista">';
+    (q.pontos || []).forEach(function (p) { h += '<li>' + esc(p) + '</li>'; });
+    h += '</ul>';
+    return h;
+  }
   function htmlSugestoes(ctx) {
     var lista = montarSugestoes(ctx.store, ctx.estoque, ctx.pedidos);
     var vis = filtrarSugestoes(lista, { status: ctx.status, eixo: ctx.eixo, swot: ctx.swot });
     var pulsa = pulsosSugestao(vis), h = "", i, s;
-    h += '<section><h2>Sugestões estratégicas</h2><p class="nota">Toque no card. A decisão fica neste celular.</p>';
+    h += '<section><h2>Sugestões estratégicas</h2>';
+    h += '<p class="radar-tag">' + esc(RADAR_ATUALIZADO) + ' · Primeira análise da equipe</p>';
+    h += '<p class="nota">Toque na SWOT ou num card para abrir os dados completos. A decisão fica neste celular.</p>';
+    h += htmlSwotResumo();
     h += htmlSemaforo(semaforo(lista), ctx.eixo);
     h += '<div class="chips" role="tablist" aria-label="Eixo">';
     h += chip("filtro-eixo", "todos", "Todos os eixos", ctx.eixo === "todos");
@@ -567,7 +795,9 @@
   function htmlPopupSugestao(s) {
     var h = '<p class="lead">' + esc(s.selo) + " · " + esc((s.eixos || []).join(" / ")) + "</p>";
     h += '<p class="obs">' + esc(s.dado) + "</p>";
+    if (s.impacto || s.esforco) h += '<div class="lin"><span>Impacto · Esforço</span><b>' + esc((s.impacto || "—") + " · " + (s.esforco || "—")) + "</b></div>";
     h += '<div class="lin"><span>Ação recomendada</span><b>' + esc(s.acao) + "</b></div>";
+    if (s.passo) h += '<div class="lin"><span>Próximo passo</span><b>' + esc(s.passo) + "</b></div>";
     h += '<div class="lin"><span>Especialista</span><b>' + esc(s.especialista) + "</b></div>";
     h += '<div class="lin"><span>Como medir</span><b>' + esc(s.medir) + "</b></div>";
     if (s.exemplo) h += '<p class="nota">Este card veio de um sinal marcado como exemplo. Confira antes de tratar como fato.</p>';
@@ -835,13 +1065,40 @@
     return h;
   }
   function htmlMercado(ctx) {
-    var h = '<section><h2>Mercado e tendências</h2><p class="nota">A NutriMaster é cliente. Estes três sinais são exemplo, até a primeira varredura real.</p><div class="grade">';
-    sinaisExemplo().forEach(function (s) {
-      h += '<button type="button" class="scard nv-amarelo" data-act="sinal" data-id="' + esc(s.id) + '"><span class="selo swot">Exemplo</span><span class="tt">' + esc(s.titulo) + '</span><span class="sub">' + esc(s.onde) + "</span></button>";
+    var todos = sinaisExemplo();
+    var salvador = todos.filter(function (s) { return s.onde === "Salvador/BA"; });
+    var nacional = todos.filter(function (s) { return s.onde === "Nacional"; });
+    var h = '<section><h2>Mercado e concorrência</h2>';
+    h += '<p class="radar-tag">' + esc(RADAR_ATUALIZADO) + '</p>';
+    h += '<p class="nota">A NutriMaster é cliente e não entra como concorrente. Toque nos cards para preços, lacunas e fontes verificadas.</p>';
+    h += '<div class="faixas" aria-label="Faixas de preço observadas">';
+    h += '<p class="faixas-tt">Faixas de preço e lacunas verificadas</p>';
+    FAIXAS_MERCADO.forEach(function (f) {
+      h += '<div class="faixa-item">';
+      h += '<div class="faixa-top"><span>' + esc(f.rotulo) + '</span><b>' + esc(f.faixa) + '</b></div>';
+      h += '<div class="trilho"><i style="width:' + Number(f.pct) + '%;background:' + (f.destaque ? "var(--or)" : "var(--ink)") + '"></i></div>';
+      h += '<span class="faixa-det">' + esc(f.detalhe) + '</span>';
+      h += '</div>';
+    });
+    h += '</div>';
+    h += '<h3 class="sub-sec">Salvador/BA · Concorrentes diretos e vitrine de Natal</h3><div class="grade">';
+    salvador.forEach(function (s) {
+      var nv = s.prioridade ? "vermelho" : "amarelo";
+      h += '<button type="button" class="scard nv-' + nv + '" data-act="sinal" data-id="' + esc(s.id) + '">';
+      h += '<span class="selo swot">' + (s.prioridade ? "Prioridade · " : "") + esc(s.onde) + '</span>';
+      h += '<span class="tt">' + (s.prioridade ? '<span class="ponto-alerta pulso" aria-hidden="true"></span>' : "") + esc(s.titulo) + '</span>';
+      h += '<span class="sub">' + esc(s.resumo || s.onde) + '</span></button>';
+    });
+    h += '</div><h3 class="sub-sec">Referências nacionais · Benchmarks Brasil</h3><div class="grade">';
+    nacional.forEach(function (s) {
+      h += '<button type="button" class="scard nv-verde" data-act="sinal" data-id="' + esc(s.id) + '">';
+      h += '<span class="selo swot">' + esc(s.onde) + '</span>';
+      h += '<span class="tt">' + esc(s.titulo) + '</span>';
+      h += '<span class="sub">' + esc(s.resumo || s.onde) + '</span></button>';
     });
     var n = (ctx.store.sinais || []).length;
-    h += '</div><button type="button" class="scard nv-verde" data-act="ver-anotacoes"><span class="tt">Suas anotações</span><span class="sub">' + (n ? n + (n === 1 ? " sinal registrado" : " sinais registrados") : "Nenhuma anotação ainda") + "</span></button>";
-    h += '<button type="button" class="pill pri" data-act="novo-sinal">+ Registrar sinal de mercado</button></section>';
+    h += '</div><button type="button" class="scard nv-verde" style="margin-top:12px" data-act="ver-anotacoes"><span class="tt">Suas anotações</span><span class="sub">' + (n ? n + (n === 1 ? " sinal registrado" : " sinais registrados") : "Nenhuma anotação ainda") + "</span></button>";
+    h += '<div class="row" style="justify-content:flex-start;margin-top:10px"><button type="button" class="pill pri" data-act="novo-sinal">+ Registrar sinal de mercado</button></div></section>';
     return h;
   }
   function acharSinal(store, id) {
@@ -852,8 +1109,25 @@
   function htmlPopupSinal(sinal, store) {
     if (!sinal) return '<p class="aviso-bloco">Sinal não encontrado.</p>';
     var ja = !!(normalizar(store).enviados || {})[sinal.id];
-    var h = '<p class="lead">' + (sinal.exemplo ? "Exemplo" : "Anotação") + " · " + esc(sinal.onde) + "</p>";
-    h += "<p>" + esc(sinal.nota) + "</p>";
+    var tipo = sinal.exemplo ? "Exemplo" : (sinal.fontes ? "Pesquisa verificada" : "Anotação");
+    var h = '<p class="lead">' + tipo + " · " + esc(sinal.onde) + (sinal.coleta ? " · " + esc(sinal.coleta) : "") + "</p>";
+    if (sinal.posicionamento) {
+      h += '<div class="lin"><span>Posicionamento</span><b>' + esc(sinal.posicionamento) + "</b></div>";
+      if (sinal.mix) h += '<div class="lin"><span>Mix de produtos</span><b>' + esc(sinal.mix) + "</b></div>";
+      if (sinal.precos) h += '<div class="lin"><span>Preços publicados</span><b>' + esc(sinal.precos) + "</b></div>";
+      if (sinal.canais) h += '<div class="lin"><span>Canais (delivery / B2B)</span><b>' + esc(sinal.canais) + "</b></div>";
+      if (sinal.forcas) h += '<div class="lin"><span>Forças</span><b>' + esc(sinal.forcas) + "</b></div>";
+      if (sinal.lacuna) h += '<div class="lin"><span>Lacuna para a Gooki</span><b>' + esc(sinal.lacuna) + "</b></div>";
+    } else {
+      h += "<p>" + esc(sinal.nota) + "</p>";
+    }
+    if (sinal.fontes && sinal.fontes.length) {
+      h += '<div class="fontes-lista"><span class="fontes-tt">Fontes verificadas</span>';
+      sinal.fontes.forEach(function (f) {
+        h += '<a href="' + esc(f.url) + '" target="_blank" rel="noopener noreferrer">' + esc(f.nome) + ' ↗</a>';
+      });
+      h += '</div>';
+    }
     h += '<p class="nota">A NutriMaster é cliente e não entra como concorrente.</p>';
     if (ja) h += '<p class="obs">Já está em Sugestões estratégicas.</p>';
     else h += '<button type="button" class="pill pri" data-act="enviar-sinal" data-id="' + esc(sinal.id) + '">Enviar para Sugestões</button>';
@@ -905,7 +1179,7 @@
 
   root.GookiComandoRegras = {
     STORE_KEY: STORE_KEY, META: META, MARCAS: MARCAS, RECEITAS: RECEITAS, CONTAS_BASE: CONTAS_BASE,
-    ESPECIALISTAS: ESPECIALISTAS, SUGESTOES: SUGESTOES,
+    ESPECIALISTAS: ESPECIALISTAS, SUGESTOES: SUGESTOES, SWOT_EQUIPE: SWOT_EQUIPE, FAIXAS_MERCADO: FAIXAS_MERCADO, RADAR_ATUALIZADO: RADAR_ATUALIZADO, acharSwot: acharSwot, htmlPopupSwot: htmlPopupSwot,
     vazio: vazio, lerStore: lerStore, salvarStore: salvarStore, normalizar: normalizar,
     moeda: moeda, parseValor: parseValor, marcaPermitida: marcaPermitida, filtrarMarcas: filtrarMarcas, marcasOficiais: marcasOficiais,
     textoOperacao: textoOperacao, montarSugestoes: montarSugestoes, acharSugestao: acharSugestao, filtrarSugestoes: filtrarSugestoes,
