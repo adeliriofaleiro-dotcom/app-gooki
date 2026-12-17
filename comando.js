@@ -51,12 +51,14 @@
     },
     {
       id: "fraquezas", nome: "Fraquezas", nivel: "vermelho", dono: "Digi · Cláudia",
-      resumo: "Site trancado (0 visitas), loja sem estoque de Natal e agenda social vazia.",
+      resumo: "Site trancado (0 visitas), loja sem estoque de Natal e WhatsApp com respostas lentas.",
       pontos: [
         "gooki.com.br trancado pelo plugin Force Login: 0 visitas em 30 dias, 20 em todo 2026 e 0 cliques vindos do Instagram.",
         "loja.gooki.com.br sem panetone nem chocotone em estoque (3 rascunhos, Chocotone 380g esgotado e 4 pedidos pendentes somando R$ 468,70).",
         "Agenda do Metricool vazia (0 posts agendados até 17/01/2027) mesmo com alta entrega de Reels.",
-        "4 projetos internos ainda em migração no Trello (Painel de Pedidos, WooCommerce, Entregas e substituição do Omie)."
+        "4 projetos internos ainda em migração no Trello (Painel de Pedidos, WooCommerce, Entregas e substituição do Omie).",
+        "Consenso de 17/12/2026 (Digi): respostas demoradas no WhatsApp, com clientes perguntando preço e esperando horas, enquanto o link da bio não leva direto a uma venda.",
+        "Consenso de 17/12/2026 (Cláudia): pedidos espalhados em vários canais (WhatsApp, loja, Poke e NutriMaster) e sem fila única de produção por lote."
       ]
     },
     {
@@ -71,12 +73,14 @@
     },
     {
       id: "ameacas", nome: "Ameaças", nivel: "amarelo", dono: "Estrategista · Renato Vale",
-      resumo: "Concorrentes já em pontos nobres de Salvador e vencimentos fiscais imediatos.",
+      resumo: "Caixa de dezembro justo, pico de 21–24/12 e concorrentes em pontos nobres.",
       pontos: [
         "Mairoca inaugurou loja física no Corredor da Vitória (mar/2025), opera delivery na Pituba e lançou menu de Natal com 23 itens sem contaminação cruzada.",
         "Caco & Tal já ocupa vitrines B2B de shoppings em Salvador (Tea Shop no Salvador Shopping e Mundo Verde no Shopping Barra).",
         "Janela de encomendas de Natal em Salvador fecha entre 20/12 e 21/12/2026 — atraso na publicação custa a receita sazonal.",
-        "Vencimentos fiscais imediatos na HubNexxo em 18/12/2026 (INSS/IRRF da matriz e 13º INSS)."
+        "Vencimentos fiscais imediatos na HubNexxo em 18/12/2026 (INSS/IRRF da matriz e 13º INSS).",
+        "Consenso de 17/12/2026 (Lucra Gooki): folga de caixa justa, com sobra prevista de apenas R$ 2.099,41 (despesas de R$ 33.900,59 para meta de R$ 36.000) e a NF 265 cancelada (R$ 3.250,33) ainda em Contas a Receber no Omie.",
+        "Consenso de 17/12/2026 (Cláudia + Estrategista): risco de travar no pico de 21–24/12 por falta de embalagem, insumo-chave ou gás, e gargalo de tempo da Ariane até o fim do estágio em 18/12."
       ]
     }
   ];
@@ -221,6 +225,12 @@
     }
   ];
   var NOME_SUG = {
+    teto: "do teto de produção e do funil de Natal",
+    caixa: "do caixa B2B e do Omie",
+    ofensiva: "da ofensiva relâmpago de Natal",
+    grade: "da grade única de produção",
+    medicao: "da medição após liberar o site",
+    alertas: "dos alertas sinceros da equipe",
     site: "do site trancado",
     natal: "de Natal da loja",
     hubnexxo: "dos vencimentos da HubNexxo",
@@ -231,81 +241,101 @@
   };
   var SUGESTOES = [
     {
-      id: "site", selo: "Urgente", nivel: "vermelho", eixos: ["Digital", "Vendas"], swot: "Fraquezas",
-      impacto: "Alto", esforco: "Baixo",
-      titulo: "O site gooki.com.br está trancado",
-      resumo: "0 visitas em 30 dias e 0 cliques do Instagram (mesmo com 5.690 views em 5 dias).",
-      dado: "Leitura de 17/12/2026: gooki.com.br está trancado pelo plugin Force Login (0 visitas nos últimos 30 dias e 20 em todo 2026). Enquanto isso, o @amo.gooki (Metricool 9014316) teve 5.690 visualizações e +99 seguidores líquidos entre 12 e 16/12/2026, com 0 cliques no site.",
-      acao: "Liberar as páginas públicas e deixar o Force Login só na área interna. Incluir botão direto “Quero revender Gooki” (como faz a Free Bakery) e link para a loja.",
-      passo: "Desativar Force Login nas páginas públicas hoje e testar a abertura da home sem senha num celular deslogado.",
-      especialista: "Digi",
-      medir: "Visitas da home e cliques no site vindos do Instagram nos próximos 30 dias (saindo de 0)."
+      id: "teto",
+      selo: "Prioridade 1 · Urgente",
+      nivel: "vermelho",
+      eixos: ["Operação", "Vendas", "Digital"],
+      swot: "Ameaças",
+      impacto: "Alto",
+      esforco: "Baixo",
+      titulo: "1. Travar teto de produção e desviar o funil de Natal",
+      resumo: "Hoje (17–20/12): confirmar estoque antes de divulgar e levar a bio do @amo.gooki direto ao WhatsApp.",
+      dado: "Consenso de 17/12/2026 (Cláudia + Estrategista + Digi): não divulgar antes de confirmar o estoque físico e a capacidade real. Há itens críticos de operação e compra em aberto (papel manteiga, embalagens para pastel e bolo, caixa para salgado, stevia, extrato de panetone, forma de muffin 60 e gás). A loja está com o Chocotone 380g esgotado e 4 pedidos pendentes somando R$ 468,70. Enquanto gooki.com.br segue trancado pelo Force Login (0 visitas vindas do Instagram, com 5.690 views recentes no @amo.gooki), cada clique que vai para o site se perde. A Digi também apontou clientes perguntando preço no WhatsApp e esperando horas.",
+      acao: "Fazer hoje ou amanhã cedo uma checagem física rápida de insumos de Natal, embalagens e gás para definir o teto máximo de unidades produzíveis até 21/12 e decidir se repõe ou mantém pausado o Chocotone 380g na loja. Em paralelo, hoje: trocar o link da bio do @amo.gooki por WhatsApp direto (wa.me/5571999331838) com mensagem pronta de encomenda de Natal, ativar respostas rápidas salvas com cardápio e preços (meta de resposta em até 1 hora), retomar os 4 pedidos pendentes e, com aprovação da Ariane, liberar gooki.com.br (tirar o Force Login ou redirecionar para loja.gooki.com.br).",
+      passo: "Checagem física com a Cláudia e troca do link da bio para o WhatsApp hoje, antes de qualquer divulgação.",
+      especialista: "Cláudia · Estrategista · Digi",
+      medir: "Teto de produção até 21/12 definido, decisão sobre o Chocotone 380g registrada, bio apontando para o WhatsApp, respostas em até 1 hora e 4 pedidos pendentes retomados."
     },
     {
-      id: "natal", selo: "Urgente", nivel: "vermelho", eixos: ["Vendas"], swot: "Ameaças",
-      impacto: "Alto", esforco: "Baixo",
-      titulo: "A loja entrou no Natal sem panetone nem chocotone",
-      resumo: "Chocotone 380g esgotado, 4 pedidos pendentes (R$ 468,70) e 0 rivais inclusivos no BN Hall.",
-      dado: "Leitura de 17/12/2026 em loja.gooki.com.br: nenhum panetone nem chocotone em estoque, 3 rascunhos e 4 pedidos pendentes (R$ 468,70). No levantamento do Bahia Notícias (16/12/2026) com 13 confeitarias de Salvador (R$ 38 a R$ 229), nenhuma anuncia versão 100% sem glúten, sem leite e sem açúcar refinado — e as encomendas fecham em 20–21/12.",
-      acao: "Publicar hoje o lote real do Chocotone 380g (ou prazo fechado de produção), destravar os 4 pedidos pendentes e soltar um Reel de última chamada no @amo.gooki (referência nacional: R$ 74,90 a R$ 119,90).",
-      passo: "Confirmar quantas peças a cozinha entrega até 22/12, liberar estoque na loja e avisar os 4 clientes pendentes.",
-      especialista: "Estrategista",
-      medir: "Queda dos 4 pedidos pendentes para 0 e total de Chocotones 380g vendidos até 23/12/2026."
-    },
-    {
-      id: "hubnexxo", selo: "Atenção", nivel: "amarelo", eixos: ["Finanças"], swot: "Ameaças",
-      impacto: "Alto", esforco: "Baixo",
-      titulo: "Vencimentos da HubNexxo amanhã",
-      resumo: "18/12/2026: INSS/IRRF da matriz e 13º INSS de dezembro.",
-      dado: "Leitura de 17/12/2026: vencem em 18/12/2026 o INSS/IRRF da matriz e o 13º INSS referente a 12/2026, na HubNexxo. O valor de cada guia não veio nesta leitura.",
-      acao: "Abrir a HubNexxo, conferir as duas guias e pagar ou agendar ainda hoje para evitar multa e juros. O valor fica anotado quando a Ariane registrar o boleto.",
-      passo: "Acessar a HubNexxo ainda hoje, baixar as duas guias e marcar como pagas na aba Operacional > Financeiro.",
-      especialista: "Renato Vale",
-      medir: "As duas guias marcadas como pagas neste painel em 18/12/2026 ou antes."
-    },
-    {
-      id: "operacao", selo: "Atenção", nivel: "amarelo", eixos: ["Operação"], swot: "Fraquezas", dinamico: true,
-      impacto: "Médio", esforco: "Baixo",
-      titulo: "Armário e pedidos NutriMaster",
-      resumo: "",
-      dado: "",
-      acao: "Abrir o estoque no que está acabando e fechar a caixa dos pedidos que já podem sair. Pituba, Barra e Alphaville são as lojas da cliente NutriMaster.",
-      passo: "Conferir os itens em nível baixo na visão da Ariane e alinhar com a cozinha o fechamento das caixas NutriMaster.",
-      especialista: "Cláudia",
-      medir: "Itens acabando zerados e pedidos NutriMaster com tudo na caixa sem atraso."
-    },
-    {
-      id: "b2b", selo: "Atenção", nivel: "amarelo", eixos: ["Vendas", "Finanças"], swot: "Oportunidades",
-      impacto: "Alto", esforco: "Médio",
-      titulo: "Ativar a lista de 18 parceiros B2B em Salvador",
-      resumo: "Meta de R$ 36.000/mês; portfólio pronto no Trello enquanto rival já está nos shoppings.",
-      dado: "Trello (Projetos Gooki — Ariane & Raquel): o portfólio definitivo e a tabela regressiva já foram concluídos, e o card “Contatar potenciais parceiros da lista de 18” está aguardando execução. No radar de Salvador, a Caco & Tal já distribui B2B na Tea Shop (Salvador Shopping) e Mundo Verde (Shopping Barra).",
-      acao: "Selecionar os 5 pontos de maior potencial da lista de 18 com a Raquel (priorizando bairros com alta demanda saudável e sem conflito com a NutriMaster) e disparar visita com amostra + tabela regressiva.",
-      passo: "Definir hoje os 5 primeiros contatos da lista de 18 com a Raquel e agendar envio de kits de degustação para a próxima semana.",
+      id: "caixa",
+      selo: "Prioridade 2 · Urgente",
+      nivel: "vermelho",
+      eixos: ["Finanças"],
+      swot: "Ameaças",
+      impacto: "Alto",
+      esforco: "Baixo",
+      titulo: "2. Destravar caixa B2B e limpar distorção no Omie",
+      resumo: "Sobra prevista de dezembro: apenas R$ 2.099,41. NF 265 cancelada ainda aparece em Contas a Receber.",
+      dado: "Consenso de 17/12/2026 (Lucra Gooki): a folga de caixa de dezembro é justa. O orçamento no Omie prevê R$ 33.900,59 de despesas (já incluindo R$ 8.000 de distribuição de lucros) para uma meta de R$ 36.000 (mínimo R$ 34.000), deixando sobra prevista de apenas R$ 2.099,41. A divergência fiscal de NCM/CFOP dos panetones e chocotones 120g (R$ 24,90 na cliente NutriMaster) gerou pendência nas NFs 256, 263, 264 e 265. A NF 265 cancelada (R$ 3.250,33) ainda aparece em aberto em Contas a Receber no Omie. Não dá para misturar faturado com dinheiro recebido.",
+      acao: "Alinhar com o contador a divergência de NCM/CFOP dos panetones e chocotones 120g (NFs 256, 263, 264 e 265), emitir a NF 267/1 Alphaville (R$ 3.304,19) assim que Sebrae/SEFAZ normalizar, definir o rascunho de R$ 99,60 e limpar no Omie a NF 265 cancelada (R$ 3.250,33) para não gerar falsa sensação de meta batida ou caixa disponível.",
+      passo: "Falar com o contador sobre NCM/CFOP e conferir no Omie a baixa da NF 265 cancelada.",
       especialista: "Lucra Gooki",
-      medir: "Número de novos pontos B2B ativos em 30 dias e avanço rumo à meta mensal de R$ 36.000."
+      medir: "Pendência de NCM/CFOP resolvida, NF 267/1 emitida, rascunho de R$ 99,60 definido e NF 265 cancelada fora de Contas a Receber no Omie."
     },
     {
-      id: "redes", selo: "Oportunidade", nivel: "verde", eixos: ["Digital"], swot: "Oportunidades",
-      impacto: "Médio", esforco: "Baixo",
-      titulo: "As redes estão ligadas e a agenda está vazia",
-      resumo: "4.133 seguidores (+99 em 5 dias), 5.690 views, mas 0 posts agendados até 17/01.",
-      dado: "Leitura real de 17/12/2026 no Metricool: Gooki (9014316, @amo.gooki) tem 4.133 seguidores (16/12), publicou 6 Reels em 30 dias, somou 5.690 visualizações e +107 novos seguidores entre 12 e 16/12/2026 (saldo +99), mas está com 0 posts agendados até 17/01/2027 (mesmo caso de @arianefaleiro, 9014755). Melhores horários da Gooki na Bahia: 20h, 19h e 18h.",
-      acao: "Agendar 3 Reels curtos da Gooki às 19h–20h (1 de Natal/Chocotone, 1 de cozinha 100% dedicada sem glúten/leite/açúcar refinado e 1 de bastidores dos pães) + 1 conteúdo educativo em @arianefaleiro.",
-      passo: "Aprovar o roteiro dos 3 Reels com a Digi e colocar na fila do Metricool ainda esta semana.",
+      id: "ofensiva",
+      selo: "Sugestão 3 · Alta",
+      nivel: "amarelo",
+      eixos: ["Vendas"],
+      swot: "Oportunidades",
+      impacto: "Alto",
+      esforco: "Médio",
+      titulo: "3. Ofensiva relâmpago de Natal (18–21/12)",
+      resumo: "Só depois de confirmar o teto com a Cláudia: venda direta com margem cheia + reposição para clientes B2B.",
+      dado: "Consenso de 17/12/2026 (Estrategista + Lucra Gooki): a janela de encomendas de Natal fecha em 20–21/12. No levantamento do BN Hall (16/12/2026), 0 de 13 confeitarias artesanais de Salvador oferecem panetone 100% sem glúten, sem leite e sem açúcar refinado. A venda direta tem margem maior do que o atacado/B2B e ajuda a fechar a meta de R$ 36.000 sem comprimir o resultado. O Estrategista alertou: fazer campanha enquanto o Chocotone 380g está zerado e gooki.com.br dá Force Login queima demanda e frustra cliente.",
+      acao: "Só após confirmar o teto de produção com a Cláudia: capturar margem cheia na venda direta (@amo.gooki + WhatsApp), destacando o diferencial exclusivo de panetone 100% sem glúten, sem leite e sem açúcar refinado, e oferecer reforço de reposição de Natal para clientes B2B (incluindo a cliente NutriMaster). A execução deve depender o mínimo possível da Ariane, que está na reta final do estágio até 18/12.",
+      passo: "Aguardar o teto confirmado na Prioridade 1 e então preparar a comunicação de venda direta e a oferta de reposição B2B, com aprovação da Ariane.",
+      especialista: "Estrategista · Lucra Gooki",
+      medir: "Pedidos de Natal na venda direta e reposições B2B confirmadas entre 18 e 21/12, dentro do teto de produção."
+    },
+    {
+      id: "grade",
+      selo: "Sugestão 4 · Alta",
+      nivel: "amarelo",
+      eixos: ["Operação"],
+      swot: "Fraquezas",
+      impacto: "Alto",
+      esforco: "Médio",
+      titulo: "4. Grade única de produção por lote e janelas de entrega",
+      resumo: "Consolidar pedidos de todos os canais em fila única até 24/12.",
+      dado: "Consenso de 17/12/2026 (Cláudia): os pedidos estão espalhados em vários canais (WhatsApp, loja, Poke e NutriMaster) e há itens fora do padrão (\"Outro\" ou receita específica). Organizar a cozinha por lote de receita/forno e agrupar entregas de motoboy por janela/região (junto com rotas recorrentes como Poke e entregas da cliente NutriMaster) reduz atraso, troca de pedido e retrabalho no pico de 21–24/12.",
+      acao: "Consolidar todos os pedidos confirmados até 24/12 com data, janela de horário, retirada ou motoboy e variação de receita, usando essa lista como fila única da cozinha e da etiquetagem (BarTender).",
+      passo: "Montar a lista única de pedidos confirmados até 24/12 com data, janela e tipo de entrega.",
+      especialista: "Cláudia",
+      medir: "Fila única da cozinha em uso e entregas sem atraso de motoboy no pico de 21–24/12."
+    },
+    {
+      id: "medicao",
+      selo: "Sugestão 5 · Média",
+      nivel: "verde",
+      eixos: ["Digital"],
+      swot: "Fraquezas",
+      impacto: "Médio",
+      esforco: "Médio",
+      titulo: "5. Medição completa após liberar gooki.com.br",
+      resumo: "UTM em todos os links, GA4 e Pixel da Meta com evento de compra.",
+      dado: "Consenso de 17/12/2026 (Digi): o alcance está crescendo, mas o caminho até a venda está quebrado e as 5.690 views recentes do @amo.gooki não viram venda que dê para medir. Liberar o site depende de aprovação da Ariane.",
+      acao: "Depois da aprovação da Ariane para liberar gooki.com.br: colocar UTM em todos os links (bio, stories, WhatsApp e campanhas) e instalar o GA4 e o Pixel da Meta com o evento de compra.",
+      passo: "Após a liberação do site, marcar os links com UTM e instalar GA4 e Pixel da Meta.",
       especialista: "Digi",
-      medir: "Agenda do Metricool preenchida até janeiro/2027 e manutenção do ganho líquido de seguidores com cliques reais no site."
+      medir: "Vendas por origem (bio, stories, WhatsApp e campanhas) visíveis no GA4 e no Pixel da Meta."
     },
     {
-      id: "cozinha", selo: "Oportunidade", nivel: "verde", eixos: ["Operação", "Vendas"], swot: "Forças",
-      impacto: "Médio", esforco: "Médio",
-      titulo: "Padronizar pão caseiro e testar brigadeiro de proteína",
-      resumo: "Cards ativos no Trello; fatia funcional em Salvador chega a R$ 28,90.",
-      dado: "Trello (Ariane & Raquel): estão abertos os cards “Substituir o pão de forma da GL pelo pão caseiro” e “Testar o brigadeiro de proteína”. No mercado de Salvador (Jornal Correio), doces funcionais atingem R$ 28,90 por fatia (Doce Equilíbrio), sinalizando boa margem para itens autorais sem açúcar refinado.",
-      acao: "Fechar ficha técnica (rendimento, custo por unidade e validade) do pão caseiro e do lote-piloto do brigadeiro de proteína antes de incluir no portfólio de janeiro/2027.",
-      passo: "Definir data do teste na cozinha com o Renato Cozinha e registrar ficha técnica + margem estimada com a Lucra Gooki.",
-      especialista: "Renato Cozinha",
-      medir: "Ficha técnica fechada, custo unitário calculado e teste de aceitação concluído com clientes."
+      id: "alertas",
+      selo: "Alertas sinceros da equipe",
+      nivel: "amarelo",
+      eixos: ["Vendas", "Operação", "Finanças", "Digital"],
+      swot: "Ameaças",
+      impacto: "Alto",
+      esforco: "—",
+      alerta: true,
+      titulo: "Alertas sinceros da equipe (17/12)",
+      resumo: "4 avisos: não divulgar antes de consertar, caixa justo, WhatsApp lento e pico de 21–24/12.",
+      dado: "1. Não divulgar antes de consertar estoque e site (Estrategista): campanha com o Chocotone 380g zerado e gooki.com.br em Force Login queima demanda e frustra cliente. 2. Folga de caixa de apenas R$ 2.099,41 e NF 265 cancelada (R$ 3.250,33) ainda em Contas a Receber no Omie (Lucra Gooki). 3. Respostas demoradas no WhatsApp estão perdendo venda: clientes perguntando preço e esperando horas (Digi). 4. Risco de travar no pico de 21–24/12 por falta de embalagem, insumo-chave ou gás (Cláudia), somado ao gargalo de tempo da Ariane na reta final do estágio até 18/12 (Estrategista).",
+      acao: "Resolver primeiro as Prioridades 1 e 2 antes de ampliar a divulgação de Natal.",
+      passo: "Rever estes alertas no consenso semanal da equipe, às quartas-feiras.",
+      especialista: "Estrategista · Lucra Gooki · Digi · Cláudia",
+      medir: "Alertas resolvidos ou reavaliados na próxima rodada de consenso."
     }
   ];
 
@@ -766,7 +796,7 @@
     var vis = filtrarSugestoes(lista, { status: ctx.status, eixo: ctx.eixo, swot: ctx.swot });
     var pulsa = pulsosSugestao(vis), h = "", i, s;
     h += '<section><h2>Sugestões estratégicas</h2>';
-    h += '<p class="radar-tag">' + esc(RADAR_ATUALIZADO) + ' · Primeira análise da equipe</p>';
+    h += '<p class="radar-tag">' + esc(RADAR_ATUALIZADO) + ' · 1ª Rodada de Consenso da Equipe Gooki (17/12/2026)</p>';
     h += '<p class="nota">Toque na SWOT ou num card para abrir os dados completos. A decisão fica neste celular.</p>';
     h += htmlSwotResumo();
     h += htmlSemaforo(semaforo(lista), ctx.eixo);
@@ -801,6 +831,7 @@
     h += '<div class="lin"><span>Especialista</span><b>' + esc(s.especialista) + "</b></div>";
     h += '<div class="lin"><span>Como medir</span><b>' + esc(s.medir) + "</b></div>";
     if (s.exemplo) h += '<p class="nota">Este card veio de um sinal marcado como exemplo. Confira antes de tratar como fato.</p>';
+    if (s.alerta) { h += '<p class="nota">Leitura da equipe. Nada é enviado sozinho.</p>'; return h; }
     h += '<p class="nota">A decisão fica neste celular. Nada é enviado sozinho.</p>';
     h += '<div class="acoes">';
     h += '<button type="button" class="pill pri" data-act="decidir" data-status="aprovada" data-id="' + esc(s.id) + '">Aprovar</button>';
