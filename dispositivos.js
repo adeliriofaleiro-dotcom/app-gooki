@@ -446,29 +446,29 @@
     return z(b.getUTCDate()) + "/" + z(b.getUTCMonth() + 1) + "/" + b.getUTCFullYear() + " " + z(b.getUTCHours()) + ":" + z(b.getUTCMinutes());
   }
   var CSS = [
-    ".disp{--am:#F2B140;--verde:#ABC743;color:#3A2412;background:#FFFBF6;font-family:'Josefin Sans','Century Gothic','Trebuchet MS',sans-serif;font-size:15px;font-weight:400;line-height:1.45;display:flex;flex-direction:column;gap:12px;text-align:left}",
-    ".disp h2{margin:0;font-size:18px;color:#3A2412;font-weight:600}",
-    ".disp-lead{margin:0;font-size:15px;font-weight:500;color:#3A2412}",
-    ".disp-nota{margin:0;font-size:13px;font-weight:400;color:#7A5A3C}",
-    ".disp-aviso,.disp-erro,.disp-ok{margin:0;border-radius:12px;padding:12px;font-size:14px;font-weight:400;color:#3A2412;background:#F6F1EA;border:1px solid rgba(58,36,18,.08)}",
+    ".disp{--am:#F2B140;--verde:#ABC743;color:#3A2412;background:#FFFBF6;font-family:'Josefin Sans','Century Gothic','Trebuchet MS',sans-serif;font-size:16px;font-weight:400;line-height:1.55;display:flex;flex-direction:column;gap:12px;text-align:left}",
+    ".disp h2{margin:0;font-size:20px;color:#3A2412;font-weight:600}",
+    ".disp-lead{margin:0;font-size:17px;font-weight:500;color:#3A2412}",
+    ".disp-nota{margin:0;font-size:15px;font-weight:400;color:#7A5A3C}",
+    ".disp-aviso,.disp-erro,.disp-ok{margin:0;border-radius:12px;padding:12px;font-size:16px;font-weight:400;color:#3A2412;background:#F6F1EA;border:1px solid rgba(58,36,18,.08)}",
     ".disp-erro{background:#FDECE9;color:#B8382B;border-color:transparent}",
-    ".disp-campo{display:flex;flex-direction:column;gap:6px;font-weight:400;font-size:13px;color:#7A5A3C}",
+    ".disp-campo{display:flex;flex-direction:column;gap:6px;font-weight:400;font-size:15px;color:#7A5A3C}",
     ".disp-campo input{font:inherit;font-size:16px;font-weight:400;color:#3A2412;background:#fff;border:1px solid rgba(58,36,18,.08);border-radius:12px;padding:10px 12px;min-height:44px;width:100%}",
-    ".disp-btn{font:inherit;font-size:15px;font-weight:500;color:#3A2412;background:#fff;border:1px solid #F58444;border-radius:999px;min-height:44px;padding:10px 18px;cursor:pointer;width:100%}",
+    ".disp-btn{font:inherit;font-size:16px;font-weight:500;color:#3A2412;background:#fff;border:1px solid #F58444;border-radius:999px;min-height:44px;padding:10px 18px;cursor:pointer;width:100%}",
     ".disp-btn.sec{background:#F6F1EA;border-color:rgba(58,36,18,.08)}",
     ".disp-btn.verde{background:#fff;border-color:#F58444}",
     ".disp-btn.ink{background:#3A2412;color:#fff}",
     ".disp-btn:disabled{opacity:.55;cursor:default}",
     ".disp-btn:focus,.disp-campo input:focus{outline:2px solid #3A2412;outline-offset:2px}",
-    ".disp-codigo{margin:0;background:#F6F1EA;color:#3A2412;border-radius:12px;padding:12px;font-size:28px;font-weight:600;letter-spacing:4px;text-align:center}",
+    ".disp-codigo{margin:0;background:#F6F1EA;color:#3A2412;border-radius:12px;padding:12px;font-size:26px;font-weight:600;letter-spacing:4px;text-align:center}",
     ".disp-lista{display:flex;flex-direction:column;gap:10px}",
     ".disp-item{background:#fff;border:1px solid rgba(58,36,18,.08);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;width:100%}",
-    ".disp-nome{font-size:15px;font-weight:500;color:#3A2412}",
-    ".disp-meta{font-size:13px;font-weight:400;color:#7A5A3C}",
-    ".disp-badge{display:inline-flex;align-items:center;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:500;color:#7A5A3C;background:#F6F1EA}",
+    ".disp-nome{font-size:16px;font-weight:500;color:#3A2412}",
+    ".disp-meta{font-size:14px;font-weight:400;color:#7A5A3C}",
+    ".disp-badge{display:inline-flex;align-items:center;border-radius:999px;padding:3px 10px;font-size:14px;font-weight:500;color:#7A5A3C;background:#F6F1EA}",
     ".disp-badge.cozinha,.disp-badge.ariane{background:#F6F1EA;color:#7A5A3C}",
-    ".disp-este{font-size:12px;font-weight:500;background:#F6F1EA;color:#7A5A3C;border-radius:999px;padding:2px 8px}",
-    "@media(max-width:799px){.disp h2{font-size:18px}.disp-codigo{font-size:24px}}"
+    ".disp-este{font-size:14px;font-weight:500;background:#F6F1EA;color:#7A5A3C;border-radius:999px;padding:2px 8px}",
+    "@media(max-width:799px){.disp h2{font-size:19px}.disp-codigo{font-size:24px}}"
   ].join("");
 
   function injetarEstilo() {
