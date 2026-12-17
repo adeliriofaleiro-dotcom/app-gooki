@@ -381,16 +381,24 @@
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function tok() { try { return localStorage.getItem("ag_t_" + K) || ""; } catch (e) { return ""; } }
-  function api(action) {
+  function api(action, params) {
     var u = EXEC + "?action=" + encodeURIComponent(action) + "&k=" + encodeURIComponent(K);
     var t = tok();
     if (t) u += "&t=" + encodeURIComponent(t);
+    try {
+      var dt = localStorage.getItem("gooki_device_token") || "";
+      if (dt) u += "&dt=" + encodeURIComponent(dt);
+    } catch (e) {}
+    Object.keys(params || {}).forEach(function (chave) {
+      u += "&" + encodeURIComponent(chave) + "=" + encodeURIComponent(params[chave]);
+    });
     return fetch(u, { redirect: "follow", cache: "no-store" }).then(function (r) { return r.json(); }, function () {
       var er = new Error("Sem conexão. Tente de novo.");
       er.rede = true;
       throw er;
     }).then(function (j) {
       if (!j || !j.ok) {
+        if (j && j.code === "DEVICE" && root.GookiDispositivos) root.GookiDispositivos.recusar();
         var er = new Error((j && j.error) || "Não consegui atualizar agora.");
         er.code = j && j.code;
         throw er;
@@ -759,10 +767,30 @@
     if (b) b.focus();
   }
   function fecharModal() {
+    if (root.GookiDispositivos) root.GookiDispositivos.fecharModal();
     estado.modal = null;
     $("modal").classList.add("oculto");
     $("modalCorpo").innerHTML = "";
     document.body.classList.remove("travado");
+  }
+  function abrirDispositivos() {
+    if (estado.perfil !== "ariane" || !root.GookiDispositivos) return;
+    root.GookiDispositivos.controlarModal({
+      exec: EXEC,
+      k: K,
+      perfil: "ariane",
+      fetch: fetch,
+      storage: localStorage,
+      desenhar: function (titulo, html, nivel, manter) {
+        if (manter && estado.modal === "dispositivos") {
+          $("modalTop").className = "modal-top nv-" + (nivel || "amarelo");
+          $("modalTop").innerHTML = "<strong id=\"modalTitulo\">" + esc(titulo) + '</strong><button type="button" class="fechar" data-act="fechar" aria-label="Fechar">✕</button>';
+          $("modalCorpo").innerHTML = html;
+          return;
+        }
+        abrirModal("dispositivos", titulo, html, nivel || "amarelo");
+      }
+    });
   }
 
   function popupPedidos() {
@@ -917,6 +945,8 @@
     $("app").classList.remove("oculto");
     var u = $("btnUso");
     if (u) u.classList.remove("oculto");
+    var d = $("btnDispositivos");
+    if (d) d.classList.remove("oculto");
   }
 
   function carregar() {
@@ -934,6 +964,7 @@
         estado.nmErro = null;
         estado.nmAviso = null;
       }, function (e) {
+        if (e.code === "DEVICE") return;
         if (estado.pedidos) estado.nmAviso = "Não atualizei os pedidos agora.";
         else estado.nmErro = e.message || "Não consegui ver os pedidos.";
         if (e.rede) net(false);
@@ -945,6 +976,7 @@
       estado.estoqueErro = null;
       estado.estoqueAviso = null;
     }, function (e) {
+      if (e.code === "DEVICE") return;
       if (estado.estoque) estado.estoqueAviso = "Não atualizei o estoque agora.";
       else estado.estoqueErro = e.message || "Não consegui ver o estoque.";
       if (e.rede) net(false);
@@ -972,15 +1004,33 @@
       estado.pedidosUrl = r.pedidosUrl || "";
       estado.nm = !!r.nm;
       document.title = "App Gooki – Centro de Comando";
-      showApp();
-      render();
-      return carregar();
+      function abrir() {
+        showApp();
+        render();
+        return carregar();
+      }
+      if (!root.GookiDispositivos) return abrir();
+      return root.GookiDispositivos.vigiar({
+        exec: EXEC,
+        k: K,
+        perfil: "ariane",
+        fetch: fetch,
+        storage: localStorage,
+        montar: function (html) {
+          var b = $("btnDispositivos"); if (b) b.classList.add("oculto");
+          var usoBtn = $("btnUso"); if (usoBtn) usoBtn.classList.add("oculto");
+          fecharModal();
+          showGate(html);
+        },
+        continuar: abrir
+      }).then(function (acesso) { if (acesso && acesso.liberado) return abrir(); });
     }, function (e) {
       net(false);
       showGate("<h2>Não consegui abrir</h2><p>" + esc(e.message || "Sem conexão.") + '</p><p><button type="button" class="pill pri" onclick="location.reload()">Tentar de novo</button></p>');
     });
     setInterval(function () {
       if (estado.perfil !== "ariane" || document.visibilityState !== "visible") return;
+      if (root.GookiDispositivos && root.GookiDispositivos.estaBloqueado()) return;
       if (!$("modal").classList.contains("oculto")) return;
       carregar();
     }, 60000);
@@ -1006,6 +1056,7 @@
       var a = t.getAttribute("data-act");
       if (tratarComando(a, t)) return;
       if (a === "fechar") fecharModal();
+      else if (a === "dispositivos") abrirDispositivos();
       else if (a === "uso") popupUso();
       else if (a === "copiar") copiarMensagem(t.getAttribute("data-loja-copia"));
       else if (a === "recarregar") { fecharModal(); carregar(); }
