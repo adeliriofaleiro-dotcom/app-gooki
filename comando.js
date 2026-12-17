@@ -743,6 +743,8 @@
       status: ctx.status || "pendente",
       sub: ctx.sub || "operacional",
       nfFiltro: ctx.nfFiltro || "geradas",
+      nfBusca: String(ctx.nfBusca || ""),
+      nfCliente: ctx.nfCliente || "todas",
       marca: marcaPermitida(ctx.marca) ? String(ctx.marca) : "9014316",
       estoque: ctx.estoque || null,
       pedidos: ctx.pedidos || null,
@@ -1013,20 +1015,89 @@
     if (st === "cancelada") return "Cancelada";
     return "Pendente";
   }
+  function nfBib() {
+    return root.GookiNFBiblioteca || null;
+  }
+  function htmlListaNFsBiblioteca(busca, cliente) {
+    var B = nfBib();
+    if (!B) return '<p class="nota">Biblioteca de NFs não carregada neste navegador.</p>';
+    var lista = B.buscar(B.NOTAS, busca || "", cliente || "todas");
+    if (!lista.length) {
+      return '<div class="box-suave"><p class="nota" style="margin:0">Nenhuma NF encontrada para esse filtro ou busca.</p></div>';
+    }
+    var h = "", i, n, pdfUrl, canc;
+    for (i = 0; i < lista.length; i++) {
+      n = lista[i];
+      pdfUrl = B.pdfViewUrl(n.pdfId);
+      canc = n.status === "cancelada";
+      h += '<div class="nf-row">';
+      h += '<button type="button" class="nf-row-main" data-act="ver-nf-bib" data-id="' + esc(String(n.numero)) + '">';
+      h += '<span class="nf-row-top"><span>NF ' + esc(String(n.numero)) + ' · ' + esc(n.cliente) + '</span>';
+      if (canc) h += '<span class="nf-badge canc">Cancelada</span>';
+      h += '<span class="nf-row-val">' + moeda(n.valor) + '</span></span>';
+      h += '<span class="nf-row-sub">' + esc(n.data) + ' · ' + esc(String(n.itens || 0)) + (n.itens === 1 ? ' item' : ' itens') + ' · Toque para detalhes e XML</span>';
+      h += '</button>';
+      if (pdfUrl) {
+        h += '<a class="nf-btn-pdf" href="' + esc(pdfUrl) + '" target="_blank" rel="noopener noreferrer">PDF / Reimprimir</a>';
+      }
+      h += '</div>';
+    }
+    return h;
+  }
+  function htmlPopupNFDetalhe(nota) {
+    var B = nfBib();
+    if (!nota) return '<p class="obs">Nota não encontrada na biblioteca.</p>';
+    var canc = nota.status === "cancelada";
+    var pdfView = B ? B.pdfViewUrl(nota.pdfId) : "";
+    var pdfDl = B ? B.pdfDownloadUrl(nota.pdfId) : "";
+    var xmlDl = B ? B.xmlDownloadUrl(nota.xmlId) : "";
+    var h = '<p class="lead">NF-e ' + esc(String(nota.numero)) + ' (Série ' + esc(nota.serie || "1") + ') · ' + esc(nota.cliente) + '</p>';
+    h += '<div class="lin"><span>Data de emissão</span><b>' + esc(nota.data) + '</b></div>';
+    h += '<div class="lin"><span>Valor total</span><b>' + moeda(nota.valor) + '</b></div>';
+    h += '<div class="lin"><span>Situação</span><b>' + esc(rotuloStatusNF(nota.status)) + '</b></div>';
+    if (nota.cnpj) h += '<div class="lin"><span>CNPJ do cliente</span><b>' + esc(nota.cnpj) + '</b></div>';
+    if (nota.itens) h += '<div class="lin"><span>Itens na nota</span><b>' + esc(String(nota.itens)) + '</b></div>';
+    if (nota.obs) h += '<p class="obs">' + esc(nota.obs) + '</p>';
+    if (nota.chave) h += '<div class="nf-chave">Chave SEFAZ:<br>' + esc(nota.chave) + '</div>';
+    h += '<div class="nf-acoes-pop">';
+    if (pdfView) h += '<a class="pill pri" href="' + esc(pdfView) + '" target="_blank" rel="noopener noreferrer">Abrir / Reimprimir PDF</a>';
+    if (pdfDl) h += '<a class="pill" href="' + esc(pdfDl) + '" target="_blank" rel="noopener noreferrer">Baixar PDF</a>';
+    if (xmlDl) h += '<a class="pill" href="' + esc(xmlDl) + '" target="_blank" rel="noopener noreferrer">Baixar XML</a>';
+    h += '</div>';
+    h += '<p class="nota" style="margin-top:10px">Arquivos protegidos no Google Drive privado da Gooki (Notas fiscais).</p>';
+    return h;
+  }
   function htmlNFs(ctx) {
-    var nfs = ctx.store.nfs || [], c = {
-      geradas: filtrarNFs(nfs, "geradas").length,
-      enviadas: filtrarNFs(nfs, "enviadas").length,
-      pendentes: filtrarNFs(nfs, "pendentes").length
-    }, atual = filtrarNFs(nfs, ctx.nfFiltro).length;
-    var h = '<section><h2>Histórico de notas</h2><p class="nota">O detalhe abre no toque. Nada é importado sozinho do Sebrae ainda.</p>';
-    h += '<div class="chips" role="tablist" aria-label="Situação da nota">';
-    h += chip("filtro-nf", "geradas", "Geradas (Sebrae) · " + c.geradas, ctx.nfFiltro === "geradas");
-    h += chip("filtro-nf", "enviadas", "Enviadas ao cliente · " + c.enviadas, ctx.nfFiltro === "enviadas");
-    h += chip("filtro-nf", "pendentes", "Pendentes / canceladas · " + c.pendentes, ctx.nfFiltro === "pendentes");
-    h += "</div>";
-    h += '<button type="button" class="scard nv-amarelo" data-act="ver-nfs"><span class="tt">' + atual + (atual === 1 ? " nota neste filtro" : " notas neste filtro") + '</span><span class="sub">Toque para abrir</span></button>';
-    h += '<button type="button" class="pill pri" data-act="nova-nf">+ Registrar NF</button></section>';
+    var B = nfBib();
+    var h = '<section><h2>Biblioteca de NFs emitidas</h2><p class="nota">NF-e da Gooki arquivadas no Google Drive privado para pesquisa, download e reimpressão.</p>';
+    if (B) {
+      var r = B.resumo(B.NOTAS);
+      var cli = ctx.nfCliente || "todas";
+      var busca = ctx.nfBusca || "";
+      var filtradas = B.buscar(B.NOTAS, busca, cli);
+      h += '<div class="nf-resumo">';
+      h += '<div class="nf-kpi"><span class="nf-kpi-lab">NFs arquivadas</span><span class="nf-kpi-val">' + r.total + '</span><span class="nf-kpi-sub">' + r.ativas + ' ativas' + (r.canceladas ? ' · ' + r.canceladas + ' cancelada' : '') + '</span></div>';
+      h += '<div class="nf-kpi"><span class="nf-kpi-lab">Total faturado</span><span class="nf-kpi-val">' + moeda(r.valorAtivo) + '</span><span class="nf-kpi-sub">Nov–Dez/2026 (ativas)</span></div>';
+      h += '<div class="nf-drive-card"><div><div class="nf-kpi-lab">Arquivo privado no Google Drive</div><div class="nf-kpi-sub">Pasta Notas fiscais · atualizado ' + esc(B.UPDATED_AT) + '</div></div><a class="pill pri" href="' + esc(B.DRIVE_FOLDER_URL) + '" target="_blank" rel="noopener noreferrer">Abrir pasta no Drive ↗</a></div>';
+      h += '</div>';
+      h += '<div class="nf-busca-wrap"><label class="oculto" for="nf-busca">Buscar NF</label><input id="nf-busca" class="nf-busca" type="search" value="' + esc(busca) + '" placeholder="Buscar por nº da NF, cliente, mês ou valor…"></div>';
+      h += '<div class="chips" role="tablist" aria-label="Filtrar por cliente">';
+      h += chip("filtro-nf-cli", "todas", "Todas", cli === "todas");
+      h += chip("filtro-nf-cli", "alphaville", "Nutrimaster Alphaville", cli === "alphaville");
+      h += chip("filtro-nf-cli", "pituba", "Nutrimaster Pituba", cli === "pituba");
+      h += chip("filtro-nf-cli", "barra", "Nutrimaster Barra", cli === "barra");
+      h += chip("filtro-nf-cli", "outros", "Outros (Poke)", cli === "outros");
+      h += '</div>';
+      h += '<p class="nota" id="nf-contagem">' + filtradas.length + (filtradas.length === 1 ? ' nota encontrada' : ' notas encontradas') + ' · toque na linha para detalhes e XML.</p>';
+      h += '<div class="nf-lista" id="nf-lista">' + htmlListaNFsBiblioteca(busca, cli) + '</div>';
+    }
+    var nfsManuais = ctx.store.nfs || [];
+    h += '<div class="nf-rodape-man">';
+    h += '<button type="button" class="pill" data-act="nova-nf">+ Registrar NF manual</button>';
+    if (nfsManuais.length) {
+      h += '<button type="button" class="pill" data-act="ver-nfs">Notas manuais (' + nfsManuais.length + ')</button>';
+    }
+    h += '</div></section>';
     return h;
   }
   function htmlPopupNFs(store, filtro) {
@@ -1289,7 +1360,7 @@
       var sub = ctx.sub, chips = '<div class="chips" role="tablist" aria-label="Parte">';
       chips += chip("sub", "operacional", "Operacional", sub === "operacional");
       chips += chip("sub", "financeiro", "Financeiro", sub === "financeiro");
-      chips += chip("sub", "nfs", "Histórico de NFs", sub === "nfs");
+      chips += chip("sub", "nfs", "NF", sub === "nfs");
       chips += "</div>";
       var miolo = sub === "financeiro" ? htmlFinanceiro(ctx) : sub === "nfs" ? htmlNFs(ctx) : htmlOperacional(ctx);
       return '<div class="aba-corpo">' + chips + miolo + "</div>";
@@ -1312,7 +1383,7 @@
     enviarParaSugestoes: enviarParaSugestoes, acharSinal: acharSinal, rotuloExtra: rotuloExtra, trilhaDe: trilhaDe,
     htmlAbas: htmlAbas, htmlAba: htmlAba, htmlPopupSugestao: htmlPopupSugestao, htmlFormSugestao: htmlFormSugestao,
     htmlPopupFluxo: htmlPopupFluxo, htmlPopupReceita: htmlPopupReceita, htmlPopupValores: htmlPopupValores,
-    htmlPopupContas: htmlPopupContas, htmlPopupNFs: htmlPopupNFs, htmlFormNF: htmlFormNF,
+    htmlPopupContas: htmlPopupContas, htmlPopupNFs: htmlPopupNFs, htmlFormNF: htmlFormNF, htmlListaNFsBiblioteca: htmlListaNFsBiblioteca, htmlPopupNFDetalhe: htmlPopupNFDetalhe,
     htmlPopupMetricas: htmlPopupMetricas, htmlPopupSinal: htmlPopupSinal, htmlPopupSinalVivo: htmlPopupSinalVivo, htmlPopupAnotacoes: htmlPopupAnotacoes,
     htmlFormSinal: htmlFormSinal, htmlTrilha: htmlTrilha
   };

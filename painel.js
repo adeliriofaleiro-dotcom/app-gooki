@@ -364,7 +364,7 @@
   var SINAIS_URL = "https://sinais.gooki.com.br";
   var K = "";
   try { K = new URLSearchParams(location.search).get("k") || ""; } catch (e) { K = ""; }
-  var estado = { perfil: null, pedidosUrl: "", nm: false, estoque: null, estoqueErro: null, estoqueAviso: null, pedidos: null, nmErro: null, nmAviso: null, filtroH: "30", filtroA: "todas", modal: null, carregando: false, aba: "geral", eixo: "todos", swot: "todas", stSug: "pendente", subOp: "operacional", nfFiltro: "geradas", marca: "9014316", store: null, sinaisRemotos: [], sinaisErro: "", fotoPendente: null, fotoBlobUrls: [] };
+  var estado = { perfil: null, pedidosUrl: "", nm: false, estoque: null, estoqueErro: null, estoqueAviso: null, pedidos: null, nmErro: null, nmAviso: null, filtroH: "30", filtroA: "todas", modal: null, carregando: false, aba: "geral", eixo: "todos", swot: "todas", stSug: "pendente", subOp: "operacional", nfFiltro: "geradas", nfBusca: "", nfCliente: "todas", marca: "9014316", store: null, sinaisRemotos: [], sinaisErro: "", fotoPendente: null, fotoBlobUrls: [] };
   if (root.GookiComandoRegras) estado.store = root.GookiComandoRegras.lerStore(localStorage);
   try {
     var salvo = JSON.parse(sessionStorage.getItem("gooki_painel_filtro") || "null");
@@ -569,7 +569,7 @@
     var ped = (estado.pedidos && !estado.nmErro) ? resumoPedidos(estado.pedidos, hoje) : null;
     return {
       store: estado.store || (C ? C.vazio() : null),
-      eixo: estado.eixo, swot: estado.swot, status: estado.stSug, sub: estado.subOp, nfFiltro: estado.nfFiltro, marca: estado.marca,
+      eixo: estado.eixo, swot: estado.swot, status: estado.stSug, sub: estado.subOp, nfFiltro: estado.nfFiltro, nfBusca: estado.nfBusca, nfCliente: estado.nfCliente, marca: estado.marca,
       estoque: est, pedidos: ped, estoqueErro: estado.estoqueErro || "", nmErro: estado.nmErro || "",
       sinaisRemotos: estado.sinaisRemotos || [], sinaisErro: estado.sinaisErro || "",
       links: {
@@ -638,6 +638,8 @@
       return true;
     }
     if (a === "filtro-nf") { estado.nfFiltro = qual || "geradas"; render(); return true; }
+    if (a === "filtro-nf-cli") { estado.nfCliente = qual || "todas"; render(); return true; }
+    if (a === "ver-nf-bib") { var B = root.GookiNFBiblioteca; var nb = B ? B.achar(id) : null; abrirModal("nf:bib:" + id, nb ? ("NF-e " + nb.numero) : "Nota Fiscal", C.htmlPopupNFDetalhe(nb), nb && nb.status === "cancelada" ? "vermelho" : "verde"); return true; }
     if (a === "marca") {
       if (!C.marcaPermitida(qual)) return true;
       estado.marca = qual;

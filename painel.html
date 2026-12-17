@@ -175,6 +175,31 @@ textarea{min-height:96px}
 .sinal-foto-wrap{display:flex;flex-direction:column;gap:8px;padding:10px;background:var(--card);border:1px solid var(--linha);border-radius:12px}
 .sinal-texto{white-space:pre-wrap;font-size:16px;line-height:1.55;margin:0;color:var(--ink)}
 @media(min-width:800px){.swot-grid{grid-template-columns:repeat(4,1fr)}}
+
+.nf-resumo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.nf-kpi{background:var(--card);border:1px solid var(--linha);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+.nf-kpi-lab{font-size:14px;font-weight:400;color:var(--muted)}
+.nf-kpi-val{font-size:22px;font-weight:600;color:var(--ink);line-height:1.2}
+.nf-kpi-sub{font-size:14px;font-weight:400;color:var(--muted)}
+.nf-drive-card{grid-column:1 / -1;background:var(--card);border:1px solid var(--linha);border-radius:14px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.nf-busca-wrap{margin:0 0 10px}
+.nf-busca{width:100%;min-height:44px;padding:10px 14px;font-size:16px;font-weight:400;color:var(--ink);background:var(--card);border:1px solid rgba(58,36,18,.16);border-radius:12px}
+.nf-busca:focus{outline:2px solid var(--ink);outline-offset:1px;border-color:var(--ink)}
+.nf-lista{display:flex;flex-direction:column;gap:8px;margin:8px 0 16px}
+.nf-row{background:var(--card);border:1px solid var(--linha);border-radius:14px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.nf-row-main{flex:1 1 200px;min-width:0;text-align:left;background:transparent;border:0;padding:4px 2px;cursor:pointer;display:flex;flex-direction:column;gap:3px;color:var(--ink)}
+.nf-row-main:focus{outline:2px solid var(--ink);outline-offset:2px;border-radius:8px}
+.nf-row-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:16px;font-weight:500;color:var(--ink)}
+.nf-row-val{font-size:16px;font-weight:600;color:var(--ink);margin-left:auto}
+.nf-row-sub{font-size:14px;font-weight:400;color:var(--muted)}
+.nf-badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:14px;font-weight:500;background:var(--chip);color:var(--muted)}
+.nf-badge.canc{background:var(--alerta-bg);color:var(--alerta)}
+.nf-btn-pdf{flex:0 0 auto;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--or);background:var(--card);color:var(--ink);font-size:14px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.nf-btn-pdf:focus{outline:2px solid var(--ink);outline-offset:2px}
+.nf-acoes-pop{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.nf-chave{font-size:14px;color:var(--muted);word-break:break-all;background:var(--paper);border:1px solid var(--linha);border-radius:10px;padding:10px 12px;margin:8px 0}
+.nf-rodape-man{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:10px;border-top:1px solid var(--linha)}
+@media(min-width:800px){.nf-resumo{grid-template-columns:1fr 1fr 1.2fr}.nf-drive-card{grid-column:auto}}
 </style>
 </head>
 <body>
@@ -223,7 +248,8 @@ textarea{min-height:96px}
   </div>
 </div>
 <script src="dispositivos.js?v=20261217f"></script>
-<script src="comando.js?v=20261217h"></script>
-<script src="painel.js?v=20261217h"></script>
+<script src="nf-biblioteca-data.js?v=20261217a"></script>
+<script src="comando.js?v=20261217i"></script>
+<script src="painel.js?v=20261217i"></script>
 </body>
 </html>
