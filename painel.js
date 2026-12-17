@@ -1,0 +1,803 @@
+/* Painel Geral da Gooki — só a visão da Ariane.
+   A cozinha não chega a desenhar estes números: se o perfil não for o dela,
+   a página para no aviso e não pede estoque nem pedidos.
+   Cliques ficam neste celular (localStorage). Para sincronizar depois,
+   atribuir window.GOOKI_SYNC_CLIQUES = function (evento) {}. */
+(function (root) {
+  "use strict";
+
+  var LOJAS = ["Pituba", "Barra", "Alphaville"];
+  var ETAPAS = ["Planejado", "Revisado", "Executado", "Acompanhado"];
+  var PRIO = { alta: 0, media: 1, seguinte: 2 };
+  var EMO = { verde: "🟢", amarelo: "🟡", vermelho: "🔴" };
+  var COR = { verde: "#ABC743", amarelo: "#F2B140", vermelho: "#B71C1C", none: "#D9D0C5" };
+  var CLICK_KEY = "gooki_painel_cliques_v1";
+
+  function dia(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function diasEntre(a, b) { return Math.round((dia(b).getTime() - dia(a).getTime()) / 86400000); }
+  function parseDataBR(s) {
+    var m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(String(s == null ? "" : s).trim());
+    if (!m) {
+      var iso = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s == null ? "" : s).trim());
+      if (!iso) return null;
+      m = [iso[0], iso[3], iso[2], iso[1]];
+    }
+    var d = new Date(+m[3], +m[2] - 1, +m[1]);
+    if (d.getFullYear() !== +m[3] || d.getMonth() !== +m[2] - 1 || d.getDate() !== +m[1]) return null;
+    return dia(d);
+  }
+  function pior(niveis) {
+    var rank = { verde: 0, amarelo: 1, vermelho: 2 }, best = "verde", i;
+    for (i = 0; i < niveis.length; i++) if (rank[niveis[i]] > rank[best]) best = niveis[i];
+    return best;
+  }
+  function caixaDe(p) {
+    var itens = (p && p.itens) || [], i, total = 0, na = 0, ped;
+    for (i = 0; i < itens.length; i++) {
+      ped = Number(itens[i].pedido);
+      if (!(ped > 0)) continue;
+      total++;
+      if (itens[i].na_caixa) na++;
+    }
+    return { total: total, na: na };
+  }
+  function ritmoLoja(pedidos, loja, hoje) {
+    var ps = [], i, p, dt, datas = [], ultimo = null, dias, media = null, soma, nivel, rotulo, folga;
+    for (i = 0; i < (pedidos || []).length; i++) {
+      p = pedidos[i];
+      if (!p || p.loja !== loja) continue;
+      dt = parseDataBR(p.data);
+      if (!dt) continue;
+      ps.push(p);
+    }
+    ps.sort(function (a, b) { return parseDataBR(a.data) - parseDataBR(b.data); });
+    if (!ps.length) {
+      return { loja: loja, semPedido: true, nivel: "amarelo", rotulo: "Atenção", dias: null, futuro: false, media: null, ultimo: null, nDatas: 0 };
+    }
+    for (i = 0; i < ps.length; i++) {
+      dt = parseDataBR(ps[i].data).getTime();
+      if (datas.indexOf(dt) < 0) datas.push(dt);
+    }
+    ultimo = ps[ps.length - 1];
+    dias = diasEntre(parseDataBR(ultimo.data), hoje);
+    if (datas.length >= 2) {
+      soma = 0;
+      for (i = 1; i < datas.length; i++) soma += Math.round((datas[i] - datas[i - 1]) / 86400000);
+      media = Math.round(soma / (datas.length - 1));
+    }
+    if (media != null && media > 0) {
+      folga = Math.max(2, Math.round(media * 0.5));
+      if (dias <= media) { nivel = "verde"; rotulo = "No ritmo"; }
+      else if (dias <= media + folga) { nivel = "amarelo"; rotulo = "Atenção"; }
+      else { nivel = "vermelho"; rotulo = "Atrasada"; }
+    } else if (dias < 7) { nivel = "verde"; rotulo = "No ritmo"; }
+    else if (dias < 14) { nivel = "amarelo"; rotulo = "Atenção"; }
+    else { nivel = "vermelho"; rotulo = "Atrasada"; }
+    return { loja: loja, semPedido: false, nivel: nivel, rotulo: rotulo, dias: dias, futuro: dias < 0, media: media, ultimo: ultimo, nDatas: datas.length };
+  }
+  function textoQuando(r) {
+    if (!r || r.semPedido) return "Sem pedido neste histórico";
+    if (r.futuro) return "Próximo pedido já lançado para " + r.ultimo.data;
+    if (r.dias === 0) return "Pedido de hoje (" + r.ultimo.data + ")";
+    if (r.dias === 1) return "Último pedido ontem (" + r.ultimo.data + ")";
+    return "Último pedido há " + r.dias + " dias (" + r.ultimo.data + ")";
+  }
+  function textoMedia(r) {
+    if (!r || r.semPedido) return "Intervalo médio: ainda não dá para calcular.";
+    if (r.media == null) return "Intervalo médio: ainda não dá (só " + r.nDatas + (r.nDatas === 1 ? " pedido)." : " pedidos).");
+    return "Intervalo médio: " + r.media + (r.media === 1 ? " dia." : " dias.");
+  }
+  function textoRegra(r) {
+    if (r && r.media != null && r.media > 0) return "No ritmo até o intervalo médio. Atenção um pouco depois. Atrasada se passar disso.";
+    return "Com um pedido só: no ritmo até 6 dias, atenção de 7 a 13, atrasada a partir de 14.";
+  }
+  function mensagemLoja(r) {
+    var linha, pedido;
+    if (!r || r.semPedido) linha = "Não achei um pedido recente de vocês no painel.";
+    else if (r.futuro) linha = "O pedido de " + r.ultimo.data + " já está lançado.";
+    else if (r.dias === 0) linha = "O pedido de hoje (" + r.ultimo.data + ") já está com a gente.";
+    else if (r.dias === 1) linha = "O último pedido foi ontem (" + r.ultimo.data + ").";
+    else linha = "O último pedido foi em " + r.ultimo.data + " (há " + r.dias + " dias).";
+    pedido = r && r.nivel === "vermelho"
+      ? "Se puderem, me respondam para combinarmos o próximo pedido."
+      : "Quando quiserem o próximo, é só responder por aqui.";
+    return "Oi, time da NutriMaster " + (r ? r.loja : "") + "! Aqui é a Ariane, da Gooki.\n" + linha + "\n" + pedido + "\nObrigada!";
+  }
+  function resumoEstoque(itens) {
+    var c = { red: 0, yellow: 0, green: 0, none: 0 }, outro = 0, i, st, olhar, nivel;
+    for (i = 0; i < (itens || []).length; i++) {
+      st = itens[i] && itens[i].status;
+      if (st === "red" || st === "yellow" || st === "green" || st === "none") c[st]++;
+      else outro++;
+    }
+    olhar = c.red + c.yellow;
+    nivel = c.red ? "vermelho" : (c.yellow || c.none || outro) ? "amarelo" : "verde";
+    return { ok: c.green, atencao: c.yellow, baixo: c.red, semMinimo: c.none, outro: outro, olhar: olhar, nivel: nivel, total: (itens || []).length };
+  }
+  function resumoPedidos(pedidos, hoje) {
+    var abertos = [], i, p, c, na = 0, total = 0, lojas = [], det, nivelLoja, dias, dt;
+    pedidos = pedidos || [];
+    for (i = 0; i < pedidos.length; i++) {
+      c = caixaDe(pedidos[i]);
+      if (c.total > 0 && c.na < c.total) abertos.push(pedidos[i]);
+    }
+    for (i = 0; i < abertos.length; i++) {
+      c = caixaDe(abertos[i]);
+      na += c.na;
+      total += c.total;
+    }
+    for (i = 0; i < LOJAS.length; i++) {
+      det = null;
+      for (var j = 0; j < pedidos.length; j++) {
+        if (pedidos[j].loja !== LOJAS[i]) continue;
+        dt = parseDataBR(pedidos[j].data);
+        if (!dt) continue;
+        if (!det || dt > det.dt) det = { dt: dt, p: pedidos[j] };
+      }
+      if (!det) {
+        lojas.push({ loja: LOJAS[i], nivel: "amarelo", texto: "Sem pedido neste histórico", na: 0, total: 0, data: "" });
+        continue;
+      }
+      c = caixaDe(det.p);
+      dias = diasEntre(det.dt, hoje);
+      if (!c.total) { nivelLoja = "amarelo"; }
+      else if (c.na >= c.total) nivelLoja = "verde";
+      else if (dias > 0) nivelLoja = "vermelho";
+      else if (dias === 0) nivelLoja = "amarelo";
+      else nivelLoja = "verde";
+      lojas.push({
+        loja: LOJAS[i], nivel: nivelLoja, na: c.na, total: c.total, data: det.p.data || "",
+        texto: !c.total ? "Sem quantidade neste pedido" : (c.na + " de " + c.total + " na caixa")
+      });
+    }
+    if (!pedidos.length) {
+      return { nivel: "amarelo", grande: "0", linha: "pedidos abertos", sub: "Nenhum pedido lançado", na: 0, total: 0, abertos: 0, lojas: lojas };
+    }
+    if (!abertos.length) {
+      return { nivel: "verde", grande: "Tudo", linha: "na caixa", sub: pedidos.length + (pedidos.length === 1 ? " pedido fechado" : " pedidos fechados"), na: na, total: total, abertos: 0, lojas: lojas };
+    }
+    return {
+      nivel: pior(lojas.map(function (l) { return l.nivel; })),
+      grande: na + " de " + total,
+      linha: "na caixa",
+      sub: abertos.length + (abertos.length === 1 ? " pedido aberto" : " pedidos abertos"),
+      na: na, total: total, abertos: abertos.length, lojas: lojas
+    };
+  }
+  function resumoRecompra(pedidos, hoje) {
+    var lojas = [], i, verdes = 0, amarelos = 0, vermelhos = 0, partes = [];
+    for (i = 0; i < LOJAS.length; i++) lojas.push(ritmoLoja(pedidos, LOJAS[i], hoje));
+    for (i = 0; i < lojas.length; i++) {
+      if (lojas[i].nivel === "verde") verdes++;
+      else if (lojas[i].nivel === "vermelho") vermelhos++;
+      else amarelos++;
+    }
+    if (amarelos) partes.push(amarelos + (amarelos === 1 ? " atenção" : " atenções"));
+    if (vermelhos) partes.push(vermelhos + (vermelhos === 1 ? " atrasada" : " atrasadas"));
+    return {
+      nivel: pior(lojas.map(function (l) { return l.nivel; })),
+      grande: verdes + " de " + lojas.length,
+      linha: "no ritmo",
+      sub: partes.length ? partes.join(" · ") : "tudo certo",
+      lojas: lojas
+    };
+  }
+
+  var MAPA = [
+    {
+      id: "entregas", nome: "Painel de Entregas", horizonte: "30", area: "Operação", prioridade: "alta", marco: true,
+      agora: "Colocar no tablet",
+      porque: "O desenho já foi aprovado. Falta a versão no tablet, com aviso quando o pedido passa da hora.",
+      etapas: ["feito", "feito", "agora", "espera"]
+    },
+    {
+      id: "redes", nome: "Painel de Redes Sociais", horizonte: "30", area: "Digital", prioridade: "media",
+      agora: "Em planejamento",
+      porque: "Em planejamento. Vai mostrar o que a Gooki publica, só nas marcas Gooki e arianefaleiro.",
+      etapas: ["agora", "espera", "espera", "espera"]
+    },
+    {
+      id: "painel", nome: "Painel Geral", horizonte: "30", area: "Operação", prioridade: "alta",
+      agora: "Acompanhar o uso",
+      porque: "A Ariane vê pedidos, estoque, recompra e o mapa num relance, no celular.",
+      etapas: ["feito", "feito", "feito", "agora"]
+    },
+    {
+      id: "loja", nome: "Pedidos do site no tablet", horizonte: "60", area: "Vendas", prioridade: "media",
+      agora: "Ainda no plano",
+      porque: "Os pedidos da loja online passam a cair no tablet da cozinha, junto com os de telefone.",
+      etapas: ["feito", "espera", "espera", "espera"]
+    },
+    {
+      id: "xml", nome: "Entrada pela nota", horizonte: "60", area: "Operação", prioridade: "media",
+      agora: "Ainda no plano",
+      porque: "A nota em arquivo entra no estoque depois de uma conferência, sem digitar item por item.",
+      etapas: ["feito", "espera", "espera", "espera"]
+    },
+    {
+      id: "ficha", nome: "Baixa pela receita", horizonte: "90", area: "Operação", prioridade: "seguinte",
+      agora: "Fase seguinte",
+      porque: "Quando um pedido for produzido, o estoque baixa pela ficha. Antes, as receitas precisam estar organizadas.",
+      etapas: ["feito", "espera", "espera", "espera"]
+    },
+    {
+      id: "custo", nome: "Custo de cada receita", horizonte: "90", area: "Financeiro", prioridade: "seguinte",
+      agora: "Fase seguinte",
+      porque: "Saber quanto custa produzir cada item, em cima do estoque que já funciona.",
+      etapas: ["agora", "espera", "espera", "espera"]
+    },
+    {
+      id: "recados", nome: "Recados e avaliações", horizonte: "90", area: "Clientes", prioridade: "seguinte",
+      agora: "Fase seguinte",
+      porque: "Recados de clientes e avaliações aparecem no painel, no clique, sem lista longa.",
+      etapas: ["feito", "espera", "espera", "espera"]
+    },
+    {
+      id: "omie", nome: "Sistema próprio no lugar do Omie", horizonte: "espera", area: "Financeiro", prioridade: "seguinte",
+      agora: "Espera estratégica",
+      porque: "O plano existe. Segue no Omie até ficar claro se a nota sai sozinha ou na mão.",
+      etapas: ["feito", "espera", "espera", "espera"]
+    }
+  ];
+  function proximoMarco(lista) {
+    var i;
+    for (i = 0; i < (lista || MAPA).length; i++) if ((lista || MAPA)[i].marco) return (lista || MAPA)[i];
+    return null;
+  }
+  function filtrarMapa(lista, horizonte, area) {
+    return (lista || MAPA).filter(function (m) {
+      if (m.horizonte !== horizonte) return false;
+      if (area && area !== "todas" && m.area !== area) return false;
+      return true;
+    }).sort(function (a, b) {
+      return (PRIO[a.prioridade] - PRIO[b.prioridade]) || a.nome.localeCompare(b.nome, "pt-BR");
+    });
+  }
+  function rotuloPrioridade(p) {
+    if (p === "alta") return "🟢 Alta";
+    if (p === "media") return "🟡 Média";
+    return "🔵 Fase seguinte";
+  }
+  function rotuloEtapa(st) {
+    if (st === "feito") return "Feito";
+    if (st === "agora") return "Agora";
+    return "Falta";
+  }
+
+  var SOLUCOES = [
+    { id: "nm", nome: "Pedidos NutriMaster", status: "noar", tipo: "nm", quem: "A Ariane lança. A cozinha pesa e conta no tablet.", oQue: "Pedido de cada loja, peso ou quantidade recebida e o que já está na caixa.", dados: "Na planilha do estoque, na parte de pedidos da NutriMaster." },
+    { id: "estoque", nome: "Controle de Estoque", status: "noar", tipo: "estoque", quem: "A Ariane vê o armário, a entrada e a compra. A cozinha só baixa o que pegou.", oQue: "Saldo do armário de matéria-prima, com o que está ok, em atenção ou acabando.", dados: "Na planilha do estoque, na aba de insumos." },
+    { id: "pedidos", nome: "Pedidos dos Clientes", status: "noar", tipo: "pedidos", quem: "Cozinha e Ariane.", oQue: "Pedidos do dia a dia dos clientes, no painel que o tablet já abre.", dados: "No painel de pedidos, com a planilha de pedidos por trás." },
+    { id: "lucra", nome: "Aba Relatório Lucra", status: "noar", tipo: "lucra", quem: "Só a Ariane. A cozinha não vê esta aba.", oQue: "Conferência do pedido com o que a cozinha registrou, para emitir a nota.", dados: "Nos mesmos pedidos da NutriMaster. Não aparece no tablet da cozinha." },
+    { id: "planilha", nome: "Planilha Base", status: "noar", tipo: "url", url: "https://docs.google.com/spreadsheets/d/18TD6pMZ3z3mx8TwFOh45HhVIKK_Bq6vHaF3YDflSeFo", quem: "Ariane.", oQue: "A planilha que guarda o estoque e os pedidos da NutriMaster.", dados: "No Google Planilhas, na conta da Gooki." },
+    { id: "plano", nome: "Plano Sistema Próprio Gooki", status: "andamento", tipo: "url", url: "https://docs.google.com/document/d/19v9NjxnGdR5LN7GNi83g3_NRWjL0AGvTwmW9Eq_eSSY", quem: "Ariane e quem constrói o sistema.", oQue: "O plano para o sistema da Gooki crescer, inclusive o que fica no lugar do Omie.", dados: "Num documento do Google, na conta da Gooki." },
+    { id: "metricool", nome: "Metricool", status: "noar", tipo: "url", url: "https://app.metricool.com/", obs: "Usar apenas as marcas Gooki e arianefaleiro.", quem: "Quem cuida das redes da Gooki.", oQue: "Onde se programa e acompanha as publicações.", dados: "Na conta Metricool. Só as marcas Gooki e arianefaleiro." },
+    { id: "hubnexxo", nome: "HubNexxo", status: "noar", tipo: "url", url: "https://hubnexxo.com.br/", obs: "E-mail de acesso: adm@amogooki.com", quem: "Ariane, com o escritório.", oQue: "Contabilidade e apoio da HubNexxo.", dados: "No site da HubNexxo. O acesso da Gooki usa o e-mail adm@amogooki.com." },
+    { id: "bartender", nome: "BarTender e impressora", status: "noar", tipo: "local", obs: "Arquivo PaoMultigraos.btw, impressora ELGIN L42PRO. Abre no computador da produção, não no celular.", quem: "Quem imprime a etiqueta na produção.", oQue: "Etiqueta do pão multigrãos no programa BarTender 2016.", dados: "No computador da produção, no arquivo PaoMultigraos.btw." },
+    { id: "sebrae", nome: "Emissor NF-e Sebrae", status: "noar", tipo: "url", url: "https://emissornfe.sebrae.com.br/", quem: "Ariane, na hora de emitir a nota.", oQue: "Onde a nota da NutriMaster é emitida, com os nomes do Relatório Lucra.", dados: "No emissor do Sebrae, na conta da empresa." },
+    { id: "omie", nome: "Omie", status: "andamento", tipo: "url", url: "https://app.omie.com.br/", obs: "Ainda é o sistema de hoje. A troca está em espera, no mapa.", quem: "Ariane e o financeiro.", oQue: "O sistema que a Gooki usa hoje, enquanto o sistema próprio espera.", dados: "Na conta Omie da Gooki." },
+    { id: "trello", nome: "Trello", status: "noar", tipo: "url", url: "https://trello.com/", quem: "Ariane e a equipe.", oQue: "Quadros de tarefas da Gooki.", dados: "Na conta Trello da Gooki." }
+  ];
+  function acharSolucao(id) {
+    var i;
+    for (i = 0; i < SOLUCOES.length; i++) if (SOLUCOES[i].id === id) return SOLUCOES[i];
+    return null;
+  }
+  function hrefSolucao(s, ctx) {
+    ctx = ctx || {};
+    var k = encodeURIComponent(ctx.k || "");
+    if (!s) return "";
+    if (s.tipo === "nm") return "nutrimaster.html?k=" + k + "&v=20261217a";
+    if (s.tipo === "lucra") return "nutrimaster.html?k=" + k + "&aba=relatorio&v=20261217a";
+    if (s.tipo === "estoque") return "index.html?k=" + k + "#inicio";
+    if (s.tipo === "pedidos") return ctx.pedidosUrl || "";
+    if (s.tipo === "url") return s.url || "";
+    return "";
+  }
+
+  function lerCliques() {
+    try {
+      var j = JSON.parse(localStorage.getItem(CLICK_KEY) || "{}");
+      return j && typeof j === "object" ? j : {};
+    } catch (e) { return {}; }
+  }
+  function registrarClique(id) {
+    var all = lerCliques(), e = all[id] || { n: 0, ultimo: null };
+    e.n += 1;
+    e.ultimo = new Date().toISOString();
+    all[id] = e;
+    try { localStorage.setItem(CLICK_KEY, JSON.stringify(all)); } catch (err) {}
+    var hook = (root.GOOKI_SYNC_CLIQUES || (root.GOOKI_PAINEL_CLIQUES && root.GOOKI_PAINEL_CLIQUES.sincronizar));
+    if (typeof hook === "function") {
+      try { hook({ id: id, total: e.n, ultimo: e.ultimo }); } catch (err2) {}
+    }
+    return e.n;
+  }
+  var Cliques = { chave: CLICK_KEY, ler: lerCliques, registrar: registrarClique, sincronizar: null };
+  root.GOOKI_PAINEL_CLIQUES = Cliques;
+
+  root.GookiPainelRegras = {
+    LOJAS: LOJAS, MAPA: MAPA, SOLUCOES: SOLUCOES, ETAPAS: ETAPAS,
+    parseDataBR: parseDataBR, diasEntre: diasEntre, caixaDe: caixaDe, ritmoLoja: ritmoLoja,
+    textoQuando: textoQuando, textoMedia: textoMedia, textoRegra: textoRegra, mensagemLoja: mensagemLoja,
+    resumoEstoque: resumoEstoque, resumoPedidos: resumoPedidos, resumoRecompra: resumoRecompra,
+    proximoMarco: proximoMarco, filtrarMapa: filtrarMapa, hrefSolucao: hrefSolucao, acharSolucao: acharSolucao,
+    rotuloPrioridade: rotuloPrioridade, pior: pior
+  };
+
+  if (typeof document === "undefined") return;
+
+  var R = root.GookiPainelRegras;
+  var EXEC = root.GOOKI_EXEC || (root.APP_GOOKI_CONFIG && root.APP_GOOKI_CONFIG.exec) || "";
+  var K = "";
+  try { K = new URLSearchParams(location.search).get("k") || ""; } catch (e) { K = ""; }
+  var estado = { perfil: null, pedidosUrl: "", nm: false, estoque: null, estoqueErro: null, estoqueAviso: null, pedidos: null, nmErro: null, nmAviso: null, filtroH: "30", filtroA: "todas", modal: null, carregando: false };
+  try {
+    var salvo = JSON.parse(sessionStorage.getItem("gooki_painel_filtro") || "null");
+    if (salvo && ["30", "60", "90", "espera"].indexOf(salvo.h) >= 0) estado.filtroH = salvo.h;
+    if (salvo && ["todas", "Vendas", "Clientes", "Financeiro", "Operação", "Digital"].indexOf(salvo.a) >= 0) estado.filtroA = salvo.a;
+  } catch (e2) {}
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function tok() { try { return localStorage.getItem("ag_t_" + K) || ""; } catch (e) { return ""; } }
+  function api(action) {
+    var u = EXEC + "?action=" + encodeURIComponent(action) + "&k=" + encodeURIComponent(K);
+    var t = tok();
+    if (t) u += "&t=" + encodeURIComponent(t);
+    return fetch(u, { redirect: "follow", cache: "no-store" }).then(function (r) { return r.json(); }, function () {
+      var er = new Error("Sem conexão. Tente de novo.");
+      er.rede = true;
+      throw er;
+    }).then(function (j) {
+      if (!j || !j.ok) {
+        var er = new Error((j && j.error) || "Não consegui atualizar agora.");
+        er.code = j && j.code;
+        throw er;
+      }
+      return j.result;
+    });
+  }
+  function net(ok) {
+    var n = $("net");
+    if (!n) return;
+    n.textContent = ok ? "Online" : "Sem conexão";
+    n.className = ok ? "net" : "net off";
+  }
+
+  function barra(partes) {
+    var h = '<div class="barra" aria-hidden="true">', i, p;
+    for (i = 0; i < partes.length; i++) {
+      p = partes[i];
+      if (!(p.p > 0)) continue;
+      h += '<i style="width:' + (Math.round(p.p * 1000) / 10) + "%;background:" + p.cor + '"></i>';
+    }
+    return h + "</div>";
+  }
+  function cardTopo(id, titulo, model, erro, aviso) {
+    if (erro) {
+      return '<button type="button" class="tcard aviso-card" data-abre="' + esc(id) + '"><span class="tt">' + esc(titulo) + '</span><span class="grande aviso-txt">Aviso</span><span class="linha">' + esc(erro) + "</span></button>";
+    }
+    if (!model) {
+      return '<div class="tcard espera"><span class="tt">' + esc(titulo) + '</span><span class="grande">…</span><span class="linha">Buscando</span></div>';
+    }
+    var nome = model.grande && String(model.grande).length > 16 ? " grande nome" : " grande";
+    return '<button type="button" class="tcard nv-' + esc(model.nivel) + '" data-abre="' + esc(id) + '">' +
+      '<span class="tt">' + EMO[model.nivel] + " " + esc(titulo) + "</span>" +
+      '<span class="' + nome.trim() + '">' + esc(model.grande) + "</span>" +
+      '<span class="linha">' + esc(model.linha) + "</span>" +
+      '<span class="sub">' + esc(model.sub) + "</span>" +
+      (aviso ? '<span class="sub aviso-txt">' + esc(aviso) + "</span>" : "") +
+      "</button>";
+  }
+
+  function renderNav() {
+    var k = encodeURIComponent(K);
+    var links = [
+      ["painel.html?k=" + k, "📊 Painel", true],
+      ["index.html?k=" + k + "#inicio", "Estoque", false],
+      ["index.html?k=" + k + "#entrada", "Entrada", false],
+      ["index.html?k=" + k + "#comprar", "Comprar", false],
+      ["index.html?k=" + k + "#saida", "Saída", false],
+      ["nutrimaster.html?k=" + k + "&v=20261217a", "NutriMaster", false],
+      ["nutrimaster.html?k=" + k + "&aba=relatorio&v=20261217a", "Relatório", false]
+    ];
+    if (estado.pedidosUrl) links.splice(5, 0, [estado.pedidosUrl, "Pedidos", false]);
+    links.push(["index.html?k=" + k + "#aparelhos", "Aparelhos", false]);
+    $("nav").innerHTML = links.map(function (L) {
+      var ext = /^https?:/i.test(L[0]);
+      return '<a class="pill' + (L[2] ? " on" : "") + '" href="' + esc(L[0]) + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" + esc(L[1]) + "</a>";
+    }).join("");
+  }
+
+  function renderTopo() {
+    var hoje = dia(new Date()), ped = null, est = null, rec = null, marco = null, avisos = [];
+    if (estado.pedidos && !estado.nmErro) ped = resumoPedidos(estado.pedidos, hoje);
+    if (estado.estoque && !estado.estoqueErro) est = modeloEstoque(estado.estoque);
+    if (estado.pedidos && !estado.nmErro) rec = resumoRecompra(estado.pedidos, hoje);
+    var m = proximoMarco(MAPA);
+    if (m) marco = { nivel: m.etapas.indexOf("espera") >= 0 || m.etapas.indexOf("agora") >= 0 ? "amarelo" : "verde", grande: m.nome, linha: m.agora, sub: "30 dias" };
+    if (estado.estoqueAviso) avisos.push(estado.estoqueAviso);
+    if (estado.nmAviso) avisos.push(estado.nmAviso);
+    $("topo").innerHTML =
+      cardTopo("pedidos", "Pedidos NutriMaster", ped, estado.nmErro, null) +
+      cardTopo("estoque", "Estoque", est, estado.estoqueErro, null) +
+      cardTopo("recompra", "Recompra", rec, estado.nmErro, null) +
+      cardTopo("marco", "Próximo marco", marco, null, null);
+    var av = $("aviso-topo");
+    av.textContent = avisos.join(" ");
+    av.classList.toggle("oculto", !avisos.length);
+  }
+  function modeloEstoque(itens) {
+    var r = resumoEstoque(itens);
+    if (!r.total) return { nivel: "amarelo", grande: "0", linha: "itens", sub: "Nenhum item no armário", bruto: r };
+    return { nivel: r.nivel, grande: String(r.olhar), linha: "para olhar", sub: r.ok + " ok", bruto: r };
+  }
+
+  function renderLojas() {
+    var box = $("lojas"), hoje = dia(new Date()), i, r, lojas, h = "";
+    if (estado.nmErro) {
+      box.innerHTML = '<p class="aviso-bloco">' + esc(estado.nmErro) + "</p>";
+      return;
+    }
+    if (!estado.pedidos) { box.innerHTML = '<p class="nota">Buscando as lojas…</p>'; return; }
+    lojas = resumoRecompra(estado.pedidos, hoje).lojas;
+    for (i = 0; i < lojas.length; i++) {
+      r = lojas[i];
+      h += '<button type="button" class="lcard nv-' + r.nivel + '" data-loja="' + esc(r.loja) + '">' +
+        '<span class="tt">' + EMO[r.nivel] + " " + esc(r.loja) + "</span>" +
+        '<span class="rotulo">' + esc(r.rotulo) + "</span>" +
+        '<span class="quando">' + esc(textoQuando(r)) + "</span>" +
+        '<span class="media">' + esc(textoMedia(r)) + "</span>" +
+        barra(barraDias(r)) +
+        "</button>";
+    }
+    box.innerHTML = h;
+  }
+  function barraDias(r) {
+    var nivel = r && r.nivel;
+    return [{ p: 1, cor: COR[nivel] || COR.amarelo }];
+  }
+
+  function renderHub() {
+    var h = "", i, s, href, st, ctx = { k: K, pedidosUrl: estado.pedidosUrl };
+    for (i = 0; i < SOLUCOES.length; i++) {
+      s = SOLUCOES[i];
+      href = hrefSolucao(s, ctx);
+      if (s.tipo === "pedidos" && !href) st = '<span class="selo aviso-selo">Link não veio</span>';
+      else if (s.status === "andamento") st = '<span class="selo andamento">🟡 Em andamento</span>';
+      else st = '<span class="selo noar">🟢 No ar</span>';
+      h += '<button type="button" class="hcard" data-sol="' + esc(s.id) + '"><span class="hn">' + esc(s.nome) + "</span>" + st + "</button>";
+    }
+    $("hub").innerHTML = h;
+  }
+
+  function renderMapa() {
+    var areas = ["todas", "Vendas", "Clientes", "Financeiro", "Operação", "Digital"];
+    var horizontes = [["30", "30 dias"], ["60", "60 dias"], ["90", "90 dias"], ["espera", "Em espera"]];
+    var fh = "", fa = "", i, lista, h = "";
+    for (i = 0; i < horizontes.length; i++) {
+      fh += '<button type="button" class="chip' + (estado.filtroH === horizontes[i][0] ? " on" : "") + '" data-fh="' + horizontes[i][0] + '">' + esc(horizontes[i][1]) + "</button>";
+    }
+    for (i = 0; i < areas.length; i++) {
+      fa += '<button type="button" class="chip fino' + (estado.filtroA === areas[i] ? " on" : "") + '" data-fa="' + esc(areas[i]) + '">' + (areas[i] === "todas" ? "Todas" : esc(areas[i])) + "</button>";
+    }
+    $("filtros").innerHTML = '<div class="chips" role="group" aria-label="Prazo">' + fh + '</div><div class="chips" role="group" aria-label="Área">' + fa + "</div>";
+    $("legenda-etapas").textContent = "Cada passo passa por: Planejado → Revisado → Executado → Acompanhado.";
+    lista = filtrarMapa(MAPA, estado.filtroH, estado.filtroA);
+    if (!lista.length) {
+      $("mapa").innerHTML = '<p class="aviso-bloco">Nada neste recorte do mapa.</p>';
+      return;
+    }
+    for (i = 0; i < lista.length; i++) h += cardMapa(lista[i]);
+    $("mapa").innerHTML = h;
+  }
+  function cardMapa(m) {
+    var h = '<button type="button" class="mcard" data-mapa="' + esc(m.id) + '">', j;
+    h += '<span class="hn">' + esc(m.nome) + "</span>";
+    h += '<span class="selos"><span class="selo prio">' + esc(rotuloPrioridade(m.prioridade)) + "</span><span class=\"selo area\">" + esc(m.area) + "</span></span>";
+    h += '<span class="porque">' + esc(m.porque) + "</span>";
+    h += '<span class="etapas">';
+    for (j = 0; j < ETAPAS.length; j++) {
+      if (j) h += '<span class="seta" aria-hidden="true">→</span>';
+      h += '<span class="et ' + esc(m.etapas[j] || "espera") + '">' + esc(ETAPAS[j]) + "</span>";
+    }
+    return h + "</span></button>";
+  }
+
+  function render() {
+    renderNav();
+    renderTopo();
+    renderLojas();
+    renderHub();
+    renderMapa();
+  }
+
+  function abrirModal(idClique, titulo, corpo, nivel, jaContado) {
+    var n = jaContado ? ((Cliques.ler()[idClique] || {}).n || 0) : registrarClique(idClique);
+    estado.modal = idClique;
+    $("modalTop").className = "modal-top nv-" + (nivel || "amarelo");
+    $("modalTop").innerHTML = "<strong id=\"modalTitulo\">" + esc(titulo) + '</strong><button type="button" class="fechar" data-act="fechar" aria-label="Fechar">✕</button>';
+    $("modalCorpo").innerHTML = corpo + '<p class="vezes">Aberto ' + n + (n === 1 ? " vez" : " vezes") + " neste celular.</p>";
+    $("modal").classList.remove("oculto");
+    document.body.classList.add("travado");
+    var b = $("modal").querySelector(".fechar");
+    if (b) b.focus();
+  }
+  function fecharModal() {
+    estado.modal = null;
+    $("modal").classList.add("oculto");
+    $("modalCorpo").innerHTML = "";
+    document.body.classList.remove("travado");
+  }
+
+  function popupPedidos() {
+    if (estado.nmErro || !estado.pedidos) {
+      abrirModal("card:pedidos", "Pedidos NutriMaster", '<p class="aviso-bloco">' + esc(estado.nmErro || "Ainda buscando.") + '</p><button type="button" class="pill pri" data-act="recarregar">Tentar de novo</button>', "amarelo");
+      return;
+    }
+    var rec = resumoPedidos(estado.pedidos, dia(new Date())), h = "", i, L;
+    h += '<p class="lead">' + esc(rec.sub) + (rec.total ? " · " + esc(rec.grande) + " na caixa." : "") + "</p>";
+    for (i = 0; i < rec.lojas.length; i++) {
+      L = rec.lojas[i];
+      h += '<div class="lin"><span>' + EMO[L.nivel] + " " + esc(L.loja) + "</span><span>" + esc(L.texto) + (L.data ? " · " + esc(L.data) : "") + "</span></div>";
+    }
+    h += '<p class="nota">Conta só o que tem quantidade. O zero do cardápio não entra na caixa.</p>';
+    h += '<a class="pill pri" data-ir="pedidos" href="' + esc(hrefSolucao(acharSolucao("nm"), { k: K })) + '">Abrir pedidos</a>';
+    abrirModal("card:pedidos", "Pedidos NutriMaster", h, rec.nivel);
+  }
+  function popupEstoque() {
+    if (estado.estoqueErro || !estado.estoque) {
+      abrirModal("card:estoque", "Estoque", '<p class="aviso-bloco">' + esc(estado.estoqueErro || "Ainda buscando.") + '</p><button type="button" class="pill pri" data-act="recarregar">Tentar de novo</button>', "amarelo");
+      return;
+    }
+    var r = resumoEstoque(estado.estoque), soma = r.ok + r.atencao + r.baixo + r.semMinimo, h = "";
+    function pedaco(n) { return soma ? n / soma : 0; }
+    h += barra([
+      { p: pedaco(r.ok), cor: COR.verde },
+      { p: pedaco(r.atencao), cor: COR.amarelo },
+      { p: pedaco(r.baixo), cor: COR.vermelho },
+      { p: pedaco(r.semMinimo), cor: COR.none }
+    ]);
+    h += '<div class="lin"><span>🟢 Ok</span><b>' + r.ok + "</b></div>";
+    h += '<div class="lin"><span>🟡 Atenção</span><b>' + r.atencao + "</b></div>";
+    h += '<div class="lin"><span>🔴 Acabando</span><b>' + r.baixo + "</b></div>";
+    if (r.semMinimo) h += '<div class="lin"><span>⚪ Sem mínimo</span><b>' + r.semMinimo + "</b></div>";
+    if (r.outro) h += '<p class="nota">Alguns itens vieram sem situação e não entraram na conta.</p>';
+    h += '<p class="nota">Para olhar = atenção + acabando. O item em si abre no estoque.</p>';
+    h += '<a class="pill pri" data-ir="estoque" href="' + esc(hrefSolucao(acharSolucao("estoque"), { k: K })) + '">Abrir o estoque</a>';
+    abrirModal("card:estoque", "Estoque de matéria-prima", h, r.nivel);
+  }
+  function popupRecompra() {
+    if (estado.nmErro || !estado.pedidos) {
+      abrirModal("card:recompra", "Recompra", '<p class="aviso-bloco">' + esc(estado.nmErro || "Ainda buscando.") + '</p><button type="button" class="pill pri" data-act="recarregar">Tentar de novo</button>', "amarelo");
+      return;
+    }
+    var rec = resumoRecompra(estado.pedidos, dia(new Date())), h = "", i;
+    h += "<p class=\"lead\">" + esc(rec.grande) + " no ritmo. " + esc(rec.sub) + ".</p>";
+    for (i = 0; i < rec.lojas.length; i++) {
+      h += '<div class="lin"><span>' + EMO[rec.lojas[i].nivel] + " " + esc(rec.lojas[i].loja) + "</span><span>" + esc(rec.lojas[i].rotulo) + "</span></div>";
+    }
+    h += '<p class="nota">Toque na loja aqui embaixo para o lembrete. Nada é enviado sozinho.</p>';
+    abrirModal("card:recompra", "Recompra das 3 lojas", h, rec.nivel);
+  }
+  function popupMarco() {
+    var m = proximoMarco(MAPA);
+    if (!m) { abrirModal("card:marco", "Próximo marco", '<p class="aviso-bloco">O mapa não tem um marco de 30 dias.</p>', "amarelo"); return; }
+    popupMapa(m, "card:marco");
+  }
+  function popupLoja(nome) {
+    if (estado.nmErro || !estado.pedidos) return;
+    var r = ritmoLoja(estado.pedidos, nome, dia(new Date())), c, h = "", msg;
+    h += '<p class="lead">' + EMO[r.nivel] + " " + esc(r.rotulo) + "</p>";
+    h += '<div class="lin"><span>Quando</span><b>' + esc(textoQuando(r)) + "</b></div>";
+    h += '<div class="lin"><span>Intervalo</span><b>' + esc(textoMedia(r)) + "</b></div>";
+    if (r.ultimo) {
+      c = caixaDe(r.ultimo);
+      h += '<div class="lin"><span>Último pedido</span><b>' + esc(r.ultimo.data || "—") + (r.ultimo.nf ? " · NF-e " + esc(r.ultimo.nf) : " · Sem NF-e") + "</b></div>";
+      h += '<div class="lin"><span>Na caixa</span><b>' + (c.total ? c.na + " de " + c.total : "sem quantidade") + "</b></div>";
+    }
+    h += "<p class=\"nota\">" + esc(textoRegra(r)) + "</p>";
+    msg = mensagemLoja(r);
+    h += '<label class="campo">Lembrete para o WhatsApp<textarea id="zap" readonly>' + esc(msg) + "</textarea></label>";
+    h += '<p class="nota">O botão só copia. Nada é enviado.</p>';
+    h += '<button type="button" class="pill pri" data-act="copiar" data-loja-copia="' + esc(nome) + '">Copiar mensagem</button>';
+    h += '<p id="copyMsg" class="copy" role="status"></p>';
+    h += '<a class="pill" data-ir="loja-' + esc(nome) + '" href="' + esc(hrefSolucao(acharSolucao("nm"), { k: K })) + '">Abrir os pedidos</a>';
+    abrirModal("loja:" + nome, nome, h, r.nivel);
+  }
+  function popupSol(id) {
+    var s = acharSolucao(id), href, h, ctx = { k: K, pedidosUrl: estado.pedidosUrl };
+    if (!s) return;
+    href = hrefSolucao(s, ctx);
+    h = "<p class=\"lead\">" + esc(s.oQue) + "</p>";
+    h += '<div class="lin"><span>Quem usa</span><b>' + esc(s.quem) + "</b></div>";
+    h += '<div class="lin"><span>Onde ficam os dados</span><b>' + esc(s.dados) + "</b></div>";
+    if (s.obs) h += '<p class="obs">' + esc(s.obs) + "</p>";
+    if (s.tipo === "pedidos" && !href) h += '<p class="aviso-bloco">O link dos pedidos não veio agora. Abra pelo tablet, como de costume.</p>';
+    else if (s.tipo === "local") h += '<p class="aviso-bloco">Este programa abre no computador da produção, não aqui no celular.</p>';
+    else h += '<a class="pill pri" data-ir="' + esc(s.id) + '" href="' + esc(href) + '"' + (/^https?:/i.test(href) ? ' target="_blank" rel="noopener noreferrer"' : "") + ">Abrir</a>";
+    abrirModal("sol:" + id, s.nome, h, s.status === "andamento" ? "amarelo" : "verde");
+  }
+  function popupMapa(m, idClique) {
+    var h = "", j;
+    h += '<p class="lead">' + esc(rotuloPrioridade(m.prioridade)) + " · " + esc(m.area) + "</p>";
+    h += "<p>" + esc(m.porque) + "</p>";
+    h += '<div class="etapas modal-et">';
+    for (j = 0; j < ETAPAS.length; j++) {
+      if (j) h += '<span class="seta" aria-hidden="true">→</span>';
+      h += '<span class="et ' + esc(m.etapas[j] || "espera") + '"><b>' + esc(ETAPAS[j]) + "</b><small>" + esc(rotuloEtapa(m.etapas[j])) + "</small></span>";
+    }
+    h += "</div>";
+    if (m.horizonte === "espera") h += '<p class="obs">Em espera estratégica. Não é o passo de agora.</p>';
+    abrirModal(idClique || ("mapa:" + m.id), m.nome, h, m.prioridade === "alta" ? "verde" : "amarelo");
+  }
+  function popupUso() {
+    registrarClique("uso");
+    var all = Cliques.ler(), ids = Object.keys(all), h = "", i, nome;
+    ids.sort(function (a, b) { return (all[b].n || 0) - (all[a].n || 0); });
+    if (!ids.length) h = "<p>Ainda não há toques registrados neste celular.</p>";
+    for (i = 0; i < ids.length; i++) {
+      nome = rotuloClique(ids[i]);
+      h += '<div class="lin"><span>' + esc(nome) + "</span><b>" + (all[ids[i]].n || 0) + "</b></div>";
+    }
+    h += "<p class=\"nota\">Estes números ficam só neste celular, por enquanto.</p>";
+    abrirModal("uso", "Uso neste celular", h, "amarelo", true);
+  }
+  function rotuloClique(id) {
+    var mapa = {
+      "card:pedidos": "Card de pedidos", "card:estoque": "Card de estoque", "card:recompra": "Card de recompra", "card:marco": "Card do próximo marco", uso: "Uso neste celular"
+    };
+    if (mapa[id]) return mapa[id];
+    if (id.indexOf("loja:") === 0) return "Loja " + id.slice(5);
+    if (id.indexOf("sol:") === 0) { var s = acharSolucao(id.slice(4)); return s ? s.nome : id; }
+    if (id.indexOf("mapa:") === 0) {
+      var i;
+      for (i = 0; i < MAPA.length; i++) if (MAPA[i].id === id.slice(5)) return MAPA[i].nome;
+    }
+    if (id.indexOf("abrir:") === 0) return "Abriu " + id.slice(6);
+    return id;
+  }
+  function acharMapa(id) {
+    var i;
+    for (i = 0; i < MAPA.length; i++) if (MAPA[i].id === id) return MAPA[i];
+    return null;
+  }
+  function copiarMensagem(nome) {
+    var r = ritmoLoja(estado.pedidos || [], nome, dia(new Date()));
+    var t = mensagemLoja(r);
+    registrarClique("copiar:" + nome);
+    function ok() {
+      var n = $("copyMsg");
+      if (n) n.textContent = "Mensagem copiada. Agora cole no WhatsApp. Nada foi enviado.";
+    }
+    function manual() {
+      var ta = $("zap");
+      try {
+        if (ta) { ta.focus(); ta.select(); if (document.execCommand("copy")) { ok(); return; } }
+      } catch (e) {}
+      var n = $("copyMsg");
+      if (n) n.textContent = "Não consegui copiar aqui. Selecione o texto e copie à mão. Nada foi enviado.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, manual);
+    else manual();
+  }
+
+  function showGate(html) {
+    $("app").classList.add("oculto");
+    $("nav").innerHTML = "";
+    $("gate").classList.remove("oculto");
+    $("gate").innerHTML = html;
+  }
+  function showApp() {
+    $("gate").classList.add("oculto");
+    $("app").classList.remove("oculto");
+    var u = $("btnUso");
+    if (u) u.classList.remove("oculto");
+  }
+
+  function carregar() {
+    if (estado.carregando) return;
+    estado.carregando = true;
+    var fins = 0;
+    function fim() { if (++fins === 2) { estado.carregando = false; net(true); render(); } }
+    if (!estado.nm) {
+      estado.nmErro = "Pedidos NutriMaster ainda não estão ligados.";
+      fins++;
+    } else {
+      api("nm_relatorio").then(function (r) {
+        if (!r || !Array.isArray(r.pedidos)) throw new Error("A resposta dos pedidos veio incompleta.");
+        estado.pedidos = r.pedidos;
+        estado.nmErro = null;
+        estado.nmAviso = null;
+      }, function (e) {
+        if (estado.pedidos) estado.nmAviso = "Não atualizei os pedidos agora.";
+        else estado.nmErro = e.message || "Não consegui ver os pedidos.";
+        if (e.rede) net(false);
+      }).then(fim);
+    }
+    api("list").then(function (r) {
+      if (!r || !Array.isArray(r.itens)) throw new Error("A resposta do estoque veio incompleta.");
+      estado.estoque = r.itens;
+      estado.estoqueErro = null;
+      estado.estoqueAviso = null;
+    }, function (e) {
+      if (estado.estoque) estado.estoqueAviso = "Não atualizei o estoque agora.";
+      else estado.estoqueErro = e.message || "Não consegui ver o estoque.";
+      if (e.rede) net(false);
+    }).then(fim);
+  }
+
+  function start() {
+    if (!EXEC) { showGate("<h2>App ainda não ligado</h2><p>Falta publicar a conexão. Avise a Ariane.</p>"); net(false); return; }
+    if (!K) { showGate("<h2>Link inválido</h2><p>Peça o link atualizado para a Ariane.</p>"); $("net").textContent = ""; return; }
+    api("hello").then(function (r) {
+      net(true);
+      if (r && r.secure && !r.paired) { location.replace("index.html?k=" + encodeURIComponent(K)); return; }
+      if (!r || r.perfil !== "ariane") {
+        document.title = "App Gooki";
+        showGate('<div class="so"><h2>Esta tela é só da Ariane</h2><p>A cozinha continua no tablet, como sempre.</p><a class="pill pri" href="index.html?k=' + encodeURIComponent(K) + '">Voltar para a cozinha</a></div>');
+        return;
+      }
+      estado.perfil = "ariane";
+      estado.pedidosUrl = r.pedidosUrl || "";
+      estado.nm = !!r.nm;
+      document.title = "App Gooki – Painel Geral";
+      showApp();
+      render();
+      return carregar();
+    }, function (e) {
+      net(false);
+      showGate("<h2>Não consegui abrir</h2><p>" + esc(e.message || "Sem conexão.") + '</p><p><button type="button" class="pill pri" onclick="location.reload()">Tentar de novo</button></p>');
+    });
+    setInterval(function () {
+      if (estado.perfil !== "ariane" || document.visibilityState !== "visible") return;
+      if (!$("modal").classList.contains("oculto")) return;
+      carregar();
+    }, 60000);
+  }
+
+  document.addEventListener("click", function (ev) {
+    var t = ev.target.closest("[data-abre],[data-loja],[data-sol],[data-mapa],[data-act],[data-fh],[data-fa],[data-ir]");
+    if (ev.target.id === "modal") { fecharModal(); return; }
+    if (!t) return;
+    if (t.hasAttribute("data-fh")) {
+      estado.filtroH = t.getAttribute("data-fh");
+      try { sessionStorage.setItem("gooki_painel_filtro", JSON.stringify({ h: estado.filtroH, a: estado.filtroA })); } catch (e) {}
+      renderMapa();
+      return;
+    }
+    if (t.hasAttribute("data-fa")) {
+      estado.filtroA = t.getAttribute("data-fa");
+      try { sessionStorage.setItem("gooki_painel_filtro", JSON.stringify({ h: estado.filtroH, a: estado.filtroA })); } catch (e) {}
+      renderMapa();
+      return;
+    }
+    if (t.hasAttribute("data-act")) {
+      var a = t.getAttribute("data-act");
+      if (a === "fechar") fecharModal();
+      else if (a === "uso") popupUso();
+      else if (a === "copiar") copiarMensagem(t.getAttribute("data-loja-copia"));
+      else if (a === "recarregar") { fecharModal(); carregar(); }
+      return;
+    }
+    if (t.hasAttribute("data-ir")) registrarClique("abrir:" + t.getAttribute("data-ir"));
+    if (t.hasAttribute("data-abre")) {
+      var id = t.getAttribute("data-abre");
+      if (id === "pedidos") popupPedidos();
+      else if (id === "estoque") popupEstoque();
+      else if (id === "recompra") popupRecompra();
+      else if (id === "marco") popupMarco();
+      return;
+    }
+    if (t.hasAttribute("data-loja")) { popupLoja(t.getAttribute("data-loja")); return; }
+    if (t.hasAttribute("data-sol")) { popupSol(t.getAttribute("data-sol")); return; }
+    if (t.hasAttribute("data-mapa")) { var mm = acharMapa(t.getAttribute("data-mapa")); if (mm) popupMapa(mm); }
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape") fecharModal();
+  });
+  root.addEventListener("online", function () { net(true); });
+  root.addEventListener("offline", function () { net(false); });
+  start();
+})(typeof window !== "undefined" ? window : globalThis);
