@@ -8,6 +8,7 @@
 <title>App Gooki – Pedidos NutriMaster</title>
 <link rel="icon" href="data:,">
 <script src="config.js?v=20261215b"></script>
+<script src="dispositivos.js?v=20261217d"></script>
 <style>
   :root {
     --laranja: #F58444;
@@ -346,11 +347,12 @@
   function api(action, params) {
     var u = EXEC + "?action=" + encodeURIComponent(action) + "&k=" + encodeURIComponent(K);
     var t = tok(); if (t) u += "&t=" + encodeURIComponent(t);
+    try { var dt = localStorage.getItem("gooki_device_token") || ""; if (dt) u += "&dt=" + encodeURIComponent(dt); } catch (e) {}
     Object.keys(params || {}).forEach(function (k) { u += "&" + k + "=" + encodeURIComponent(params[k]); });
     return fetch(u, { redirect: "follow", cache: "no-store" }).then(function (r) { return r.json(); }, function () { net(false); throw new Error("Sem conexão. Tente de novo."); })
       .then(function (j) {
         net(true);
-        if (!j.ok) { var er = new Error(j.error || "Erro"); er.code = j.code; if (j.code === "PAIR" && !tokTry) irParear(); throw er; }
+        if (!j.ok) { var er = new Error(j.error || "Erro"); er.code = j.code; if (j.code === "PAIR" && !tokTry) irParear(); if (j.code === "DEVICE" && window.GookiDispositivos) window.GookiDispositivos.recusar(); throw er; }
         return j.result;
       });
   }
@@ -374,30 +376,40 @@
       if (r.secure && !r.paired) { irParear(); return; }
       if (!r.nm) { gate("<b>A API ainda não tem os Pedidos NutriMaster.</b> Avise a Ariane."); return; }
       perfil = r.perfil;
-      var abaUrl = new URLSearchParams(location.search).get("aba") || "";
-      aba = ehAriane() ? "cruzamento" : "cozinha";
-      if (ehAriane() && ["ariane", "cozinha", "cruzamento", "relatorio"].indexOf(abaUrl) >= 0) aba = abaUrl;
-      if (ehAriane()) {
-        var linkPainel = document.createElement("a");
-        linkPainel.className = "btn contorno-preto";
-        linkPainel.href = "painel.html?k=" + encodeURIComponent(K);
-        linkPainel.textContent = "📊 Painel";
-        $("voltar-inicio").insertAdjacentElement("beforebegin", linkPainel);
+      function abrir() {
+        var abaUrl = new URLSearchParams(location.search).get("aba") || "";
+        aba = ehAriane() ? "cruzamento" : "cozinha";
+        if (ehAriane() && ["ariane", "cozinha", "cruzamento", "relatorio"].indexOf(abaUrl) >= 0) aba = abaUrl;
+        if (ehAriane()) {
+          var linkPainel = document.createElement("a");
+          linkPainel.className = "btn contorno-preto";
+          linkPainel.href = "painel.html?k=" + encodeURIComponent(K);
+          linkPainel.textContent = "📊 Painel";
+          $("voltar-inicio").insertAdjacentElement("beforebegin", linkPainel);
+        }
+        var cp = $("chip-perfil"); cp.textContent = ehAriane() ? "Ariane" : "Cozinha"; cp.classList.remove("oculto");
+        document.title = "App Gooki – Pedidos NutriMaster" + (ehAriane() ? " – Ariane" : "");
+        return carregar();
       }
-      var cp = $("chip-perfil"); cp.textContent = ehAriane() ? "Ariane" : "Cozinha"; cp.classList.remove("oculto");
-      document.title = "App Gooki – Pedidos NutriMaster" + (ehAriane() ? " – Ariane" : "");
-      return carregar();
+      if (!window.GookiDispositivos) return abrir();
+      return window.GookiDispositivos.vigiar({
+        exec: EXEC, k: K, perfil: perfil, fetch: fetch, storage: localStorage,
+        montar: function (html) { gate(html); },
+        continuar: abrir
+      }).then(function (acesso) { if (acesso && acesso.liberado) return abrir(); });
     }).catch(function (e) {
+      if (e.code === "DEVICE") return;
       if (/negado/i.test(e.message)) gate("<b>Link inválido.</b> Peça o link atualizado para a Ariane.");
       else if (e.code !== "PAIR") gate("<b>" + esc(e.message) + "</b> <button type=\"button\" class=\"btn laranja\" onclick=\"location.reload()\">Tentar de novo</button>");
     });
     setInterval(function () {
+      if (window.GookiDispositivos && window.GookiDispositivos.estaBloqueado()) return;
       if (carregado && !ocupado && modalId === null && relPop === null && document.visibilityState === "visible" && document.activeElement && ["peso-txt", "un-txt", "qtd-kg", "nf", "obs"].indexOf(document.activeElement.id) < 0) carregar();
     }, 60000);
   }
   function carregar() {
-    if (ehAriane()) return api("nm_relatorio").then(function (r) { pedidos = r.pedidos; itens = []; pedidos.forEach(function (p) { itens = itens.concat(p.itens); }); pronto(); }).catch(function (e) { if (e.code !== "PAIR") toast(e.message); });
-    return api("nm_list").then(function (r) { itens = r.itens; pronto(); }).catch(function (e) { if (e.code !== "PAIR") toast(e.message); });
+    if (ehAriane()) return api("nm_relatorio").then(function (r) { pedidos = r.pedidos; itens = []; pedidos.forEach(function (p) { itens = itens.concat(p.itens); }); pronto(); }).catch(function (e) { if (e.code !== "PAIR" && e.code !== "DEVICE") toast(e.message); });
+    return api("nm_list").then(function (r) { itens = r.itens; pronto(); }).catch(function (e) { if (e.code !== "PAIR" && e.code !== "DEVICE") toast(e.message); });
   }
   function pronto() {
     carregado = true;

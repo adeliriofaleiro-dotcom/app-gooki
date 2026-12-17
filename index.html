@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&display=swap">
 <link rel="icon" href="data:,">
 <script src="config.js?v=20261215b"></script>
+<script src="dispositivos.js?v=20261217d"></script>
 <style>
 :root{--or:#F58444;--am:#F2B140;--rosa:#D41B62;--verde:#ABC743;--tq:#0B9A9D;--red:#B71C1C;--ink:#000;--paper:#FFFBF6}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -102,10 +103,12 @@ function setSes(v){ try{ if(v) sessionStorage.setItem(SK,v); else sessionStorage
 function api(action, params){
   var u = EXEC + '?action=' + encodeURIComponent(action) + '&k=' + encodeURIComponent(K);
   var t=tok(), s=ses(); if(t) u += '&t=' + encodeURIComponent(t); if(s) u += '&s=' + encodeURIComponent(s);
+  try{ var dt=localStorage.getItem('gooki_device_token')||''; if(dt) u += '&dt=' + encodeURIComponent(dt); }catch(e){}
   Object.keys(params||{}).forEach(function(k){ u += '&' + k + '=' + encodeURIComponent(params[k]); });
   return fetch(u, {redirect:'follow', cache:'no-store'}).then(function(r){ return r.json(); }, function(e){ net(false); throw new Error('Sem conexão. Tente de novo.'); })
     .then(function(j){ net(true);
       if(!j.ok){ var er=new Error(j.error||'Erro'); er.code=j.code; er.extra=j.extra;
+        if(j.code==='DEVICE' && window.GookiDispositivos) window.GookiDispositivos.recusar();
         if(j.code==='PAIR' && S.secure && !S.tokTry){ dropTok(); setSes(''); S.paired=false; S.tela='pair'; render(); }
         if(j.code==='PIN' && S.secure){ setSes(''); }
         throw er; }
@@ -137,11 +140,9 @@ function start(){
     if(!S.secure && FORCEPAIR){ S.paired=false; S.pre=true; } S.pinSet=!!r.pinSet;
     document.title = S.perfil==='ariane' ? 'App Gooki – Ariane' : 'App Gooki';
     if(!S.paired){ S.itens=[]; try{ localStorage.removeItem('ag_itens_'+K); }catch(e){} S.tela='pair'; render(); return; }
-    S.tela = S.perfil==='ariane' ? 'inicio' : 'home';
-    if(S.perfil==='ariane') aplicarHashAriane();
-    render(); return load();
-  }).catch(function(e){ if(/negado/i.test(e.message)) invalid(); else { $('main').innerHTML='<div class="banner err">'+esc(e.message)+'</div><div class="row"><button class="pill pri" onclick="location.reload()">Tentar de novo</button></div>'; } });
-  setInterval(function(){ if(S.perfil && S.paired && S.tela!=='pin' && !S.sel && !S.entSel && document.visibilityState==='visible') load(); }, 60000);
+    return entrarApp();
+  }).catch(function(e){ if(e.code==='DEVICE') return; if(/negado/i.test(e.message)) invalid(); else { $('main').innerHTML='<div class="banner err">'+esc(e.message)+'</div><div class="row"><button class="pill pri" onclick="location.reload()">Tentar de novo</button></div>'; } });
+  setInterval(function(){ if(window.GookiDispositivos && window.GookiDispositivos.estaBloqueado()) return; if(S.perfil && S.paired && S.tela!=='pin' && !S.sel && !S.entSel && document.visibilityState==='visible') load(); }, 60000);
 }
 function invalid(){ $('main').innerHTML='<div class="center"><h2>Link inválido</h2><p class="note">Peça o link atualizado para a Ariane.</p></div>'; $('net').textContent=''; }
 function load(){
@@ -149,7 +150,21 @@ function load(){
     if(S.secure && r.fornecedores===false && ses()){ setSes(''); if(/^(entrada|comprar|aparelhos)$/.test(S.tela)){ S.pinNext=S.tela; S.pinMode='enter'; S.tela='pin'; } }
     try{ localStorage.setItem('ag_itens_'+K, JSON.stringify(r.itens.map(function(i){ var o={}; for(var k in i) if(k!=='fornecedor') o[k]=i[k]; return o; }))); }catch(e){}
     if(S.tela!=='pin' && S.tela!=='pair') render(); else if(S.tela==='pin' && !$('pin1')) render(); })
-    .catch(function(e){ toast(e.message); });
+    .catch(function(e){ if(e.code==='DEVICE') return; toast(e.message); });
+}
+function entrarApp(){
+  function seguir(){
+    S.tela = S.perfil==='ariane' ? 'inicio' : 'home';
+    if(S.perfil==='ariane') aplicarHashAriane();
+    render();
+    return load();
+  }
+  if(!window.GookiDispositivos) return Promise.resolve(seguir());
+  return window.GookiDispositivos.vigiar({
+    exec:EXEC, k:K, perfil:S.perfil, fetch:fetch, storage:localStorage,
+    montar:function(html){ $('nav').style.display='none'; $('main').innerHTML=html; },
+    continuar:seguir
+  }).then(function(acesso){ if(acesso && acesso.liberado) return seguir(); });
 }
 
 // ------------------------------------------------ telas
@@ -293,7 +308,8 @@ function doPair(){
   if(S.pre){ api('pair',{code:c}).then(function(r){ saveTok(r.token, r.perfil); $('main').innerHTML='<div class="center"><h2>✓ Aparelho liberado</h2><p class="note" style="font-size:22px">'+esc(r.apelido||'')+'<br>A proteção ainda está desligada. Quando for ligada, este aparelho já entra direto.</p><div class="row"><button class="pill pri big" onclick="location.replace(location.pathname+\'?k=\'+encodeURIComponent(K))">Abrir o app</button></div></div>'; })
     .catch(function(e){ b.disabled=false; b.textContent='🔓 Liberar este aparelho'; m.textContent=e.message; }); return; }
   api('pair',{code:c}).then(function(r){ saveTok(r.token, r.perfil); S.paired=true; return api('hello'); })
-    .then(function(r){ S.pedidosUrl=r.pedidosUrl||''; S.pinSet=!!r.pinSet; S.tela=S.perfil==='ariane'?'inicio':'home'; setMsg({text:'✓ Aparelho liberado: '+(r.apelido||''), keep:true}); render(); setTimeout(function(){ if(S.msg&&S.msg.keep){S.msg=null;render();} },5000); return load(); })
+    .then(function(r){ S.pedidosUrl=r.pedidosUrl||''; S.pinSet=!!r.pinSet; setMsg({text:'✓ Aparelho liberado: '+(r.apelido||''), keep:true}); return entrarApp(); })
+    .then(function(){ setTimeout(function(){ if(window.GookiDispositivos && window.GookiDispositivos.estaBloqueado()) return; if(S.msg&&S.msg.keep){S.msg=null;render();} },5000); })
     .catch(function(e){ b.disabled=false; b.textContent='🔓 Liberar este aparelho'; m.textContent=e.message; });
 }
 function doPin(){
