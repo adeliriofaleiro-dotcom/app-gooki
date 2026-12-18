@@ -268,7 +268,7 @@ assert.ok(sizes && sizes.length >= 5);
 sizes.forEach(function (s) { assert.ok(Number(s.replace(/\D/g, "")) >= 12, s); });
 assert.strictEqual(G.CSS.split("color:#fff").length, 2);
 assert.ok(G.CSS.indexOf(".disp-btn.ink{background:#3A2412;color:#fff}") >= 0);
-["#F58444", "#F2B140", "#ABC743", "#FFFBF6", "#3A2412", "Josefin Sans"].forEach(function (cor) {
+["#F58444", "#F2B140", "#ABC743", "#F5EDE2", "#3A2412", "Josefin Sans"].forEach(function (cor) {
   assert.ok(G.CSS.indexOf(cor) >= 0, cor);
 });
 

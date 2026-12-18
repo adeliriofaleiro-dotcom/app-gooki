@@ -1276,7 +1276,7 @@
     var h = '<div class="selos">';
     h += urg
       ? '<span class="selo urgente"><span class="ponto-alerta pulso" aria-hidden="true"></span>Urgente · Equipe acionada</span>'
-      : '<span class="selo">Normal · Revisão semanal</span>';
+      : '<span class="selo informativo">Normal · Revisão semanal</span>';
     h += '<span class="selo">' + esc(sinal.where || sinal.onde || "Salvador/BA") + '</span>';
     if (sinal.created_at) h += '<span class="selo">' + esc(formatarDataSinal(sinal.created_at)) + '</span>';
     h += '</div>';
