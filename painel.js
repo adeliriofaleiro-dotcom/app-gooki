@@ -375,7 +375,7 @@
     var abaSalva = sessionStorage.getItem("gooki_painel_aba");
     if (["geral", "sugestoes", "operacao", "redes", "mercado"].indexOf(abaSalva) >= 0) estado.aba = abaSalva;
     var subSalva = sessionStorage.getItem("gooki_painel_sub");
-    if (["operacional", "financeiro", "nfs"].indexOf(subSalva) >= 0) estado.subOp = subSalva;
+    if (["operacional", "financeiro", "nfs", "pedidos"].indexOf(subSalva) >= 0) estado.subOp = subSalva;
   } catch (e3) {}
 
   function $(id) { return document.getElementById(id); }
@@ -569,7 +569,7 @@
     var ped = (estado.pedidos && !estado.nmErro) ? resumoPedidos(estado.pedidos, hoje) : null;
     return {
       store: estado.store || (C ? C.vazio() : null),
-      eixo: estado.eixo, swot: estado.swot, status: estado.stSug, sub: estado.subOp, nfFiltro: estado.nfFiltro, nfBusca: estado.nfBusca, nfCliente: estado.nfCliente, marca: estado.marca,
+      eixo: estado.eixo, swot: estado.swot, status: estado.stSug, sub: estado.subOp, pc: ctxPedidosClientes(), nfFiltro: estado.nfFiltro, nfBusca: estado.nfBusca, nfCliente: estado.nfCliente, marca: estado.marca,
       estoque: est, pedidos: ped, estoqueErro: estado.estoqueErro || "", nmErro: estado.nmErro || "",
       sinaisRemotos: estado.sinaisRemotos || [], sinaisErro: estado.sinaisErro || "",
       links: {
@@ -583,6 +583,71 @@
     var el = $("abas"), C = root.GookiComandoRegras;
     if (!el || !C) return;
     el.innerHTML = C.htmlAbas(estado.aba);
+  }
+
+  // ===== Pedidos dos clientes (Operação > Pedidos) — cancelamento só da Ariane =====
+  function ctxPedidosClientes() {
+    var cozinha = /[?&]perfil=cozinha(&|$)/.test(location.search);
+    return {
+      perfil: estado.perfil, cozinha: cozinha, tela: "gestao",
+      pedidosCli: estado.pedidosCli || null, cancelamentos: estado.cancelamentosCli || [],
+      filtroPed: estado.filtroPed || "ativos", erroPed: estado.erroPed || "", carregandoPed: !!estado.carregandoPed,
+      pedidosUrl: estado.pedidosUrl || ""
+    };
+  }
+  function carregarPedidosClientes() {
+    var P = root.GookiPedidosClientes;
+    if (!P || estado.perfil !== "ariane" || typeof fetch !== "function") return Promise.resolve();
+    estado.carregandoPed = true;
+    return Promise.all([
+      P.carregarPedidos().then(function (l) { estado.pedidosCli = l; estado.erroPed = ""; }, function () { estado.erroPed = "Não consegui ler os pedidos agora. Tente de novo."; }),
+      P.carregarCancelamentos().then(function (l) { estado.cancelamentosCli = l; }, function () { estado.erroPed = estado.erroPed || "Não consegui ler os cancelamentos agora."; })
+    ]).then(function () {
+      estado.carregandoPed = false;
+      if (estado.aba === "operacao" && estado.subOp === "pedidos" && !estado.modal) render();
+    });
+  }
+  function tratarPedidosClientes(a, t) {
+    var P = root.GookiPedidosClientes;
+    if (!P || a.indexOf("pc-") !== 0) return false;
+    var ctx = ctxPedidosClientes(), id = t.getAttribute("data-id"), o;
+    if (a === "pc-filtro") {
+      var q = t.getAttribute("data-qual");
+      estado.filtroPed = ["ativos", "cancelados", "historico"].indexOf(q) >= 0 ? q : "ativos";
+      render(); return true;
+    }
+    if (a === "pc-ver") {
+      o = P.achar(ctx, id);
+      abrirModal("pc:ver:" + id, o ? (o.cliente || "Pedido") : "Pedido", P.htmlDetalhe(o, ctx), o && o.status === "cancelado" ? "vermelho" : "azul");
+      return true;
+    }
+    if (a === "pc-cancelar") {
+      if (!P.podeCancelar(ctx)) return true; // só a Ariane
+      o = P.achar(ctx, id);
+      if (!o || o.status === "cancelado") return true;
+      abrirModal("pc:cancelar:" + id, "Cancelar pedido", P.htmlConfirmar(o), "vermelho");
+      return true;
+    }
+    if (a === "pc-voltar") { fecharModal(); return true; }
+    if (a === "pc-confirmar") {
+      if (!P.podeCancelar(ctx)) { fecharModal(); return true; } // guarda também no tratador
+      var motivo = campoValor("pcMotivo"), btn = t;
+      btn.disabled = true; btn.textContent = "Cancelando…";
+      P.cancelar(id, motivo, ctx, P.enviarCancelamento(K)).then(function (j) {
+        estado.cancelamentosCli = (j && j.cancelamentos) || estado.cancelamentosCli || [];
+        estado.filtroPed = "historico";
+        estado.modal = null;
+        o = P.achar(ctxPedidosClientes(), id);
+        render();
+        abrirModal("pc:cancelado:" + id, "Pedido cancelado", P.htmlDetalhe(o, ctxPedidosClientes()), "vermelho", true);
+      }, function (e) {
+        btn.disabled = false; btn.textContent = "Confirmar cancelamento";
+        var er = $("pcErro");
+        if (er) { er.textContent = "Não cancelou: " + ((e && e.message) || "tente de novo."); er.classList.remove("oculto"); }
+      });
+      return true;
+    }
+    return true;
   }
   function render() {
     renderNav();
@@ -630,8 +695,9 @@
     if (a === "filtro-swot") { estado.swot = qual || "todas"; render(); return true; }
     if (a === "filtro-status") { estado.stSug = qual || "pendente"; render(); return true; }
     if (a === "sub") {
-      if (["operacional", "financeiro", "nfs"].indexOf(qual) < 0) return true;
+      if (["operacional", "financeiro", "nfs", "pedidos"].indexOf(qual) < 0) return true;
       estado.subOp = qual;
+      if (qual === "pedidos") carregarPedidosClientes();
       try { sessionStorage.setItem("gooki_painel_sub", qual); } catch (e) {}
       registrarClique("sub:" + qual);
       render();
@@ -1167,6 +1233,7 @@
       function abrir() {
         showApp();
         render();
+        if (estado.aba === "operacao" && estado.subOp === "pedidos") carregarPedidosClientes();
         return carregar();
       }
       if (!root.GookiDispositivos) return abrir();
@@ -1231,6 +1298,7 @@
     }
     if (t.hasAttribute("data-act")) {
       var a = t.getAttribute("data-act");
+      if (tratarPedidosClientes(a, t)) return;
       if (tratarComando(a, t)) return;
       if (a === "fechar") fecharModal();
       else if (a === "dispositivos") abrirDispositivos();

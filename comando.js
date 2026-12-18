@@ -742,6 +742,7 @@
       swot: ctx.swot || "todas",
       status: ctx.status || "pendente",
       sub: ctx.sub || "operacional",
+      pc: ctx.pc || null,
       nfFiltro: ctx.nfFiltro || "geradas",
       nfBusca: String(ctx.nfBusca || ""),
       nfCliente: ctx.nfCliente || "todas",
@@ -1361,8 +1362,9 @@
       chips += chip("sub", "operacional", "Operacional", sub === "operacional");
       chips += chip("sub", "financeiro", "Financeiro", sub === "financeiro");
       chips += chip("sub", "nfs", "NF", sub === "nfs");
+      chips += chip("sub", "pedidos", "Pedidos", sub === "pedidos");
       chips += "</div>";
-      var miolo = sub === "financeiro" ? htmlFinanceiro(ctx) : sub === "nfs" ? htmlNFs(ctx) : htmlOperacional(ctx);
+      var miolo = sub === "financeiro" ? htmlFinanceiro(ctx) : sub === "nfs" ? htmlNFs(ctx) : sub === "pedidos" ? (root.GookiPedidosClientes ? root.GookiPedidosClientes.html(ctx.pc || {}) : "") : htmlOperacional(ctx);
       return '<div class="aba-corpo">' + chips + miolo + "</div>";
     }
     if (aba === "redes") return '<div class="aba-corpo">' + htmlRedes(ctx) + "</div>";

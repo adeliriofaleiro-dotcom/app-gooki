@@ -237,6 +237,47 @@ textarea{min-height:96px}
 .nf-chave{font-size:14px;color:var(--muted);word-break:break-all;background:var(--paper);border:1px solid var(--linha);border-radius:10px;padding:10px 12px;margin:8px 0}
 .nf-rodape-man{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:10px;border-top:1px solid var(--linha)}
 @media(min-width:800px){.nf-resumo{grid-template-columns:1fr 1fr 1.2fr}.nf-drive-card{grid-column:auto}}
+
+/* Pedidos dos clientes (Operação > Pedidos) — cancelado = vermelho (crítico) */
+.pc{display:flex;flex-direction:column;gap:12px}
+.pc-cab{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pc-titulo{font-size:20px;font-weight:600;margin:0;color:var(--ink)}
+.pc-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pc-kpi{background:var(--card);border:1px solid var(--linha);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.pc-kpi b{font-size:24px;font-weight:600;color:var(--ink)}
+.pc-kpi span{font-size:14px;font-weight:400;color:var(--muted,#7A5A3C)}
+.pc-kpi-cancel{background:var(--vermelho-bg);border-color:var(--vermelho-bd)}
+.pc-kpi-cancel b{color:var(--vermelho)}
+.pc-lista{display:flex;flex-direction:column;gap:10px}
+.pc-card{background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;cursor:pointer}
+.pc-card.pc-cancelado{background:#FDF2F0;border-color:#E8B4AD}
+.pc-topo{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.pc-nome{font-size:18px;font-weight:600;color:var(--ink)}
+.pc-cancelado .pc-nome,.pc-cancelado .pc-itens{text-decoration:line-through;text-decoration-color:#B8382B}
+.pc-itens{font-size:16px;font-weight:400;margin:0;color:var(--ink);line-height:1.5}
+.pc-meta{font-size:15px;font-weight:400;margin:0;color:var(--muted,#7A5A3C);line-height:1.5}
+.pc-quando{color:#B8382B;font-weight:500}
+.pc-selo{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;border-radius:999px;padding:4px 10px;min-height:28px;background:#E6F0FB;color:#1F5C99}
+.pc-selo-ok{background:#E4F4E8;color:#22713A}
+.pc-selo-cancelado{background:#FDE8E5;color:#B8382B;border:1px solid #E8B4AD}
+.pc-ponto{width:10px;height:10px;border-radius:50%;background:#B8382B;display:inline-block;animation:pcPulso 1.6s ease-in-out infinite}
+@keyframes pcPulso{0%,100%{box-shadow:0 0 0 0 rgba(184,56,43,.45);opacity:1}50%{box-shadow:0 0 0 6px rgba(184,56,43,0);opacity:.65}}
+@media (prefers-reduced-motion:reduce){.pc-ponto{animation:none}}
+.pc-btn{font:inherit;font-size:16px;font-weight:500;min-height:48px;padding:8px 16px;border-radius:12px;border:1px solid var(--linha);background:var(--card);color:var(--ink);cursor:pointer}
+.pc-btn-cancelar{background:#FDE8E5;color:#B8382B;border-color:#E8B4AD;align-self:flex-start}
+.pc-btn[disabled]{opacity:.6;cursor:default}
+.pc-chip{font-size:15px}
+.pc-det{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.pc-registro{display:flex;flex-direction:column;gap:4px;background:#FDF2F0;border:1px solid #E8B4AD;border-radius:12px;padding:10px 12px;color:#B8382B;font-size:16px;width:100%}
+.pc-registro span{font-size:15px;font-weight:400}
+.pc-hist{margin:0;padding-left:20px;font-size:15px;line-height:1.6}
+.pc-pergunta{font-size:17px;margin:0;color:var(--ink)}
+.pc-label{font-size:15px;font-weight:500;color:var(--ink)}
+.pc-motivo{font:inherit;font-size:16px;width:100%;border:1px solid var(--linha);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink)}
+.pc-acoes{display:flex;gap:10px;flex-wrap:wrap}
+.pc-erro{color:#B8382B;font-size:15px;margin:0}
+.pc-aviso{background:#FFF6DC;border:1px solid #E8D28A;border-radius:12px;padding:10px 12px;font-size:15px;margin:0}
+.pc-nota{font-size:14px;color:var(--muted,#7A5A3C);margin:0}
 </style>
 </head>
 <body>
@@ -286,7 +327,8 @@ textarea{min-height:96px}
 </div>
 <script src="dispositivos.js?v=20261217f"></script>
 <script src="nf-biblioteca-data.js?v=20261217a"></script>
-<script src="comando.js?v=20261217i"></script>
-<script src="painel.js?v=20261217i"></script>
+<script src="pedidos-clientes.js?v=20261218a"></script>
+<script src="comando.js?v=20261218a"></script>
+<script src="painel.js?v=20261218a"></script>
 </body>
 </html>
