@@ -14,9 +14,26 @@
     "9014755": { id: "9014755", chave: "arianefaleiro", nome: "@arianefaleiro", arroba: "arianefaleiro", redes: ["Instagram", "TikTok"] }
   };
   var ORDEM_MARCAS = ["9014316", "9014755"];
-  var LEITURA = "17/12/2026";
-  var AGENDA_ATE = "17/01/2027";
-  var HORARIOS_GOOKI = [20, 19, 18];
+  var LEITURA = "18/12/2026";
+  var AGENDA_ATE = "18/01/2027";
+  var HORARIOS = {
+    "9014316": { horas: [20, 18, 19], ordem: "20h, depois 18h, depois 19h", extra: "12h é janela secundária." },
+    "9014755": { horas: [10, 11, 12], ordem: "10h, depois 11h, depois 12h", extra: "Pico pela manhã." }
+  };
+  var METRICAS_BASE = {
+    "9014316": {
+      alcance: "2.788 · 6.094 views",
+      seguidores: "4.133",
+      cliques: "0 cliques",
+      resumo: "Seguidores IG: 4.133 (estável 16–17/12; +99 líquidos em 12–16/12). Visualizações e alcance IG (12–17/12): 6.094 views e 2.788 alcançadas. Em 17/12 foram 404 views e 188 de alcance, queda de 62% vs 16/12 por dia sem postagem. Conteúdo 30d: 6 Reels + 1 post de feed (481 interações). Top Reels: Chocotone 01/12 (3.850 views, 19 compartilhamentos, 10 salvamentos), Bolo 09/12 (1.874 views), Gostosuras 11/12 (1.198 views) e 16/12 com 15,98% de engajamento, a maior taxa. TikTok (@amo.gooki): 5 vídeos em 02/12 com 790 views, sem novos vídeos desde então. Facebook: 1 seguidor e 0 cliques. Cliques/UTM: 0 (gooki.com.br trancado, sem UTM)."
+    },
+    "9014755": {
+      alcance: "3.016 · 4.674 views",
+      seguidores: "568",
+      cliques: "0 cliques",
+      resumo: "Seguidores IG: 568 (estável 16–17/12; +2 líquidos em 12–16/12). TikTok: 28 seguidores e 0 vídeos no período. Visualizações e alcance IG (30d): 4.674 views (10–17/12; +385 em 17/12), 3.016 alcançadas e 33 contas engajadas em 17/12. Reels 30d: 2 publicados. Destaque 27/11 (nutrição como propósito, 31,91% de engajamento, 325 views). Cliques/UTM: 0."
+    }
+  };
   var ESPECIALISTAS = ["Estrategista", "Cláudia", "Lucra Gooki", "Digi", "Tom Designer", "Renato Vale", "Renato Cozinha"];
   var EIXOS = ["Vendas", "Operação", "Finanças", "Digital"];
   var SWOTS = ["Forças", "Fraquezas", "Oportunidades", "Ameaças"];
@@ -37,7 +54,7 @@
     { id: "entregas", nome: "Entregas" },
     { id: "historico", nome: "Histórico" }
   ];
-  var RADAR_ATUALIZADO = "Atualizado em 17/12/2026 · Radar diário ativo";
+  var RADAR_ATUALIZADO = "Atualizado em 18/12/2026 · Radar diário ativo";
   var SWOT_EQUIPE = [
     {
       id: "forcas", nome: "Forças", nivel: "verde", dono: "Estrategista · Renato Cozinha",
@@ -55,7 +72,7 @@
       pontos: [
         "gooki.com.br trancado pelo plugin Force Login: 0 visitas em 30 dias, 20 em todo 2026 e 0 cliques vindos do Instagram.",
         "loja.gooki.com.br sem panetone nem chocotone em estoque (3 rascunhos, Chocotone 380g esgotado e 4 pedidos pendentes somando R$ 468,70).",
-        "Agenda do Metricool vazia (0 posts agendados até 17/01/2027) mesmo com alta entrega de Reels.",
+        "Agenda do Metricool vazia (0 posts agendados até 18/01/2027) mesmo com alta entrega de Reels. Em 17/12 o @amo.gooki teve 404 views (queda de 62% vs 1.070 em 16/12) por dia sem postagem.",
         "4 projetos internos ainda em migração no Trello (Painel de Pedidos, WooCommerce, Entregas e substituição do Omie).",
         "Consenso de 17/12/2026 (Digi): respostas demoradas no WhatsApp, com clientes perguntando preço e esperando horas, enquanto o link da bio não leva direto a uma venda.",
         "Consenso de 17/12/2026 (Cláudia): pedidos espalhados em vários canais (WhatsApp, loja, Poke e NutriMaster) e sem fila única de produção por lote."
@@ -107,17 +124,18 @@
   var SINAIS_EXEMPLO = [
     {
       id: "merc-mairoca", exemplo: false, prioridade: true, onde: "Salvador/BA",
-      coleta: "17/12/2026",
+      coleta: "18/12/2026",
       titulo: "Mairoca — loja no Corredor da Vitória + ceia natalina",
-      resumo: "100% sem glúten/lactose, nutricionista à frente, 23 itens de Natal e delivery na Pituba.",
+      resumo: "Panetone tradicional R$ 135, trufado 700g R$ 180 e chocotone 70% R$ 235; site, app, iFood e loja.",
       posicionamento: "Confeitaria e alimentação saudável 100% sem glúten, sem lactose e livre de contaminação cruzada, liderada pela nutricionista Maira Medeiros.",
       mix: "Doces, bolos, biscoitos, pães, quiches, sanduíches, tortas salgadas, congelados e cardápio de ceia natalina (23 itens, panetones recheados e latas presenteáveis em vidro).",
-      precos: "Preços não publicados nas matérias; posicionamento de vitrine nobre (Corredor da Vitória) e embalagens presenteáveis em vidro.",
-      canais: "Loja física no Corredor da Vitória (inaugurada em mar/2025) com café/brunch/almoço + delivery oficial na Pituba.",
-      forcas: "Autoridade de nutricionista na curadoria, produção livre de contaminação cruzada e linha natalina presenteável estruturada.",
-      lacuna: "Foco em loja própria e varejo direto de alto custo fixo; a Gooki tem escala fabril em Stella Maris e modelo B2B validado em múltiplos bairros (NutriMaster Pituba, Barra e Alphaville).",
-      nota: "Concorrente direto em Salvador/BA com nutricionista à frente, loja física no Corredor da Vitória, delivery na Pituba e cardápio natalino de 23 itens sem contaminação cruzada.",
+      precos: "Referência natalina (BN Hall, 13/12/2025): Panetone Tradicional sem recheio R$ 135, Panetone Trufado 700g (doce de leite ou pistache) R$ 180, Chocotone 70% Trufado 700g R$ 235. Antecedência mínima de 4 dias.",
+      canais: "Site oficial, app Mairoca Oficial (iOS/Android), iFood e retirada na loja física. Loja no Corredor da Vitória (inaugurada em mar/2025) com café/brunch/almoço e delivery na Pituba.",
+      forcas: "Autoridade de nutricionista na curadoria, produção livre de contaminação cruzada, preço publicado e linha natalina presenteável estruturada.",
+      lacuna: "Foco em loja própria e varejo direto de alto custo fixo; a Gooki tem escala fabril em Stella Maris e modelo B2B validado em múltiplos bairros (cliente NutriMaster: Pituba, Barra e Alphaville).",
+      nota: "Concorrente direto em Salvador/BA com nutricionista à frente e loja no Corredor da Vitória. Referência BN Hall (13/12/2025): Panetone Tradicional sem recheio R$ 135, Panetone Trufado 700g R$ 180 e Chocotone 70% Trufado 700g R$ 235, com antecedência mínima de 4 dias. Canais: site oficial, app Mairoca Oficial (iOS/Android), iFood e retirada na loja.",
       fontes: [
+        { nome: "Bahia Notícias / BN Hall — Panetones com restrição em Salvador (13/12/2025)", url: "https://www.bahianoticias.com.br/bnhall/noticia/9130-panetones-veganos-sem-acucar-lactose-e-gluten-confira-opcoes-em-salvador" },
         { nome: "Farol da Bahia — Loja Corredor da Vitória (28/03/2025)", url: "https://www.faroldabahia.com.br/noticia/corredor-da-vitoria-ganha-nova-opcao-de-alimentacao-saudavel-com-inauguracao-da-primeira-loja-mairoca" },
         { nome: "Anota Bahia — Ceias sem glúten e sem lactose", url: "https://anotabahia.com/mairoca-apresenta-ceias-de-final-de-ano-sem-gluten-e-sem-lactose/" },
         { nome: "Anota Bahia — Posicionamento Mairoca", url: "https://anotabahia.com/confeitaria-em-salvador-traz-produtos-sem-gluten-lactose-e-acucar/" }
@@ -137,6 +155,22 @@
       nota: "Em 16/12/2026 o BN Hall listou 13 casas de panetone artesanal em Salvador (R$ 38 a R$ 229), nenhuma 100% sem glúten, sem leite e sem açúcar refinado. Encomendas fecham em 20–21/12.",
       fontes: [
         { nome: "Bahia Notícias / BN Hall — Panetones Natal 2026 Salvador (16/12/2026)", url: "https://www.bahianoticias.com.br/bnhall/noticia/11548-deixou-para-a-ultima-hora-confira-locais-para-encomendar-panetones-para-o-natal-em-salvador" }
+      ]
+    },
+    {
+      id: "merc-salvador-natal", exemplo: false, prioridade: false, onde: "Salvador/BA",
+      coleta: "18/12/2026",
+      titulo: "Concorrentes de Natal com restrição em Salvador (faixa R$ 15 – R$ 235)",
+      resumo: "Healthy por Victoria Cintra, Intégré, Artesanali e Laetitta mapeadas com preços e prazos de encomenda (20–24/12).",
+      posicionamento: "Concorrentes de Natal com restrição alimentar em Salvador, na faixa de R$ 15 a R$ 235, mapeados na coleta de 18/12/2026.",
+      mix: "Panetones e chocotones com restrição: Healthy por Victoria Cintra (140g e 800g), Intégré (chocotones recheados), Artesanali (300g e 500g) e Laetitta Vegan (100g a 500g).",
+      precos: "Healthy por Victoria Cintra: sem trigo, sem lactose, adoçados com açúcar de coco (140g e 800g), a partir de R$ 34; encomendas via WhatsApp até 20/12 com pagamento antecipado. Intégré Confeitaria Saudável (Salvador e Linha Verde): sem trigo, sem lactose e sem açúcar refinado (ingredientes naturais/demerara), chocotones recheados a partir de R$ 110; entregas até 24/12. Artesanali (Horto Florestal): foco em restrições alimentares, panetones 300g e 500g a partir de R$ 89,90. Laetitta Vegan (Salvador e Lauro de Freitas): 100% vegana com opções sem trigo, 100g a 500g a partir de R$ 15 (panetone) e R$ 20 (chocotone); encomendas até 23/12.",
+      canais: "WhatsApp, entregas e encomendas, com prazos entre 20/12 e 24/12.",
+      forcas: "Preço publicado, prazos de encomenda claros e presença em Salvador e região (Linha Verde, Horto Florestal e Lauro de Freitas).",
+      lacuna: "Nenhuma combina cozinha fabril 100% dedicada (laudo ≤0,1 g/100 g lactose) + escala B2B em múltiplos bairros + autoridade clínica nutricional; há espaço claro no ticket intermediário (R$ 75–R$ 135) e formato presenteável.",
+      nota: "Coleta de 18/12/2026: Healthy por Victoria Cintra, Intégré, Artesanali e Laetitta mapeadas em Salvador na faixa de R$ 15 a R$ 235, com encomendas entre 20/12 e 24/12. Nenhuma reúne cozinha fabril 100% dedicada (laudo ≤0,1 g/100 g lactose), escala B2B em múltiplos bairros e autoridade clínica nutricional. Há espaço no ticket intermediário (R$ 75–R$ 135) e no formato presenteável.",
+      fontes: [
+        { nome: "Bahia Notícias / BN Hall — Panetones com restrição em Salvador (13/12/2025)", url: "https://www.bahianoticias.com.br/bnhall/noticia/9130-panetones-veganos-sem-acucar-lactose-e-gluten-confira-opcoes-em-salvador" }
       ]
     },
     {
@@ -188,6 +222,23 @@
         { nome: "Empório Quatro Estrelas — Belive 420g (R$ 74,90)", url: "https://www.emporioquatroestrelas.com.br/products/panettone-zero-acucar-sem-gluten-e-lactose-com-frutas-cristalizadas-420g-belive17988-1" },
         { nome: "Amazon BR — Di Mangiare 500g (R$ 74,95)", url: "https://www.amazon.com.br/Panetone-500g-Sem-Gl%C3%BAten-Leite/dp/B0CM7WJBLP" },
         { nome: "Curitiba Honesta — Panettone Schär (10/12/2026)", url: "https://curitibahonesta.com.br/panettone-sem-gluten-e-sem-lactose-da-schar-e-elaborado-com-fermentacao-natural/" }
+      ]
+    },
+    {
+      id: "merc-valor-iff-2027", exemplo: false, prioridade: false, onde: "Nacional",
+      coleta: "18/12/2026",
+      titulo: "Panetones movimentam R$ 1,36 bi no Brasil + Tendências IFF 2027",
+      resumo: "Consumidor mixa 2 marcas no carrinho (Abimapi/Valor, 17/12/2026) e busca desempenho integrado com credibilidade nutricional (IFF 2027, 15/12/2026).",
+      posicionamento: "O mercado brasileiro de panetones soma R$ 1,36 bilhão e a panificação migra para desempenho integrado, com credibilidade nutricional e transparência de ingredientes.",
+      mix: "Versões recheadas e trufadas atraem público mais jovem. Nichos de saudabilidade, inclusão sem glúten e presentes premium ganham espaço quando o consumidor mixa marcas no carrinho.",
+      precos: "Mercado de panetones de R$ 1,36 bilhão no Brasil. Projeção Abimapi de +3% a +5% em 2026/2027. O consumidor mixa em média 2 marcas no carrinho.",
+      canais: "Varejo nacional de panetones, com espaço para nichos de saudabilidade, inclusão sem glúten e presentes premium.",
+      forcas: "A demanda junta sabor, textura, frescor, saciedade, credibilidade nutricional e transparência de ingredientes no mesmo produto.",
+      lacuna: "O consumidor mixa em média 2 marcas e procura desempenho integrado. Isso abre espaço para saudabilidade, inclusão sem glúten e presentes premium, inclusive versões recheadas e trufadas.",
+      nota: "Valor Econômico (17/12/2026): mercado de panetones de R$ 1,36 bilhão no Brasil, projeção Abimapi de +3% a +5% em 2026/2027; o consumidor mixa em média 2 marcas no carrinho, favorecendo nichos de saudabilidade, inclusão sem glúten e presentes premium; versões recheadas e trufadas atraem público mais jovem. IFF Bakery Trends Report 2027 (Vida Moderna, 15/12/2026): a panificação migra para desempenho integrado (sabor + textura + frescor + saciedade + credibilidade nutricional + transparência de ingredientes).",
+      fontes: [
+        { nome: "Valor Econômico — Médios fabricantes de panetones (17/12/2026)", url: "https://valor.globo.com/empresas/media-e-mais/noticia/2026/12/17/medios-fabricantes-de-panetones-ampliam-oferta.ghtml" },
+        { nome: "Vida Moderna — IFF Bakery Trends Report 2027 (15/12/2026)", url: "https://www.vidamoderna.com.br/342461-iff-divulga-relatorio-de-tendencias-para-panificacao-2027-destacando-a-transicao-do-mercado-para-o-desempenho-integrado-de-produtos/" }
       ]
     },
     {
@@ -249,8 +300,8 @@
       impacto: "Alto",
       esforco: "Baixo",
       titulo: "1. Travar teto de produção e desviar o funil de Natal",
-      resumo: "Hoje (17–20/12): confirmar estoque antes de divulgar e levar a bio do @amo.gooki direto ao WhatsApp.",
-      dado: "Consenso de 17/12/2026 (Cláudia + Estrategista + Digi): não divulgar antes de confirmar o estoque físico e a capacidade real. Há itens críticos de operação e compra em aberto (papel manteiga, embalagens para pastel e bolo, caixa para salgado, stevia, extrato de panetone, forma de muffin 60 e gás). A loja está com o Chocotone 380g esgotado e 4 pedidos pendentes somando R$ 468,70. Enquanto gooki.com.br segue trancado pelo Force Login (0 visitas vindas do Instagram, com 5.690 views recentes no @amo.gooki), cada clique que vai para o site se perde. A Digi também apontou clientes perguntando preço no WhatsApp e esperando horas.",
+      resumo: "Hoje (18/12): confirmar o teto antes de divulgar e levar a bio do @amo.gooki direto ao WhatsApp.",
+      dado: "Consenso de 17/12/2026 (Cláudia + Estrategista + Digi): não divulgar antes de confirmar o estoque físico e a capacidade real. Há itens críticos de operação e compra em aberto (papel manteiga, embalagens para pastel e bolo, caixa para salgado, stevia, extrato de panetone, forma de muffin 60 e gás). A loja está com o Chocotone 380g esgotado e 4 pedidos pendentes somando R$ 468,70. Enquanto gooki.com.br segue trancado pelo Force Login (0 visitas vindas do Instagram, com 5.690 views recentes no @amo.gooki), cada clique que vai para o site se perde. A Digi também apontou clientes perguntando preço no WhatsApp e esperando horas. Leitura Metricool de 18/12/2026: queda de 62% nas views diárias do @amo.gooki em 17/12 (404 vs 1.070 em 16/12), sem novos posts e com 0 posts agendados. Hoje (18/12) é o último dia do estágio da Ariane para confirmar o teto antes de qualquer publicação.",
       acao: "Fazer hoje ou amanhã cedo uma checagem física rápida de insumos de Natal, embalagens e gás para definir o teto máximo de unidades produzíveis até 21/12 e decidir se repõe ou mantém pausado o Chocotone 380g na loja. Em paralelo, hoje: trocar o link da bio do @amo.gooki por WhatsApp direto (wa.me/5571999331838) com mensagem pronta de encomenda de Natal, ativar respostas rápidas salvas com cardápio e preços (meta de resposta em até 1 hora), retomar os 4 pedidos pendentes e, com aprovação da Ariane, liberar gooki.com.br (tirar o Force Login ou redirecionar para loja.gooki.com.br).",
       passo: "Checagem física com a Cláudia e troca do link da bio para o WhatsApp hoje, antes de qualquer divulgação.",
       especialista: "Cláudia · Estrategista · Digi",
@@ -281,10 +332,10 @@
       impacto: "Alto",
       esforco: "Médio",
       titulo: "3. Ofensiva relâmpago de Natal (18–21/12)",
-      resumo: "Só depois de confirmar o teto com a Cláudia: venda direta com margem cheia + reposição para clientes B2B.",
-      dado: "Consenso de 17/12/2026 (Estrategista + Lucra Gooki): a janela de encomendas de Natal fecha em 20–21/12. No levantamento do BN Hall (16/12/2026), 0 de 13 confeitarias artesanais de Salvador oferecem panetone 100% sem glúten, sem leite e sem açúcar refinado. A venda direta tem margem maior do que o atacado/B2B e ajuda a fechar a meta de R$ 36.000 sem comprimir o resultado. O Estrategista alertou: fazer campanha enquanto o Chocotone 380g está zerado e gooki.com.br dá Force Login queima demanda e frustra cliente.",
-      acao: "Só após confirmar o teto de produção com a Cláudia: capturar margem cheia na venda direta (@amo.gooki + WhatsApp), destacando o diferencial exclusivo de panetone 100% sem glúten, sem leite e sem açúcar refinado, e oferecer reforço de reposição de Natal para clientes B2B (incluindo a cliente NutriMaster). A execução deve depender o mínimo possível da Ariane, que está na reta final do estágio até 18/12.",
-      passo: "Aguardar o teto confirmado na Prioridade 1 e então preparar a comunicação de venda direta e a oferta de reposição B2B, com aprovação da Ariane.",
+      resumo: "Views do @amo.gooki caíram 62% em 17/12 e há 0 posts agendados. Publicar nos picos só depois do teto.",
+      dado: "Leitura Metricool de 18/12/2026: queda de 62% nas views diárias do @amo.gooki em 17/12 (404 vs 1.070 em 16/12), sem novos posts e com 0 posts agendados. O @arianefaleiro manteve 33 contas engajadas e tem pico de audiência pela manhã (10h–12h). Oportunidade imediata de publicar Reels e Stories coordenados (manhã no @arianefaleiro e 18h–20h no @amo.gooki) assim que o teto de produção de Natal for confirmado hoje (18/12, último dia do estágio da Ariane). Consenso de 17/12/2026 (Estrategista + Lucra Gooki): a janela de encomendas de Natal fecha em 20–21/12. No levantamento do BN Hall (16/12/2026), 0 de 13 confeitarias artesanais de Salvador oferecem panetone 100% sem glúten, sem leite e sem açúcar refinado. A venda direta tem margem maior do que o atacado/B2B e ajuda a fechar a meta de R$ 36.000 sem comprimir o resultado. O Estrategista alertou: fazer campanha enquanto o Chocotone 380g está zerado e gooki.com.br dá Force Login queima demanda e frustra cliente.",
+      acao: "Só após confirmar o teto de produção com a Cláudia hoje (18/12): publicar Reels e Stories coordenados, de manhã (10h–12h) no @arianefaleiro e entre 18h e 20h no @amo.gooki, destacando panetone 100% sem glúten, sem leite e sem açúcar refinado, e oferecer reforço de reposição de Natal para clientes B2B (incluindo a cliente NutriMaster). A execução deve depender o mínimo possível da Ariane, no último dia do estágio.",
+      passo: "Confirmar o teto hoje (18/12) e, em seguida, publicar nos horários de pico de cada marca, com aprovação da Ariane.",
       especialista: "Estrategista · Lucra Gooki",
       medir: "Pedidos de Natal na venda direta e reposições B2B confirmadas entre 18 e 21/12, dentro do teto de produção."
     },
@@ -633,8 +684,11 @@
   }
   function metricasDe(store, id) {
     if (!marcaPermitida(id)) return null;
-    var m = normalizar(store).redes[String(id)];
-    return m || null;
+    var salvo = normalizar(store).redes[String(id)];
+    if (salvo) return salvo;
+    var base = METRICAS_BASE[String(id)];
+    if (!base) return null;
+    return { alcance: base.alcance, seguidores: base.seguidores, cliques: base.cliques, nota: "", resumo: base.resumo, base: true };
   }
   function salvarMetricas(store, id, campos) {
     if (!marcaPermitida(id)) return { ok: false, erro: "Esta marca não entra no painel.", store: normalizar(store) };
@@ -1138,16 +1192,7 @@
     h += '<p>Redes conectadas: ' + esc(marca.redes.join(", ")) + ".</p></div>";
     h += '<div class="scard nv-amarelo"><span class="tt"><span class="ponto-alerta pulso" aria-hidden="true"></span>0 posts agendados</span>';
     h += "<span class=\"sub\">De " + LEITURA + " a " + AGENDA_ATE + ".</span></div>";
-    if (marca.id === "9014316") {
-      h += '<div class="box-suave"><p class="lead">Melhores horários no Instagram · Bahia</p><div class="horas">';
-      HORARIOS_GOOKI.forEach(function (hora, i) {
-        var alt = [64, 44, 28][i], cor = ["#C4B09A", "#DDD0C2", "#EFE6DC"][i];
-        h += '<div class="hora"><i style="height:' + alt + "px;background:" + cor + '"></i><span>' + hora + "h</span></div>";
-      });
-      h += '</div><p class="nota">A altura mostra só a ordem desta leitura (20h, depois 19h, depois 18h). Não é alcance.</p></div>';
-    } else {
-      h += '<div class="box-suave"><p class="lead">Melhores horários</p><p class="obs">A coletar na próxima leitura.</p></div>';
-    }
+    h += htmlHorarios(marca.id);
     h += '<button type="button" class="scard nv-verde" data-act="metricas"><span class="tt">Métricas da semana</span>';
     h += '<span class="sub">Alcance: ' + esc(met && met.alcance ? met.alcance : "A preencher") + "</span>";
     h += '<span class="sub">Seguidores: ' + esc(met && met.seguidores ? met.seguidores : "A preencher") + "</span>";
@@ -1155,11 +1200,27 @@
     h += '<a class="pill pri" data-ir="metricool" href="https://app.metricool.com/" target="_blank" rel="noopener noreferrer">Abrir o Metricool</a></section>';
     return h;
   }
+  function htmlHorarios(id) {
+    var bloco = HORARIOS[id];
+    if (!bloco) return "";
+    var alts = [64, 44, 28], cores = ["#C4B09A", "#DDD0C2", "#EFE6DC"];
+    var h = '<div class="box-suave"><p class="lead">Melhores horários no Instagram · Bahia</p><div class="horas">';
+    bloco.horas.forEach(function (hora, i) {
+      h += '<div class="hora"><i style="height:' + alts[i] + "px;background:" + cores[i] + '"></i><span>' + hora + "h</span></div>";
+    });
+    h += '</div><p class="nota">Metricool 18–25/12/2026. A altura mostra só a ordem (' + bloco.ordem + '). Não é alcance.' + (bloco.extra ? " " + bloco.extra : "") + "</p></div>";
+    return h;
+  }
   function htmlPopupMetricas(id, store) {
     if (!marcaPermitida(id)) return '<p class="aviso-bloco">Esta marca não entra no painel.</p>';
     var m = MARCAS[id], met = metricasDe(store, id) || {};
     var h = '<p class="lead">Métricas da semana · ' + esc(m.nome) + "</p>";
-    h += '<p class="nota">Anote o que você leu. O painel não inventa alcance nem seguidores.</p>';
+    if (met.base && met.resumo) {
+      h += '<p class="nota">Leitura verificada de ' + LEITURA + '. Estes números valem até você anotar por cima.</p>';
+      h += '<p class="obs">' + esc(met.resumo) + "</p>";
+    } else {
+      h += '<p class="nota">Anote o que você leu. O painel não inventa alcance nem seguidores.</p>';
+    }
     h += '<label class="campo">Alcance<input id="met-alcance" maxlength="40" value="' + esc(met.alcance || "") + '"></label>';
     h += '<label class="campo">Seguidores<input id="met-seguidores" maxlength="40" value="' + esc(met.seguidores || "") + '"></label>';
     h += '<label class="campo">Cliques ou UTM<input id="met-cliques" maxlength="80" value="' + esc(met.cliques || "") + '"></label>';
