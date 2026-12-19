@@ -14,24 +14,24 @@
     "9014755": { id: "9014755", chave: "arianefaleiro", nome: "@arianefaleiro", arroba: "arianefaleiro", redes: ["Instagram", "TikTok"] }
   };
   var ORDEM_MARCAS = ["9014316", "9014755"];
-  var LEITURA = "18/12/2026";
-  var AGENDA_ATE = "18/01/2027";
+  var LEITURA = "19/12/2026";
+  var AGENDA_ATE = "19/01/2027";
   var HORARIOS = {
     "9014316": { horas: [20, 18, 19], ordem: "20h, depois 18h, depois 19h", extra: "12h é janela secundária." },
     "9014755": { horas: [10, 11, 12], ordem: "10h, depois 11h, depois 12h", extra: "Pico pela manhã." }
   };
   var METRICAS_BASE = {
     "9014316": {
-      alcance: "2.788 · 6.094 views",
-      seguidores: "4.133",
+      alcance: "3.051 · 6.838 views",
+      seguidores: "4.134",
       cliques: "0 cliques",
-      resumo: "Seguidores IG: 4.133 (estável 16–17/12; +99 líquidos em 12–16/12). Visualizações e alcance IG (12–17/12): 6.094 views e 2.788 alcançadas. Em 17/12 foram 404 views e 188 de alcance, queda de 62% vs 16/12 por dia sem postagem. Conteúdo 30d: 6 Reels + 1 post de feed (481 interações). Top Reels: Chocotone 01/12 (3.850 views, 19 compartilhamentos, 10 salvamentos), Bolo 09/12 (1.874 views), Gostosuras 11/12 (1.198 views) e 16/12 com 15,98% de engajamento, a maior taxa. TikTok (@amo.gooki): 5 vídeos em 02/12 com 790 views, sem novos vídeos desde então. Facebook: 1 seguidor e 0 cliques. Cliques/UTM: 0 (gooki.com.br trancado, sem UTM)."
+      resumo: "Seguidores IG: 4.134 (+1 vs 17/12). Visualizações e alcance IG (12–18/12): 6.838 views e 3.051 alcançadas. Em 18/12 publicou 1 Reel (\"5 opções saudáveis para a mala de férias\", https://www.instagram.com/reel/DhGm_5zx7a3/: 409 views, 230 de alcance, 28 curtidas, 6 comentários, 1 salvamento, 35 interações e 15,2% de engajamento) e 2 Stories, elevando o dia para 737 views (+79% vs 411 em 17/12), 260 de alcance (+36%) e 37 contas engajadas (+236% vs 11). Top Reels anteriores: Chocotone 01/12 (3.850 views, 19 compartilhamentos, 10 salvamentos), Bolo 09/12 (1.874 views), Gostosuras 11/12 (1.198 views) e 16/12 com 15,98% de engajamento, a maior taxa. TikTok (@amo.gooki): 5 vídeos em 02/12 com 790 views, sem novos vídeos desde então. Facebook: 1 seguidor e 0 cliques. Agenda Metricool: 0 posts agendados (19–26/12). Melhores horários: 20h, 18h e 19h. Cliques/UTM: 0 (gooki.com.br trancado, sem UTM)."
     },
     "9014755": {
-      alcance: "3.016 · 4.674 views",
-      seguidores: "568",
+      alcance: "3.124 · 5.618 views",
+      seguidores: "570",
       cliques: "0 cliques",
-      resumo: "Seguidores IG: 568 (estável 16–17/12; +2 líquidos em 12–16/12). TikTok: 28 seguidores e 0 vídeos no período. Visualizações e alcance IG (30d): 4.674 views (10–17/12; +385 em 17/12), 3.016 alcançadas e 33 contas engajadas em 17/12. Reels 30d: 2 publicados. Destaque 27/11 (nutrição como propósito, 31,91% de engajamento, 325 views). Cliques/UTM: 0."
+      resumo: "Seguidores IG: 570 (+2 vs 17/12). TikTok estável em 28 seguidores e 0 vídeos. Visualizações e alcance IG: 5.618 views (10–18/12) e 3.124 alcançadas. Em 18/12 foram 913 views (+119% vs 416 em 17/12), 108 de alcance (+17%) e 58 contas engajadas (+61% vs 36 — melhor dia do período 10–18/12). Reels 30d: 2 publicados. Destaque 27/11 (nutrição como propósito, 31,91% de engajamento, 325 views). Agenda Metricool: 0 posts agendados (19–26/12). Melhores horários: 10h, 11h e 12h. Cliques/UTM: 0."
     }
   };
   var ESPECIALISTAS = ["Estrategista", "Cláudia", "Lucra Gooki", "Digi", "Tom Designer", "Renato Vale", "Renato Cozinha"];
@@ -54,7 +54,7 @@
     { id: "entregas", nome: "Entregas" },
     { id: "historico", nome: "Histórico" }
   ];
-  var RADAR_ATUALIZADO = "Atualizado em 18/12/2026 · Radar diário ativo";
+  var RADAR_ATUALIZADO = "Atualizado em 19/12/2026 · Radar diário ativo";
   var SWOT_EQUIPE = [
     {
       id: "forcas", nome: "Forças", nivel: "verde", dono: "Estrategista · Renato Cozinha",
@@ -68,11 +68,11 @@
     },
     {
       id: "fraquezas", nome: "Fraquezas", nivel: "vermelho", dono: "Digi · Cláudia",
-      resumo: "Site trancado (0 visitas), loja sem estoque de Natal e WhatsApp com respostas lentas.",
+      resumo: "Site trancado, agenda vazia a 5 dias da véspera de Natal e WhatsApp com respostas lentas.",
       pontos: [
         "gooki.com.br trancado pelo plugin Force Login: 0 visitas em 30 dias, 20 em todo 2026 e 0 cliques vindos do Instagram.",
         "loja.gooki.com.br sem panetone nem chocotone em estoque (3 rascunhos, Chocotone 380g esgotado e 4 pedidos pendentes somando R$ 468,70).",
-        "Agenda do Metricool vazia (0 posts agendados até 18/01/2027) mesmo com alta entrega de Reels. Em 17/12 o @amo.gooki teve 404 views (queda de 62% vs 1.070 em 16/12) por dia sem postagem.",
+        "Agenda do Metricool vazia: 0 posts agendados para 19–26/12, a 5 dias da véspera de Natal. O Reel de 18/12 no @amo.gooki (tema mala de férias) teve 15,2% de engajamento e triplicou as contas engajadas (37 vs 11), mas a agenda segue vazia.",
         "4 projetos internos ainda em migração no Trello (Painel de Pedidos, WooCommerce, Entregas e substituição do Omie).",
         "Consenso de 17/12/2026 (Digi): respostas demoradas no WhatsApp, com clientes perguntando preço e esperando horas, enquanto o link da bio não leva direto a uma venda.",
         "Consenso de 17/12/2026 (Cláudia): pedidos espalhados em vários canais (WhatsApp, loja, Poke e NutriMaster) e sem fila única de produção por lote."
@@ -84,7 +84,8 @@
       pontos: [
         "Vitrine editorial de Natal 2026 em Salvador (BN Hall, 16/12/2026): 0 de 13 confeitarias artesanais listam panetone 100% sem glúten, sem leite e sem açúcar refinado.",
         "Lista de 18 potenciais parceiros B2B pronta no Trello (com Raquel) + portfólio definitivo e tabela regressiva já atualizados.",
-        "Converter o tráfego orgânico de Reels do @amo.gooki (5.690 views em 5 dias) direto para pedidos no site e WhatsApp.",
+        "Converter o tráfego orgânico de Reels do @amo.gooki (5.690 views em 5 dias, 12–16/12) direto para pedidos no site e WhatsApp.",
+        "Reel de 18/12 no @amo.gooki (\"5 opções saudáveis para a mala de férias\", 15,2% de engajamento, contas engajadas de 11 para 37) indica demanda para kit de férias/viagem em janeiro. Até 23/12 o foco imediato são os últimos pedidos de Natal e a retirada da cliente NutriMaster, com link de WhatsApp.",
         "Referência de preços em Salvador (fatia funcional a R$ 28,90; panetones artesanais de R$ 38 a R$ 229) confirma espaço para margem saudável."
       ]
     },
@@ -273,6 +274,19 @@
         { nome: "Amoane — Padaria sem glúten e sem leite", url: "https://www.amoane.com.br/" },
         { nome: "Empório Life Gourmet — Padaria artesanal sem glúten", url: "https://www.emporiolifegourmet.com.br/" }
       ]
+    },
+    {
+      id: "merc-cnn-sp-brownie-guirlanda", exemplo: false, prioridade: false, onde: "Nacional",
+      coleta: "19/12/2026",
+      titulo: "Referência SP (CNN Brasil V&G) — sobremesas natalinas sem glúten/lactose além do panetone",
+      resumo: "Confeitarias funcionais de SP puxam ticket natalino com formatos presenteáveis como Brownie Guirlanda (54% cacau + frutas vermelhas), além de panetones.",
+      posicionamento: "Confeitarias funcionais de São Paulo, na CNN Brasil Viagem & Gastronomia (14/12/2026), puxam o ticket natalino com sobremesas sem glúten e sem lactose além do panetone.",
+      mix: "Formatos presenteáveis como Brownie Guirlanda (54% cacau + frutas vermelhas), além de panetones.",
+      lacuna: "A Gooki já produz Brownie Funcional sem açúcar refinado e pode testar versão festiva presenteável para ceia de Ano Novo sem depender de fermentação longa de panetone.",
+      nota: "CNN Brasil Viagem & Gastronomia (14/12/2026): confeitarias funcionais de SP puxam ticket natalino com formatos presenteáveis como Brownie Guirlanda (54% cacau + frutas vermelhas), além de panetones. A Gooki já produz Brownie Funcional sem açúcar refinado e pode testar versão festiva presenteável para ceia de Ano Novo sem depender de fermentação longa de panetone.",
+      fontes: [
+        { nome: "CNN Brasil Viagem & Gastronomia (14/12/2026)", url: "https://www.cnnbrasil.com.br/viagemegastronomia/gastronomia/natal-2026-10-locais-em-sp-para-encomendar-sobremesas-sem-gluten-e-lactose/" }
+      ]
     }
   ];
   var NOME_SUG = {
@@ -300,8 +314,8 @@
       impacto: "Alto",
       esforco: "Baixo",
       titulo: "1. Travar teto de produção e desviar o funil de Natal",
-      resumo: "Hoje (18/12): confirmar o teto antes de divulgar e levar a bio do @amo.gooki direto ao WhatsApp.",
-      dado: "Consenso de 17/12/2026 (Cláudia + Estrategista + Digi): não divulgar antes de confirmar o estoque físico e a capacidade real. Há itens críticos de operação e compra em aberto (papel manteiga, embalagens para pastel e bolo, caixa para salgado, stevia, extrato de panetone, forma de muffin 60 e gás). A loja está com o Chocotone 380g esgotado e 4 pedidos pendentes somando R$ 468,70. Enquanto gooki.com.br segue trancado pelo Force Login (0 visitas vindas do Instagram, com 5.690 views recentes no @amo.gooki), cada clique que vai para o site se perde. A Digi também apontou clientes perguntando preço no WhatsApp e esperando horas. Leitura Metricool de 18/12/2026: queda de 62% nas views diárias do @amo.gooki em 17/12 (404 vs 1.070 em 16/12), sem novos posts e com 0 posts agendados. Hoje (18/12) é o último dia do estágio da Ariane para confirmar o teto antes de qualquer publicação.",
+      resumo: "Hoje (19/12): confirmar o teto antes de divulgar e levar a bio do @amo.gooki direto ao WhatsApp.",
+      dado: "Consenso de 17/12/2026 (Cláudia + Estrategista + Digi): não divulgar antes de confirmar o estoque físico e a capacidade real. Há itens críticos de operação e compra em aberto (papel manteiga, embalagens para pastel e bolo, caixa para salgado, stevia, extrato de panetone, forma de muffin 60 e gás). A loja está com o Chocotone 380g esgotado e 4 pedidos pendentes somando R$ 468,70. Enquanto gooki.com.br segue trancado pelo Force Login (0 visitas vindas do Instagram, com 6.838 views em 12–18/12 no @amo.gooki), cada clique que vai para o site se perde. A Digi também apontou clientes perguntando preço no WhatsApp e esperando horas. Leitura Metricool de 19/12/2026: em 18/12 o @amo.gooki publicou o Reel da mala de férias (15,2% de engajamento) e segue com 0 posts agendados para 19–26/12, a 5 dias da véspera de Natal. O teto de produção continua condição para divulgar além do fechamento dos pedidos já feitos.",
       acao: "Fazer hoje ou amanhã cedo uma checagem física rápida de insumos de Natal, embalagens e gás para definir o teto máximo de unidades produzíveis até 21/12 e decidir se repõe ou mantém pausado o Chocotone 380g na loja. Em paralelo, hoje: trocar o link da bio do @amo.gooki por WhatsApp direto (wa.me/5571999331838) com mensagem pronta de encomenda de Natal, ativar respostas rápidas salvas com cardápio e preços (meta de resposta em até 1 hora), retomar os 4 pedidos pendentes e, com aprovação da Ariane, liberar gooki.com.br (tirar o Force Login ou redirecionar para loja.gooki.com.br).",
       passo: "Checagem física com a Cláudia e troca do link da bio para o WhatsApp hoje, antes de qualquer divulgação.",
       especialista: "Cláudia · Estrategista · Digi",
@@ -331,13 +345,13 @@
       swot: "Oportunidades",
       impacto: "Alto",
       esforco: "Médio",
-      titulo: "3. Ofensiva relâmpago de Natal (18–21/12)",
-      resumo: "Views do @amo.gooki caíram 62% em 17/12 e há 0 posts agendados. Publicar nos picos só depois do teto.",
-      dado: "Leitura Metricool de 18/12/2026: queda de 62% nas views diárias do @amo.gooki em 17/12 (404 vs 1.070 em 16/12), sem novos posts e com 0 posts agendados. O @arianefaleiro manteve 33 contas engajadas e tem pico de audiência pela manhã (10h–12h). Oportunidade imediata de publicar Reels e Stories coordenados (manhã no @arianefaleiro e 18h–20h no @amo.gooki) assim que o teto de produção de Natal for confirmado hoje (18/12, último dia do estágio da Ariane). Consenso de 17/12/2026 (Estrategista + Lucra Gooki): a janela de encomendas de Natal fecha em 20–21/12. No levantamento do BN Hall (16/12/2026), 0 de 13 confeitarias artesanais de Salvador oferecem panetone 100% sem glúten, sem leite e sem açúcar refinado. A venda direta tem margem maior do que o atacado/B2B e ajuda a fechar a meta de R$ 36.000 sem comprimir o resultado. O Estrategista alertou: fazer campanha enquanto o Chocotone 380g está zerado e gooki.com.br dá Force Login queima demanda e frustra cliente.",
-      acao: "Só após confirmar o teto de produção com a Cláudia hoje (18/12): publicar Reels e Stories coordenados, de manhã (10h–12h) no @arianefaleiro e entre 18h e 20h no @amo.gooki, destacando panetone 100% sem glúten, sem leite e sem açúcar refinado, e oferecer reforço de reposição de Natal para clientes B2B (incluindo a cliente NutriMaster). A execução deve depender o mínimo possível da Ariane, no último dia do estágio.",
-      passo: "Confirmar o teto hoje (18/12) e, em seguida, publicar nos horários de pico de cada marca, com aprovação da Ariane.",
+      titulo: "3. Ofensiva relâmpago de Natal (até 23/12)",
+      resumo: "0 posts agendados (19–26/12), a 5 dias da véspera. Até 23/12, últimos pedidos de Natal e retirada da cliente NutriMaster.",
+      dado: "Leitura Metricool de 19/12/2026: 0 posts agendados para 19–26/12, a 5 dias da véspera de Natal. O Reel de 18/12 no @amo.gooki (tema mala de férias, https://www.instagram.com/reel/DhGm_5zx7a3/) teve 15,2% de engajamento e triplicou as contas engajadas (37 vs 11), indicando demanda para kit de férias/viagem em janeiro. O foco imediato até 23/12 precisa priorizar os últimos pedidos de Natal e a retirada da cliente NutriMaster, com link de WhatsApp. Melhores horários seguem 20h, 18h e 19h no @amo.gooki e 10h–12h no @arianefaleiro. Consenso de 17/12/2026 (Estrategista + Lucra Gooki): a janela de encomendas de Natal fecha em 20–21/12. No levantamento do BN Hall (16/12/2026), 0 de 13 confeitarias artesanais de Salvador oferecem panetone 100% sem glúten, sem leite e sem açúcar refinado. A venda direta tem margem maior do que o atacado/B2B e ajuda a fechar a meta de R$ 36.000 sem comprimir o resultado. O Estrategista alertou: fazer campanha enquanto o Chocotone 380g está zerado e gooki.com.br dá Force Login queima demanda e frustra cliente.",
+      acao: "Até 23/12, priorizar os últimos pedidos de Natal e a retirada da cliente NutriMaster, com o link de WhatsApp na bio do @amo.gooki (wa.me/5571999331838). Usar os horários de pico (10h–12h no @arianefaleiro e 18h–20h no @amo.gooki) só para esse fechamento, destacando panetone 100% sem glúten, sem leite e sem açúcar refinado somente se o teto de produção estiver confirmado com a Cláudia. O tema mala de férias fica como pauta de kit de férias/viagem em janeiro.",
+      passo: "Colocar o link de WhatsApp na bio e, até 23/12, comunicar só o fechamento dos últimos pedidos de Natal e da retirada da cliente NutriMaster.",
       especialista: "Estrategista · Lucra Gooki",
-      medir: "Pedidos de Natal na venda direta e reposições B2B confirmadas entre 18 e 21/12, dentro do teto de produção."
+      medir: "Pedidos de Natal e retiradas da cliente NutriMaster confirmados até 23/12, com a agenda de 19–26/12 sem posts fora desse foco."
     },
     {
       id: "grade",
@@ -365,7 +379,7 @@
       esforco: "Médio",
       titulo: "5. Medição completa após liberar gooki.com.br",
       resumo: "UTM em todos os links, GA4 e Pixel da Meta com evento de compra.",
-      dado: "Consenso de 17/12/2026 (Digi): o alcance está crescendo, mas o caminho até a venda está quebrado e as 5.690 views recentes do @amo.gooki não viram venda que dê para medir. Liberar o site depende de aprovação da Ariane.",
+      dado: "Consenso de 17/12/2026 (Digi): o alcance está crescendo, mas o caminho até a venda está quebrado e as 6.838 views (12–18/12) do @amo.gooki não viram venda que dê para medir. Liberar o site depende de aprovação da Ariane.",
       acao: "Depois da aprovação da Ariane para liberar gooki.com.br: colocar UTM em todos os links (bio, stories, WhatsApp e campanhas) e instalar o GA4 e o Pixel da Meta com o evento de compra.",
       passo: "Após a liberação do site, marcar os links com UTM e instalar GA4 e Pixel da Meta.",
       especialista: "Digi",
@@ -1191,7 +1205,7 @@
     h += '<p class="sub">Identificador ' + esc(marca.id) + " · " + esc(marca.arroba) + "</p>";
     h += '<p>Redes conectadas: ' + esc(marca.redes.join(", ")) + ".</p></div>";
     h += '<div class="scard nv-amarelo"><span class="tt"><span class="ponto-alerta pulso" aria-hidden="true"></span>0 posts agendados</span>';
-    h += "<span class=\"sub\">De " + LEITURA + " a " + AGENDA_ATE + ".</span></div>";
+    h += "<span class=\"sub\">Para 19–26/12, a 5 dias da véspera de Natal. Horizonte até " + AGENDA_ATE + ".</span></div>";
     h += htmlHorarios(marca.id);
     h += '<button type="button" class="scard nv-verde" data-act="metricas"><span class="tt">Métricas da semana</span>';
     h += '<span class="sub">Alcance: ' + esc(met && met.alcance ? met.alcance : "A preencher") + "</span>";
@@ -1208,7 +1222,7 @@
     bloco.horas.forEach(function (hora, i) {
       h += '<div class="hora"><i style="height:' + alts[i] + "px;background:" + cores[i] + '"></i><span>' + hora + "h</span></div>";
     });
-    h += '</div><p class="nota">Metricool 18–25/12/2026. A altura mostra só a ordem (' + bloco.ordem + '). Não é alcance.' + (bloco.extra ? " " + bloco.extra : "") + "</p></div>";
+    h += '</div><p class="nota">Metricool 19–26/12/2026. A altura mostra só a ordem (' + bloco.ordem + '). Não é alcance.' + (bloco.extra ? " " + bloco.extra : "") + "</p></div>";
     return h;
   }
   function htmlPopupMetricas(id, store) {
