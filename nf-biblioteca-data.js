@@ -16,9 +16,26 @@
     "2026-11": "https://drive.google.com/drive/folders/1kJ9XZ-2K1A_bC2VPCINtuSLRW8coxYF-",
     "2026-12": "https://drive.google.com/drive/folders/1Sr3Cn9eTKMwNu9_Fbw8UYoaZWtR7Tb7D"
   };
-  var UPDATED_AT = "18/12/2026";
+  var UPDATED_AT = "21/12/2026";
 
   var NOTAS = [
+  {
+    "numero": 269,
+    "serie": "1",
+    "data": "21/12/2026",
+    "dataIso": "2026-12-21",
+    "mes": "2026-12",
+    "cliente": "Nutrimaster Barra",
+    "grupo": "Nutrimaster",
+    "cnpj": "13.784.362/0002-43",
+    "valor": 2088.05,
+    "itens": 11,
+    "status": "gerada",
+    "chave": "29261248080107000113550010000002691300002399",
+    "pdfId": "1jzHdyn83K8xSnyRJeh5HvSEn6ZZ3ZWuP",
+    "xmlId": "17j9ukr8jgn44zZyszZU76OwSI0suIpL0",
+    "obs": ""
+  },
   {
     "numero": 268,
     "serie": "1",
