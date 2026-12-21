@@ -20,6 +20,23 @@
 
   var NOTAS = [
   {
+    "numero": 270,
+    "serie": "1",
+    "data": "21/12/2026",
+    "dataIso": "2026-12-21",
+    "mes": "2026-12",
+    "cliente": "Poke Boss Pituba",
+    "grupo": "Poke Boss",
+    "cnpj": "61.271.512/0001-87",
+    "valor": 237,
+    "itens": 1,
+    "status": "gerada",
+    "chave": "29261248080107000113550010000002701300002403",
+    "pdfId": "12CFpEQeEaha72ZqXMuH9kfvr6EC-VzRh",
+    "xmlId": "155OWWBGbEN1tdXGKYfenzil0kr44gJyQ",
+    "obs": ""
+  },
+  {
     "numero": 269,
     "serie": "1",
     "data": "21/12/2026",
