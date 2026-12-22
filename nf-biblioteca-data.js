@@ -16,9 +16,26 @@
     "2026-11": "https://drive.google.com/drive/folders/1kJ9XZ-2K1A_bC2VPCINtuSLRW8coxYF-",
     "2026-12": "https://drive.google.com/drive/folders/1Sr3Cn9eTKMwNu9_Fbw8UYoaZWtR7Tb7D"
   };
-  var UPDATED_AT = "21/12/2026";
+  var UPDATED_AT = "22/12/2026";
 
   var NOTAS = [
+  {
+    "numero": 271,
+    "serie": "1",
+    "data": "22/12/2026",
+    "dataIso": "2026-12-22",
+    "mes": "2026-12",
+    "cliente": "Poke Boss Paseo Itaigara",
+    "grupo": "Poke Boss",
+    "cnpj": "51.934.795/0001-46",
+    "valor": 237,
+    "itens": 1,
+    "status": "gerada",
+    "chave": "29261248080107000113550010000002711300002419",
+    "pdfId": "1ut1H7cioRroV8jBO6UjgYssmlyPp8fHt",
+    "xmlId": "1coAvb9ZiUVA8yiHte0FQ0YdiVG0sxL7Q",
+    "obs": ""
+  },
   {
     "numero": 270,
     "serie": "1",
