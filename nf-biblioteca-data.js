@@ -20,6 +20,23 @@
 
   var NOTAS = [
   {
+    "numero": 272,
+    "serie": "1",
+    "data": "22/12/2026",
+    "dataIso": "2026-12-22",
+    "mes": "2026-12",
+    "cliente": "Nutrimaster Pituba",
+    "grupo": "Nutrimaster",
+    "cnpj": "13.784.362/0001-62",
+    "valor": 3262.18,
+    "itens": 15,
+    "status": "gerada",
+    "chave": "29261248080107000113550010000002721300002424",
+    "pdfId": "1oFtjGtQintIRPi7uloi_e-B-qRpi_fcK",
+    "xmlId": "1lnxEBa6-cObDrU9zmKh8pnvLWfUvlgHm",
+    "obs": ""
+  },
+  {
     "numero": 271,
     "serie": "1",
     "data": "22/12/2026",
