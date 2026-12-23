@@ -38,49 +38,47 @@
     { id: "historico", nome: "Histórico" }
   ];
   var RADAR_ATUALIZADO = "Atualizado em 17/12/2026 · Radar diário ativo";
+  var CONSENSO_ATUALIZADO = "Atualizado em 23/12/2026 · Consenso Semanal da Equipe Gooki";
   var SWOT_EQUIPE = [
     {
-      id: "forcas", nome: "Forças", nivel: "verde", dono: "Estrategista · Renato Cozinha",
-      resumo: "Cozinha inclusiva dedicada, B2B validado e tração orgânica no Instagram.",
+      id: "forcas", nome: "Forças", nivel: "verde", dono: "Estrategista · Lucra Gooki",
+      resumo: "B2B recorrente forte, portfólio inclusivo e alcance aquecido no @arianefaleiro.",
       pontos: [
-        "Produção própria em Stella Maris 100% sem glúten, sem leite (laudo ≤0,1 g/100 g de lactose) e sem açúcar refinado.",
-        "Distribuição B2B já validada com a cliente NutriMaster (Pituba, Barra e Alphaville) + linha diária de pães multigrãos, pizzas e brownies.",
-        "Crescimento orgânico real no @amo.gooki (Metricool 9014316): 4.133 seguidores em 16/12/2026, 5.690 visualizações e +99 seguidores líquidos em 5 dias (12–16/12).",
-        "Autoridade clínica da Ariane como nutricionista para educar e diferenciar a marca."
+        "B2B recorrente forte: a cliente NutriMaster e o Poke Boss puxaram 89,4% da meta de dezembro (R$ 32.198,09 em 16 NFs válidas até 22/12, de uma meta de R$ 36.000).",
+        "De 18 a 22/12 foram 6 NFs somando R$ 6.660,54 (cliente NutriMaster Pituba, Barra e Alphaville + Poke Boss Pituba e Paseo Itaigara).",
+        "Portfólio 100% sem glúten, sem leite e sem açúcar refinado, com diferencial de textura e acabamento.",
+        "@arianefaleiro manteve alcance aquecido mesmo sem postar (16–22/12): 573 seguidores (+5), 3.680 views e 753 de alcance diário somado, com 0 conteúdos."
       ]
     },
     {
-      id: "fraquezas", nome: "Fraquezas", nivel: "vermelho", dono: "Digi · Cláudia",
-      resumo: "Site trancado (0 visitas), loja sem estoque de Natal e WhatsApp com respostas lentas.",
+      id: "fraquezas", nome: "Fraquezas", nivel: "vermelho", dono: "Lucra Gooki · Cláudia · Digi",
+      resumo: "Caixa apertado, conciliação inacabada, WhatsApp sem fila única e 0 posts agendados.",
       pontos: [
-        "gooki.com.br trancado pelo plugin Force Login: 0 visitas em 30 dias, 20 em todo 2026 e 0 cliques vindos do Instagram.",
-        "loja.gooki.com.br sem panetone nem chocotone em estoque (3 rascunhos, Chocotone 380g esgotado e 4 pedidos pendentes somando R$ 468,70).",
-        "Agenda do Metricool vazia (0 posts agendados até 17/01/2027) mesmo com alta entrega de Reels.",
-        "4 projetos internos ainda em migração no Trello (Painel de Pedidos, WooCommerce, Entregas e substituição do Omie).",
-        "Consenso de 17/12/2026 (Digi): respostas demoradas no WhatsApp, com clientes perguntando preço e esperando horas, enquanto o link da bio não leva direto a uma venda.",
-        "Consenso de 17/12/2026 (Cláudia): pedidos espalhados em vários canais (WhatsApp, loja, Poke e NutriMaster) e sem fila única de produção por lote."
+        "Caixa apertado apesar do faturamento alto: no Banco Inter (01–22/12) as entradas foram R$ 25.786,22 e as saídas R$ 24.783,18, com saldo de R$ 1.171,83 em 22/12.",
+        "Conciliação e Omie inacabados: diferença de R$ 762,27 de 30/11 e ajuste das NFs 264, 265 cancelada e 267.",
+        "Gargalo operacional no fluxo WhatsApp → Painel de Pedidos; 3 clientes no WhatsApp aguardando retorno/Pix.",
+        "0 posts agendados de 23 a 30/12 no @amo.gooki e no @arianefaleiro.",
+        "Saturação de frentes: 9 cards em \"Esta semana\" no Trello; Projetos Ariane & Raquel e Sistema Gooki sem movimento desde 16/12."
       ]
     },
     {
-      id: "oportunidades", nome: "Oportunidades", nivel: "amarelo", dono: "Lucra Gooki · Estrategista",
-      resumo: "Vazio de Natal sem glúten em Salvador e lista pronta de 18 parceiros B2B.",
+      id: "oportunidades", nome: "Oportunidades", nivel: "amarelo", dono: "Estrategista · Digi",
+      resumo: "Faltam R$ 3.801,91 da meta, com gancho de massa úmida e retomada em janeiro.",
       pontos: [
-        "Vitrine editorial de Natal 2026 em Salvador (BN Hall, 16/12/2026): 0 de 13 confeitarias artesanais listam panetone 100% sem glúten, sem leite e sem açúcar refinado.",
-        "Lista de 18 potenciais parceiros B2B pronta no Trello (com Raquel) + portfólio definitivo e tabela regressiva já atualizados.",
-        "Converter o tráfego orgânico de Reels do @amo.gooki (5.690 views em 5 dias) direto para pedidos no site e WhatsApp.",
-        "Referência de preços em Salvador (fatia funcional a R$ 28,90; panetones artesanais de R$ 38 a R$ 229) confirma espaço para margem saudável."
+        "Fechar os R$ 3.801,91 restantes da meta de R$ 36.000 com reposições B2B pré-Réveillon e giro de pronta-entrega/encomendas.",
+        "Explorar o gancho de massa úmida e acabamento nas redes: Estadão Paladar (20/12) fez degustação às cegas de panetones inclusivos (R$ 49,90 a R$ 280), valorizando massa úmida e acabamento.",
+        "Retomar em janeiro o projeto Ariane & Raquel para liberar tempo da Ariane.",
+        "Em Salvador, Mairoca e a vitrine de Natal seguem ativos; 0 sinais registrados em sinais.gooki.com.br."
       ]
     },
     {
-      id: "ameacas", nome: "Ameaças", nivel: "amarelo", dono: "Estrategista · Renato Vale",
-      resumo: "Caixa de dezembro justo, pico de 21–24/12 e concorrentes em pontos nobres.",
+      id: "ameacas", nome: "Ameaças", nivel: "amarelo", dono: "Lucra Gooki · Cláudia · Estrategista",
+      resumo: "Janeiro sem caixa conciliado, pendência na cliente NutriMaster e pouca prova social de Natal.",
       pontos: [
-        "Mairoca inaugurou loja física no Corredor da Vitória (mar/2025), opera delivery na Pituba e lançou menu de Natal com 23 itens sem contaminação cruzada.",
-        "Caco & Tal já ocupa vitrines B2B de shoppings em Salvador (Tea Shop no Salvador Shopping e Mundo Verde no Shopping Barra).",
-        "Janela de encomendas de Natal em Salvador fecha entre 20/12 e 21/12/2026 — atraso na publicação custa a receita sazonal.",
-        "Vencimentos fiscais imediatos na HubNexxo em 18/12/2026 (INSS/IRRF da matriz e 13º INSS).",
-        "Consenso de 17/12/2026 (Lucra Gooki): folga de caixa justa, com sobra prevista de apenas R$ 2.099,41 (despesas de R$ 33.900,59 para meta de R$ 36.000) e a NF 265 cancelada (R$ 3.250,33) ainda em Contas a Receber no Omie.",
-        "Consenso de 17/12/2026 (Cláudia + Estrategista): risco de travar no pico de 21–24/12 por falta de embalagem, insumo-chave ou gás, e gargalo de tempo da Ariane até o fim do estágio em 18/12."
+        "Virar janeiro tomando decisões sem conciliação real do caixa.",
+        "Perder tração na cliente NutriMaster por pendência operacional: o card \"Atualizar modo de preparo dos produtos da Nutrimaster\" venceu em 21/12.",
+        "Começar janeiro sem prova social fresca das entregas de Natal.",
+        "No @amo.gooki (16–22/12): 4.141 seguidores (+8), 4.385 views, 2.020 de alcance diário somado e 8 conteúdos (2 Reels, 6 Stories, 0 feed), com a agenda vazia de 23 a 30/12."
       ]
     }
   ];
@@ -225,12 +223,16 @@
     }
   ];
   var NOME_SUG = {
+    meta: "da meta de dezembro",
+    caixa: "da conciliação de dezembro e do Omie",
+    kit: "do kit mínimo de 23–30/12",
+    preparo: "do modo de preparo da cliente NutriMaster",
+    frentes: "das frentes e do projeto Ariane & Raquel",
+    alertas: "dos alertas sinceros da equipe",
     teto: "do teto de produção e do funil de Natal",
-    caixa: "do caixa B2B e do Omie",
     ofensiva: "da ofensiva relâmpago de Natal",
     grade: "da grade única de produção",
     medicao: "da medição após liberar o site",
-    alertas: "dos alertas sinceros da equipe",
     site: "do site trancado",
     natal: "de Natal da loja",
     hubnexxo: "dos vencimentos da HubNexxo",
@@ -241,84 +243,84 @@
   };
   var SUGESTOES = [
     {
-      id: "teto",
-      selo: "Prioridade 1 · Urgente",
+      id: "meta",
+      selo: "Urgente",
       nivel: "vermelho",
-      eixos: ["Operação", "Vendas", "Digital"],
-      swot: "Ameaças",
-      impacto: "Alto",
-      esforco: "Baixo",
-      titulo: "1. Travar teto de produção e desviar o funil de Natal",
-      resumo: "Hoje (17–20/12): confirmar estoque antes de divulgar e levar a bio do @amo.gooki direto ao WhatsApp.",
-      dado: "Consenso de 17/12/2026 (Cláudia + Estrategista + Digi): não divulgar antes de confirmar o estoque físico e a capacidade real. Há itens críticos de operação e compra em aberto (papel manteiga, embalagens para pastel e bolo, caixa para salgado, stevia, extrato de panetone, forma de muffin 60 e gás). A loja está com o Chocotone 380g esgotado e 4 pedidos pendentes somando R$ 468,70. Enquanto gooki.com.br segue trancado pelo Force Login (0 visitas vindas do Instagram, com 5.690 views recentes no @amo.gooki), cada clique que vai para o site se perde. A Digi também apontou clientes perguntando preço no WhatsApp e esperando horas.",
-      acao: "Fazer hoje ou amanhã cedo uma checagem física rápida de insumos de Natal, embalagens e gás para definir o teto máximo de unidades produzíveis até 21/12 e decidir se repõe ou mantém pausado o Chocotone 380g na loja. Em paralelo, hoje: trocar o link da bio do @amo.gooki por WhatsApp direto (wa.me/5571999331838) com mensagem pronta de encomenda de Natal, ativar respostas rápidas salvas com cardápio e preços (meta de resposta em até 1 hora), retomar os 4 pedidos pendentes e, com aprovação da Ariane, liberar gooki.com.br (tirar o Force Login ou redirecionar para loja.gooki.com.br).",
-      passo: "Checagem física com a Cláudia e troca do link da bio para o WhatsApp hoje, antes de qualquer divulgação.",
-      especialista: "Cláudia · Estrategista · Digi",
-      medir: "Teto de produção até 21/12 definido, decisão sobre o Chocotone 380g registrada, bio apontando para o WhatsApp, respostas em até 1 hora e 4 pedidos pendentes retomados."
-    },
-    {
-      id: "caixa",
-      selo: "Prioridade 2 · Urgente",
-      nivel: "vermelho",
-      eixos: ["Finanças"],
-      swot: "Ameaças",
-      impacto: "Alto",
-      esforco: "Baixo",
-      titulo: "2. Destravar caixa B2B e limpar distorção no Omie",
-      resumo: "Sobra prevista de dezembro: apenas R$ 2.099,41. NF 265 cancelada ainda aparece em Contas a Receber.",
-      dado: "Consenso de 17/12/2026 (Lucra Gooki): a folga de caixa de dezembro é justa. O orçamento no Omie prevê R$ 33.900,59 de despesas (já incluindo R$ 8.000 de distribuição de lucros) para uma meta de R$ 36.000 (mínimo R$ 34.000), deixando sobra prevista de apenas R$ 2.099,41. A divergência fiscal de NCM/CFOP dos panetones e chocotones 120g (R$ 24,90 na cliente NutriMaster) gerou pendência nas NFs 256, 263, 264 e 265. A NF 265 cancelada (R$ 3.250,33) ainda aparece em aberto em Contas a Receber no Omie. Não dá para misturar faturado com dinheiro recebido.",
-      acao: "Alinhar com o contador a divergência de NCM/CFOP dos panetones e chocotones 120g (NFs 256, 263, 264 e 265), emitir a NF 267/1 Alphaville (R$ 3.304,19) assim que Sebrae/SEFAZ normalizar, definir o rascunho de R$ 99,60 e limpar no Omie a NF 265 cancelada (R$ 3.250,33) para não gerar falsa sensação de meta batida ou caixa disponível.",
-      passo: "Falar com o contador sobre NCM/CFOP e conferir no Omie a baixa da NF 265 cancelada.",
-      especialista: "Lucra Gooki",
-      medir: "Pendência de NCM/CFOP resolvida, NF 267/1 emitida, rascunho de R$ 99,60 definido e NF 265 cancelada fora de Contas a Receber no Omie."
-    },
-    {
-      id: "ofensiva",
-      selo: "Sugestão 3 · Alta",
-      nivel: "amarelo",
       eixos: ["Vendas"],
       swot: "Oportunidades",
       impacto: "Alto",
-      esforco: "Médio",
-      titulo: "3. Ofensiva relâmpago de Natal (18–21/12)",
-      resumo: "Só depois de confirmar o teto com a Cláudia: venda direta com margem cheia + reposição para clientes B2B.",
-      dado: "Consenso de 17/12/2026 (Estrategista + Lucra Gooki): a janela de encomendas de Natal fecha em 20–21/12. No levantamento do BN Hall (16/12/2026), 0 de 13 confeitarias artesanais de Salvador oferecem panetone 100% sem glúten, sem leite e sem açúcar refinado. A venda direta tem margem maior do que o atacado/B2B e ajuda a fechar a meta de R$ 36.000 sem comprimir o resultado. O Estrategista alertou: fazer campanha enquanto o Chocotone 380g está zerado e gooki.com.br dá Force Login queima demanda e frustra cliente.",
-      acao: "Só após confirmar o teto de produção com a Cláudia: capturar margem cheia na venda direta (@amo.gooki + WhatsApp), destacando o diferencial exclusivo de panetone 100% sem glúten, sem leite e sem açúcar refinado, e oferecer reforço de reposição de Natal para clientes B2B (incluindo a cliente NutriMaster). A execução deve depender o mínimo possível da Ariane, que está na reta final do estágio até 18/12.",
-      passo: "Aguardar o teto confirmado na Prioridade 1 e então preparar a comunicação de venda direta e a oferta de reposição B2B, com aprovação da Ariane.",
-      especialista: "Estrategista · Lucra Gooki",
-      medir: "Pedidos de Natal na venda direta e reposições B2B confirmadas entre 18 e 21/12, dentro do teto de produção."
+      esforco: "Baixo",
+      titulo: "1. Fechar os R$ 3.801,91 que faltam da meta de R$ 36.000",
+      resumo: "Responder os 3 clientes no WhatsApp, fechar encomendas de 23–24/12 e oferecer reposição pré-Réveillon.",
+      dado: "Consenso Semanal de 23/12/2026 (Estrategista, Lucra Gooki, Cláudia, Digi): o faturamento B2B chegou a R$ 32.198,09 em 16 NFs válidas até 22/12, 89,4% da meta de R$ 36.000. Faltam R$ 3.801,91. De 18 a 22/12 foram 6 NFs somando R$ 6.660,54 (cliente NutriMaster Pituba, Barra e Alphaville + Poke Boss Pituba e Paseo Itaigara). Há entregas previstas em 23–24/12 e 3 clientes no WhatsApp aguardando retorno/Pix.",
+      acao: "Responder os 3 clientes no WhatsApp, fechar e cobrar as encomendas de 23–24/12 e oferecer reposição pré-Réveillon para a cliente NutriMaster e o Poke Boss.",
+      passo: "Responder hoje os 3 clientes no WhatsApp e confirmar as encomendas de 23–24/12.",
+      especialista: "Estrategista · Lucra Gooki · Cláudia · Digi",
+      medir: "Os R$ 3.801,91 restantes da meta cobertos por pedidos confirmados, encomendas de 23–24/12 fechadas e reposições pré-Réveillon oferecidas."
     },
     {
-      id: "grade",
-      selo: "Sugestão 4 · Alta",
-      nivel: "amarelo",
-      eixos: ["Operação"],
+      id: "caixa",
+      selo: "Urgente",
+      nivel: "vermelho",
+      eixos: ["Finanças"],
       swot: "Fraquezas",
       impacto: "Alto",
-      esforco: "Médio",
-      titulo: "4. Grade única de produção por lote e janelas de entrega",
-      resumo: "Consolidar pedidos de todos os canais em fila única até 24/12.",
-      dado: "Consenso de 17/12/2026 (Cláudia): os pedidos estão espalhados em vários canais (WhatsApp, loja, Poke e NutriMaster) e há itens fora do padrão (\"Outro\" ou receita específica). Organizar a cozinha por lote de receita/forno e agrupar entregas de motoboy por janela/região (junto com rotas recorrentes como Poke e entregas da cliente NutriMaster) reduz atraso, troca de pedido e retrabalho no pico de 21–24/12.",
-      acao: "Consolidar todos os pedidos confirmados até 24/12 com data, janela de horário, retirada ou motoboy e variação de receita, usando essa lista como fila única da cozinha e da etiquetagem (BarTender).",
-      passo: "Montar a lista única de pedidos confirmados até 24/12 com data, janela e tipo de entrega.",
-      especialista: "Cláudia",
-      medir: "Fila única da cozinha em uso e entregas sem atraso de motoboy no pico de 21–24/12."
+      esforco: "Baixo",
+      titulo: "2. Fechar conciliação de dezembro e Contas a Receber no Omie",
+      resumo: "Saldo de R$ 1.171,83 em 22/12, mesmo com R$ 32.198,09 faturados.",
+      dado: "Consenso Semanal de 23/12/2026 (Lucra Gooki): no Banco Inter, de 01 a 22/12, as entradas foram R$ 25.786,22 e as saídas R$ 24.783,18, com saldo de R$ 1.171,83 em 22/12. Há pendências no Omie: diferença de R$ 762,27 de 30/11 e ajuste das NFs 264, 265 cancelada e 267. Não dá para misturar faturado com dinheiro recebido.",
+      acao: "Confirmar os itens do Banco Inter, checar a diferença de R$ 762,27 de 30/11 e ajustar as NFs 264, 265 e 267 no Omie antes de janeiro.",
+      passo: "Conferir hoje o extrato do Banco Inter e as pendências das NFs 264, 265 e 267 no Omie.",
+      especialista: "Lucra Gooki",
+      medir: "Conciliação de dezembro fechada, diferença de R$ 762,27 de 30/11 conferida e NFs 264, 265 e 267 ajustadas no Omie."
     },
     {
-      id: "medicao",
-      selo: "Sugestão 5 · Média",
-      nivel: "verde",
+      id: "kit",
+      selo: "Prioridade",
+      nivel: "amarelo",
       eixos: ["Digital"],
       swot: "Fraquezas",
+      impacto: "Alto",
+      esforco: "Baixo",
+      titulo: "3. Evitar apagão de 23–30/12 no @amo.gooki com kit mínimo",
+      resumo: "2–3 conteúdos leves de Natal e Réveillon, com CTA para WhatsApp e registro das entregas.",
+      dado: "Consenso Semanal de 23/12/2026 (Digi, Estrategista): no @amo.gooki, de 16 a 22/12, foram 4.141 seguidores (+8), 4.385 views, 2.020 de alcance diário somado e 8 conteúdos (2 Reels, 6 Stories, 0 feed). No @arianefaleiro: 573 seguidores (+5), 3.680 views, 753 de alcance diário somado e 0 conteúdos. As duas marcas estão com 0 posts agendados de 23 a 30/12. O Estadão Paladar (20/12) valorizou massa úmida e acabamento na degustação às cegas de panetones inclusivos (R$ 49,90 a R$ 280).",
+      acao: "Preparar 2–3 conteúdos leves (Natal/agradecimento + Réveillon com CTA para WhatsApp) destacando massa úmida e acabamento sem glúten, sem leite e sem açúcar refinado, e registrar fotos e vídeos curtos das entregas de Natal.",
+      passo: "Montar o kit mínimo de 2–3 conteúdos e separar o registro das entregas de Natal.",
+      especialista: "Digi · Estrategista",
+      medir: "2–3 conteúdos leves publicados ou agendados de 23 a 30/12 no @amo.gooki, com CTA para WhatsApp e registro das entregas de Natal."
+    },
+    {
+      id: "preparo",
+      selo: "Prioridade",
+      nivel: "amarelo",
+      eixos: ["Operação"],
+      swot: "Ameaças",
+      impacto: "Alto",
+      esforco: "Baixo",
+      titulo: "4. Concluir modo de preparo da cliente NutriMaster e destravar operação",
+      resumo: "Encerrar o card vencido em 21/12 e adotar em janeiro o checklist de 4 campos.",
+      dado: "Consenso Semanal de 23/12/2026 (Cláudia, Estrategista): no Trello há 9 cards em \"Esta semana\", e o card \"Atualizar modo de preparo dos produtos da Nutrimaster\" venceu em 21/12. Há gargalo no fluxo WhatsApp → Painel de Pedidos e 3 clientes no WhatsApp aguardando retorno/Pix. Entregas previstas em 23–24/12.",
+      acao: "Encerrar o card vencido em 21/12 para a cliente NutriMaster e adotar em janeiro um checklist único de 4 campos (itens, entrega, pagamento, painel) no fluxo WhatsApp → Painel de Pedidos.",
+      passo: "Concluir o modo de preparo da cliente NutriMaster e anotar o checklist de 4 campos para janeiro.",
+      especialista: "Cláudia · Estrategista",
+      medir: "Card do modo de preparo da cliente NutriMaster concluído e checklist de 4 campos definido para janeiro."
+    },
+    {
+      id: "frentes",
+      selo: "Oportuno",
+      nivel: "verde",
+      eixos: ["Operação"],
+      swot: "Fraquezas",
       impacto: "Médio",
-      esforco: "Médio",
-      titulo: "5. Medição completa após liberar gooki.com.br",
-      resumo: "UTM em todos os links, GA4 e Pixel da Meta com evento de compra.",
-      dado: "Consenso de 17/12/2026 (Digi): o alcance está crescendo, mas o caminho até a venda está quebrado e as 5.690 views recentes do @amo.gooki não viram venda que dê para medir. Liberar o site depende de aprovação da Ariane.",
-      acao: "Depois da aprovação da Ariane para liberar gooki.com.br: colocar UTM em todos os links (bio, stories, WhatsApp e campanhas) e instalar o GA4 e o Pixel da Meta com o evento de compra.",
-      passo: "Após a liberação do site, marcar os links com UTM e instalar GA4 e Pixel da Meta.",
-      especialista: "Digi",
-      medir: "Vendas por origem (bio, stories, WhatsApp e campanhas) visíveis no GA4 e no Pixel da Meta."
+      esforco: "Baixo",
+      titulo: "5. Simplificar frentes agora e retomar Ariane & Raquel em janeiro",
+      resumo: "Não abrir frente nova na última semana do ano; pente-fino de 15 min na virada.",
+      dado: "Consenso Semanal de 23/12/2026 (Estrategista, Cláudia): Projetos Ariane & Raquel e Sistema Gooki estão sem movimento desde 16/12. Há 9 cards em \"Esta semana\" no Trello. A saturação de frentes compete com as entregas de 23–24/12 e com o caixa apertado.",
+      acao: "Não abrir frente nova na última semana do ano; fazer pente-fino de 15 min nos cards sem prazo do Trello na virada e priorizar em janeiro o projeto Ariane & Raquel, que libera o tempo da Ariane.",
+      passo: "Segurar frentes novas até a virada e marcar o pente-fino de 15 min no Trello.",
+      especialista: "Estrategista · Cláudia",
+      medir: "Nenhuma frente nova aberta até a virada, pente-fino de 15 min feito e projeto Ariane & Raquel priorizado em janeiro."
     },
     {
       id: "alertas",
@@ -329,10 +331,10 @@
       impacto: "Alto",
       esforco: "—",
       alerta: true,
-      titulo: "Alertas sinceros da equipe (17/12)",
-      resumo: "4 avisos: não divulgar antes de consertar, caixa justo, WhatsApp lento e pico de 21–24/12.",
-      dado: "1. Não divulgar antes de consertar estoque e site (Estrategista): campanha com o Chocotone 380g zerado e gooki.com.br em Force Login queima demanda e frustra cliente. 2. Folga de caixa de apenas R$ 2.099,41 e NF 265 cancelada (R$ 3.250,33) ainda em Contas a Receber no Omie (Lucra Gooki). 3. Respostas demoradas no WhatsApp estão perdendo venda: clientes perguntando preço e esperando horas (Digi). 4. Risco de travar no pico de 21–24/12 por falta de embalagem, insumo-chave ou gás (Cláudia), somado ao gargalo de tempo da Ariane na reta final do estágio até 18/12 (Estrategista).",
-      acao: "Resolver primeiro as Prioridades 1 e 2 antes de ampliar a divulgação de Natal.",
+      titulo: "Alertas sinceros da equipe (23/12)",
+      resumo: "4 avisos: meta a R$ 3.801,91, caixa em R$ 1.171,83, agenda vazia e card da cliente NutriMaster vencido.",
+      dado: "1. Faltam R$ 3.801,91 da meta de R$ 36.000, com 3 clientes no WhatsApp aguardando retorno/Pix e entregas previstas em 23–24/12 (Estrategista, Lucra Gooki, Cláudia, Digi). 2. Saldo de R$ 1.171,83 em 22/12 mesmo com R$ 32.198,09 faturados; conciliação e Omie ainda pendentes, inclusive a diferença de R$ 762,27 de 30/11 (Lucra Gooki). 3. 0 posts agendados de 23 a 30/12 no @amo.gooki e no @arianefaleiro (Digi). 4. Card do modo de preparo da cliente NutriMaster vencido em 21/12, com Projetos Ariane & Raquel e Sistema Gooki parados desde 16/12 (Cláudia). Mercado: Estadão Paladar (20/12) valorizou massa úmida e acabamento; em Salvador, Mairoca e a vitrine de Natal seguem ativos; 0 sinais em sinais.gooki.com.br.",
+      acao: "Resolver primeiro os dois itens Urgentes: fechar a meta restante e a conciliação de dezembro antes de janeiro.",
       passo: "Rever estes alertas no consenso semanal da equipe, às quartas-feiras.",
       especialista: "Estrategista · Lucra Gooki · Digi · Cláudia",
       medir: "Alertas resolvidos ou reavaliados na próxima rodada de consenso."
@@ -790,7 +792,7 @@
   function htmlPopupSwot(q) {
     if (!q) return '<p class="aviso-bloco">Leitura SWOT não encontrada.</p>';
     var h = '<p class="lead">SWOT · ' + esc(q.nome) + ' · ' + esc(q.dono) + '</p>';
-    h += '<p class="nota">' + esc(RADAR_ATUALIZADO) + '</p>';
+    h += '<p class="nota">' + esc(CONSENSO_ATUALIZADO) + '</p>';
     h += '<ul class="swot-lista">';
     (q.pontos || []).forEach(function (p) { h += '<li>' + esc(p) + '</li>'; });
     h += '</ul>';
@@ -801,7 +803,7 @@
     var vis = filtrarSugestoes(lista, { status: ctx.status, eixo: ctx.eixo, swot: ctx.swot });
     var pulsa = pulsosSugestao(vis), h = "", i, s;
     h += '<section><h2>Sugestões estratégicas</h2>';
-    h += '<p class="radar-tag">' + esc(RADAR_ATUALIZADO) + ' · 1ª Rodada de Consenso da Equipe Gooki (17/12/2026)</p>';
+    h += '<p class="radar-tag">' + esc(CONSENSO_ATUALIZADO) + '</p>';
     h += '<p class="nota">Toque na SWOT ou num card para abrir os dados completos. A decisão fica neste celular.</p>';
     h += htmlSwotResumo();
     h += htmlSemaforo(semaforo(lista), ctx.eixo);
@@ -1374,7 +1376,7 @@
 
   root.GookiComandoRegras = {
     STORE_KEY: STORE_KEY, META: META, MARCAS: MARCAS, RECEITAS: RECEITAS, CONTAS_BASE: CONTAS_BASE,
-    ESPECIALISTAS: ESPECIALISTAS, SUGESTOES: SUGESTOES, SWOT_EQUIPE: SWOT_EQUIPE, FAIXAS_MERCADO: FAIXAS_MERCADO, RADAR_ATUALIZADO: RADAR_ATUALIZADO, acharSwot: acharSwot, htmlPopupSwot: htmlPopupSwot,
+    ESPECIALISTAS: ESPECIALISTAS, SUGESTOES: SUGESTOES, SWOT_EQUIPE: SWOT_EQUIPE, FAIXAS_MERCADO: FAIXAS_MERCADO, RADAR_ATUALIZADO: RADAR_ATUALIZADO, CONSENSO_ATUALIZADO: CONSENSO_ATUALIZADO, acharSwot: acharSwot, htmlPopupSwot: htmlPopupSwot,
     vazio: vazio, lerStore: lerStore, salvarStore: salvarStore, normalizar: normalizar,
     moeda: moeda, parseValor: parseValor, marcaPermitida: marcaPermitida, filtrarMarcas: filtrarMarcas, marcasOficiais: marcasOficiais,
     textoOperacao: textoOperacao, montarSugestoes: montarSugestoes, acharSugestao: acharSugestao, filtrarSugestoes: filtrarSugestoes,
