@@ -37,6 +37,23 @@
     "obs": ""
   },
   {
+    "numero": 274,
+    "serie": "1",
+    "data": "23/12/2026",
+    "dataIso": "2026-12-23",
+    "mes": "2026-12",
+    "cliente": "Nutrimaster Pituba",
+    "grupo": "Nutrimaster",
+    "cnpj": "13.784.362/0001-62",
+    "valor": 174.3,
+    "itens": 2,
+    "status": "gerada",
+    "chave": "29261248080107000113550010000002741300002445",
+    "pdfId": "1rvUrD8N--M2c2-yzeVU396ZD4ovzCzby",
+    "xmlId": "181hWGPGLJ6J1RIfdcmYGLhaYIHGmsNjT",
+    "obs": ""
+  },
+  {
     "numero": 273,
     "serie": "1",
     "data": "22/12/2026",
@@ -47,11 +64,11 @@
     "cnpj": "13.784.362/0001-62",
     "valor": 174.3,
     "itens": 2,
-    "status": "gerada",
+    "status": "cancelada",
     "chave": "29261248080107000113550010000002731300002430",
     "pdfId": "1zgE6rjN5aiVvCVDBFF0l7IM-E_7kaa7y",
     "xmlId": "1DTwb2YtGzyxxfO6utEPvID7bNunJ7wXl",
-    "obs": ""
+    "obs": "Cancelada e substituída pela NF 274 em 23/12/2026."
   },
   {
     "numero": 272,

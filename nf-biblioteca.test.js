@@ -35,8 +35,11 @@ var nf265 = B.achar(265);
 assert.ok(nf265 && nf265.status === "cancelada", "NF 265 deve constar como cancelada");
 var res = B.resumo(B.NOTAS);
 assert.strictEqual(res.total, B.NOTAS.length);
-assert.strictEqual(res.canceladas, 1);
-assert.strictEqual(res.ativas, B.NOTAS.length - 1);
+// NF 273 também cancelada (substituída pela NF 274 em 23/12/2026)
+var nf273 = B.achar(273);
+assert.ok(nf273 && nf273.status === "cancelada", "NF 273 deve constar como cancelada");
+assert.strictEqual(res.canceladas, 2);
+assert.strictEqual(res.ativas, B.NOTAS.length - 2);
 
 // Filtros e busca
 assert.ok(B.buscar(B.NOTAS, "267", "todas").length === 1);
