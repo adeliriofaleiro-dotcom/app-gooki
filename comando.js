@@ -14,8 +14,8 @@
     "9014755": { id: "9014755", chave: "arianefaleiro", nome: "@arianefaleiro", arroba: "arianefaleiro", redes: ["Instagram", "TikTok"] }
   };
   var ORDEM_MARCAS = ["9014316", "9014755"];
-  var LEITURA = "23/12/2026";
-  var AGENDA_ATE = "30/12/2026";
+  var LEITURA = "24/12/2026";
+  var AGENDA_ATE = "24/01/2027";
   var HORARIOS_GOOKI = ["Ter 18h", "Dom 19h", "Ter 20h", "Sáb 19h", "Seg 20h"];
   var HORARIOS_ARIANE = ["Sex 10h", "Qua 10h", "Qui 10h"];
   var ESPECIALISTAS = ["Estrategista", "Cláudia", "Lucra Gooki", "Digi", "Tom Designer", "Renato Vale", "Renato Cozinha"];
@@ -38,7 +38,7 @@
     { id: "entregas", nome: "Entregas" },
     { id: "historico", nome: "Histórico" }
   ];
-  var RADAR_ATUALIZADO = "Atualizado em 23/12/2026 · Radar diário ativo";
+  var RADAR_ATUALIZADO = "Atualizado em 24/12/2026 · Radar diário ativo";
   var SWOT_EQUIPE = [
     {
       id: "forcas", nome: "Forças", nivel: "verde", dono: "Estrategista · Renato Cozinha",
@@ -46,17 +46,17 @@
       pontos: [
         "Produção própria em Stella Maris 100% sem glúten, sem leite (laudo ≤0,1 g/100 g de lactose) e sem açúcar refinado.",
         "Distribuição B2B já validada com a cliente NutriMaster (Pituba, Barra e Alphaville) + linha diária de pães multigrãos, pizzas e brownies.",
-        "Crescimento orgânico real no @amo.gooki (Metricool 9014316): 4.141 seguidores em 22/12/2026 (+8 desde 16/12, quando tinha 4.133; pico de +5 em 19/12).",
+        "Crescimento orgânico real no @amo.gooki (Metricool 9014316): 4.144 seguidores em 23/12/2026 (+3 no dia; +11 em 7 dias, de 4.133 em 17/12).",
         "Autoridade clínica da Ariane como nutricionista para educar e diferenciar a marca."
       ]
     },
     {
       id: "fraquezas", nome: "Fraquezas", nivel: "vermelho", dono: "Digi · Cláudia",
-      resumo: "3 dias sem publicação no @amo.gooki e 0 posts agendados para 23–30/12.",
+      resumo: "Agenda Metricool zerada de 24/12 a 24/01 e Reel de 23/12 sem comentários.",
       pontos: [
         "gooki.com.br trancado pelo plugin Force Login: 0 visitas em 30 dias, 20 em todo 2026 e 0 cliques vindos do Instagram.",
         "loja.gooki.com.br sem panetone nem chocotone em estoque (3 rascunhos, Chocotone 380g esgotado e 4 pedidos pendentes somando R$ 468,70).",
-        "3 dias seguidos sem publicação no @amo.gooki (20–22/12) e 0 posts agendados para 23–30/12, na semana de pico do Natal.",
+        "Agenda Metricool do @amo.gooki e da @arianefaleiro zerada de 24/12 a 24/01. O Reel de 23/12 teve 0 comentários, sem CTA de pergunta.",
         "4 projetos internos ainda em migração no Trello (Painel de Pedidos, WooCommerce, Entregas e substituição do Omie).",
         "Consenso de 17/12/2026 (Digi): respostas demoradas no WhatsApp, com clientes perguntando preço e esperando horas, enquanto o link da bio não leva direto a uma venda.",
         "Consenso de 17/12/2026 (Cláudia): pedidos espalhados em vários canais (WhatsApp, loja, Poke e NutriMaster) e sem fila única de produção por lote."
@@ -68,20 +68,20 @@
       pontos: [
         "Guia do BN Hall / Bahia Notícias (16/12/2026): 13 estabelecimentos de Salvador para encomendas de última hora; nenhum é 100% sem glúten, sem leite e sem açúcar refinado. Oportunidade de assessoria/PR local para Réveillon e Páscoa 2027.",
         "Estadão Paladar (20/12/2026) avaliou 5 marcas de panetones para restrições alimentares, com estreia da Trattoria Avidità (Duplo Chocolate sem glúten a R$ 99 / 650g) e entrada inédita de grandes marcas.",
-        "Reels recentes do @amo.gooki ainda engajam: 18/12 com 654 views e 16,1% de engajamento; 16/12 com 479 views e 17,1%. Converter esse alcance em venda direta e pronta-entrega.",
+        "A quebra do jejum em 23/12 às 20h30 devolveu alcance: 427 views (+518,8% vs 22/12), 187 de alcance (+434,3%) e 18 contas engajadas (6x). O Reel de 18/12, com lista, teve 14 comentários.",
         "Tortarelli, na pauta de Salvador, publicou panetones de R$ 38 a R$ 159,90 em 250g–500g.",
         "Lista de 18 potenciais parceiros B2B pronta no Trello (com Raquel) + portfólio definitivo e tabela regressiva já atualizados."
       ]
     },
     {
       id: "ameacas", nome: "Ameaças", nivel: "amarelo", dono: "Estrategista · Renato Vale",
-      resumo: "Queda de 95,6% nas views diárias, meta com R$ 3.801,91 em aberto e pico até 24/12.",
+      resumo: "Agenda zerada até 24/01, Reel sem CTA e 7 dias (25–31/12) para fechar a meta de R$ 36.000.",
       pontos: [
         "Mairoca inaugurou loja física no Corredor da Vitória (mar/2025), opera delivery na Pituba e lançou menu de Natal com 23 itens sem contaminação cruzada.",
         "Caco & Tal já ocupa vitrines B2B de shoppings em Salvador (Tea Shop no Salvador Shopping e Mundo Verde no Shopping Barra).",
-        "Visualizações diárias do @amo.gooki caíram 95,6% (de 1.416 em 19/12 para 62 em 22/12; alcance de 689 para 33) após 3 dias sem publicação.",
+        "Sem novos posts agendados, o alcance pode voltar ao piso de 22/12 (69 views, 35 de alcance, 3 contas engajadas) depois da recuperação de 23/12.",
         "Vencimentos fiscais imediatos na HubNexxo em 18/12/2026 (INSS/IRRF da matriz e 13º INSS).",
-        "Faturamento B2B até 22/12/2026: R$ 32.198,09 em 16 NFs válidas (89,4% da meta de R$ 36.000). Faltam R$ 3.801,91. Cliente Nutrimaster: 12 NFs / R$ 31.250,09. Poke Boss: 4 NFs / R$ 948,00.",
+        "Faturamento B2B na Biblioteca de NFs até 23/12/2026: R$ 35.429,98 em 17 NFs válidas (98,4% da meta de R$ 36.000). Faltam R$ 570,02. Cliente Nutrimaster: 13 NFs / R$ 34.481,98. Poke Boss: 4 NFs / R$ 948,00.",
         "Consenso de 17/12/2026 (Cláudia + Estrategista): risco de travar no pico de 21–24/12 por falta de embalagem, insumo-chave ou gás, e gargalo de tempo da Ariane até o fim do estágio em 18/12."
       ]
     }
@@ -127,16 +127,16 @@
     },
     {
       id: "merc-natal-ssa", exemplo: false, prioridade: true, onde: "Salvador/BA",
-      coleta: "23/12/2026",
+      coleta: "24/12/2026",
       titulo: "Lacuna em pautas de Natal 2026 em Salvador",
-      resumo: "BN Hall (16/12/2026) listou 13 casas para encomenda de última hora — nenhuma 100% sem glúten, sem leite e sem açúcar refinado.",
+      resumo: "Véspera de Natal (24/12): sem novos lançamentos nem mudança de preço de concorrentes diretos. A lacuna do BN Hall (16/12) segue aberta.",
       posicionamento: "Guia do BN Hall / Bahia Notícias (16/12/2026) com 13 estabelecimentos de Salvador para encomendas de última hora de panetones artesanais.",
       mix: "Panetones artesanais de última hora, com exemplos citados: Tortarelli, Craquelatto, Le Lapin na Pituba e Nanica.",
       precos: "Tortarelli R$ 38–159,90 em 250g–500g.",
       canais: "Pauta editorial local de Natal 2026. Nenhum dos 13 estabelecimentos listados é 100% sem glúten, sem leite e sem açúcar refinado.",
       forcas: "A pauta já ocupou a imprensa local no pico do Natal, com lista prática de encomenda.",
       lacuna: "Nenhum dos 13 estabelecimentos é 100% sem glúten, sem leite e sem açúcar refinado — oportunidade clara de assessoria/PR local para datas sazonais (Réveillon e Páscoa 2027).",
-      nota: "Em 16/12/2026 o BN Hall / Bahia Notícias listou 13 estabelecimentos de Salvador para encomendas de última hora de panetones artesanais (ex.: Tortarelli R$ 38–159,90 em 250g–500g; Craquelatto; Le Lapin na Pituba; Nanica). Nenhum deles é 100% sem glúten, sem leite e sem açúcar refinado.",
+      nota: "Leitura de 24/12/2026: sem novos lançamentos ou mudanças de preço de concorrentes diretos em Salvador/BA nesta véspera de Natal. Em 16/12/2026 o BN Hall / Bahia Notícias listou 13 estabelecimentos de Salvador para encomendas de última hora de panetones artesanais (ex.: Tortarelli R$ 38–159,90 em 250g–500g; Craquelatto; Le Lapin na Pituba; Nanica). Nenhum deles é 100% sem glúten, sem leite e sem açúcar refinado.",
       fontes: [
         { nome: "Bahia Notícias / BN Hall — Panetones Natal 2026 Salvador (16/12/2026)", url: "https://www.bahianoticias.com.br/bnhall/noticia/11548-deixou-para-a-ultima-hora-confira-locais-para-encomendar-panetones-para-o-natal-em-salvador" }
       ]
@@ -175,7 +175,7 @@
     },
     {
       id: "merc-panetone-br", exemplo: false, prioridade: true, onde: "Nacional",
-      coleta: "23/12/2026",
+      coleta: "24/12/2026",
       titulo: "Expansão de panetones inclusivos no Natal 2026",
       resumo: "Estadão Paladar (20/12) avaliou 5 marcas, com estreia da Avidità; Donas do Fuê no Correio Braziliense (19/12).",
       posicionamento: "No Natal 2026, a imprensa nacional passou a tratar panetone inclusivo como pauta de ceia: degustação às cegas do Estadão Paladar (20/12/2026) e destaque da Donas do Fuê no Correio Braziliense (19/12/2026).",
@@ -225,9 +225,9 @@
     }
   ];
   var NOME_SUG = {
-    teto: "de quebrar o jejum de publicação no @amo.gooki",
-    caixa: "do faturamento B2B e da meta de dezembro",
-    ofensiva: "da venda direta de Réveillon e férias",
+    teto: "de agendar Réveillon e Casa de Praia no Metricool",
+    caixa: "do fechamento da meta de dezembro",
+    ofensiva: "dos combos de casa de praia e Réveillon",
     grade: "da grade única de produção",
     medicao: "da medição do alcance após o jejum de posts",
     alertas: "dos alertas sinceros da equipe",
@@ -248,29 +248,29 @@
       swot: "Ameaças",
       impacto: "Alto",
       esforco: "Baixo",
-      titulo: "1. Quebrar o jejum de 3 dias no @amo.gooki hoje",
-      resumo: "Hoje (23/12, 18h–20h): publicar no @amo.gooki e agendar o mínimo de Réveillon/férias (24–30/12) no Metricool.",
-      dado: "Leitura de 23/12/2026 (Metricool 9014316, 12/12 a 22/12): o @amo.gooki ficou 3 dias seguidos sem publicação (20–22/12) na semana de pico do Natal e tem 0 posts agendados para 23–30/12. Visualizações diárias caíram 95,6% (de 1.416 em 19/12 para 62 em 22/12; alcance de 689 para 33). Evolução semanal: 12–16/12 (5 dias) = 5.690 visualizações / 2.600 alcance vs. 17–22/12 (6 dias) = 3.315 visualizações / 1.437 alcance (-41,7% em views). Últimos 7 dias (16–22/12): 4.385 views, 2.020 alcance, 2 Reels, 6 Stories, 114 interações. Seguidores Instagram: 4.141 em 22/12/2026 (+8 desde 16/12). Melhores horários: Ter 18h, Dom 19h, Ter 20h, Sáb 19h, Seg 20h (faixa 18h–20h). TikTok @amo.gooki: 3 seguidores, 0 vídeos publicados no período.",
-      acao: "Publicar hoje (23/12) na faixa 18h–20h no @amo.gooki para quebrar o jejum de 3 dias. Em seguida, agendar no Metricool o conteúdo mínimo de Réveillon/férias (24–30/12) para recuperar alcance. Os Reels de 18/12 (654 views, 397 alcance, 64 interações, engajamento 16,1%) e 16/12 (479 views, 293 alcance, 50 interações, engajamento 17,1%) mostram que o formato ainda responde quando há publicação.",
-      passo: "Publicar hoje entre 18h e 20h e deixar a grade 24–30/12 agendada no Metricool.",
+      titulo: "1. Agendar Réveillon e Casa de Praia (26–30/12) às 20h",
+      resumo: "A quebra do jejum em 23/12 às 20h30 devolveu views, mas o Reel teve 0 comentários e a agenda Metricool segue zerada até 24/01.",
+      dado: "Leitura de 24/12/2026 (Metricool 9014316): em 23/12 o @amo.gooki publicou 1 Reel às 20h30 (“Fim de ano combina com casa cheia, dias de praia, encontros especiais...”) + 2 Stories, e já tem 1 Story em 24/12. No dia 23/12: 4.144 seguidores (+3 no dia; +11 em 7 dias), 427 views (+518,8% vs 22/12), 187 de alcance (+434,3%) e 18 contas engajadas (6x). O Reel de 23/12 teve 138 views, 85 de alcance, 14 curtidas, 1 salvamento, 0 comentários, 15 interações e 17,65% de engajamento. O Reel de 18/12 (lista de 5 opções para mala de férias) teve 662 views, 403 de alcance, 48 curtidas, 14 comentários, 2 salvamentos, 64 interações e 15,88%. Agenda Metricool de 24/12 a 24/01: 0 posts agendados. TikTok: 3 seguidores, 0 vídeos.",
+      acao: "Agendar imediatamente no Metricool a sequência de Réveillon e Casa de Praia (26–30/12) às 20h, com CTA explícito para comentários e WhatsApp. O Reel de 23/12 não pediu pergunta; a lista de 18/12, com 14 comentários, mostra que o CTA muda a conversa.",
+      passo: "Deixar a grade 26–30/12 agendada hoje, às 20h, com pergunta ou chamada para o WhatsApp em cada peça.",
       especialista: "Digi · Estrategista",
-      medir: "Publicação de 23/12 no ar, grade mínima 24–30/12 agendada no Metricool e recuperação de visualizações/alcance nos dias seguintes."
+      medir: "Sequência 26–30/12 agendada no Metricool, com CTA de comentário/WhatsApp, e comentários acima de zero nos próximos Reels."
     },
     {
       id: "caixa",
-      selo: "Prioridade 2 · Urgente",
+      selo: "Prioridade 2 · Meta",
       nivel: "vermelho",
       eixos: ["Finanças"],
       swot: "Ameaças",
       impacto: "Alto",
       esforco: "Baixo",
-      titulo: "2. Fechar os R$ 3.801,91 finais da meta de dezembro",
-      resumo: "B2B até 22/12: R$ 32.198,09 em 16 NFs válidas (89,4% da meta de R$ 36.000). Faltam R$ 3.801,91.",
-      dado: "Faturamento B2B já registrado na Biblioteca de NFs em dez/2026 (até 22/12): R$ 32.198,09 em 16 NFs válidas (89,4% da meta de R$ 36.000 — faltam R$ 3.801,91). Cliente Nutrimaster: 12 NFs / R$ 31.250,09. Poke Boss: 4 NFs / R$ 948,00. A meta do mês continua R$ 36.000. Não misturar faturado com dinheiro recebido.",
-      acao: "Usar a retomada das redes e a venda direta/pronta-entrega para capturar os R$ 3.801,91 finais da meta, sem perder o ritmo B2B já validado com a cliente Nutrimaster e com o Poke Boss.",
-      passo: "Conferir a Biblioteca de NFs até 22/12 e definir a oferta de pronta-entrega para fechar os R$ 3.801,91.",
+      titulo: "2. Fechar a meta de R$ 36.000 entre 25/12 e 31/12",
+      resumo: "Aproveitar os 7 dias entre 25/12 e 31/12 com combos práticos para casa de praia, viagens e mesa de Réveillon.",
+      dado: "Leitura de 24/12/2026: a meta de dezembro continua R$ 36.000. Na Biblioteca de NFs até 23/12/2026 há R$ 35.429,98 em 17 NFs válidas (98,4% da meta; faltam R$ 570,02). Cliente Nutrimaster: 13 NFs / R$ 34.481,98. Poke Boss: 4 NFs / R$ 948,00. A NF 273 foi cancelada e substituída pela NF 274. Não misturar faturado com dinheiro recebido.",
+      acao: "Nos 7 dias entre 25/12 e 31/12, oferecer combos práticos para casa de praia, viagens e mesa de Réveillon, sem glúten, sem leite e sem açúcar refinado, para fechar a meta de R$ 36.000. Manter a cliente Nutrimaster e o Poke Boss no radar B2B.",
+      passo: "Montar a oferta de combos de 25–31/12 e conferir a Biblioteca de NFs até 23/12.",
       especialista: "Lucra Gooki",
-      medir: "Faturamento de dezembro chega a R$ 36.000, com os R$ 3.801,91 restantes registrados em NF válida."
+      medir: "Pedidos de combo entre 25/12 e 31/12 e faturamento de dezembro chegando a R$ 36.000."
     },
     {
       id: "ofensiva",
@@ -280,13 +280,13 @@
       swot: "Oportunidades",
       impacto: "Alto",
       esforco: "Médio",
-      titulo: "3. Venda direta e pronta-entrega de Réveillon e férias",
-      resumo: "Depois de voltar a publicar: capturar os R$ 3.801,91 finais com venda direta, destacando o panetone 100% sem glúten, sem leite e sem açúcar refinado.",
-      dado: "Leitura de 23/12/2026: faltam R$ 3.801,91 para a meta de R$ 36.000. No BN Hall / Bahia Notícias (16/12/2026), 0 de 13 estabelecimentos de Salvador para encomenda de panetones artesanais são 100% sem glúten, sem leite e sem açúcar refinado. No Brasil, o Estadão Paladar (20/12/2026) e o Correio Braziliense (19/12/2026) mostram expansão de panetones inclusivos neste Natal. A @arianefaleiro (Metricool 9014755) cresceu mesmo sem post: 17–22/12 = 3.083 views / 694 alcance (+44,7% views e +106,5% alcance), com 0 posts/reels publicados e 0 agendados para 23–30/12.",
-      acao: "Com a publicação de hoje no ar, oferecer venda direta e pronta-entrega de Réveillon/férias no @amo.gooki, destacando panetone 100% sem glúten, sem leite e sem açúcar refinado. Manter a cliente NutriMaster e o Poke Boss no radar de reposição B2B. Agendar também o mínimo na @arianefaleiro (melhores horários: Sex 10h, Qua 10h, Qui 10h, faixa 10h–12h).",
-      passo: "Depois da publicação de 23/12, montar a oferta de pronta-entrega e a grade mínima 24–30/12 nas duas marcas do Metricool.",
+      titulo: "3. Combos de casa de praia, viagem e mesa de Réveillon",
+      resumo: "Oferta de 25–31/12 com combos práticos sem glúten, sem leite e sem açúcar refinado, alinhada à sequência de conteúdo.",
+      dado: "Leitura de 24/12/2026: sem novos lançamentos ou mudanças de preço de concorrentes diretos em Salvador/BA nesta véspera de Natal. No BN Hall / Bahia Notícias (16/12/2026), 0 de 13 estabelecimentos de Salvador são 100% sem glúten, sem leite e sem açúcar refinado. A @arianefaleiro (Metricool 9014755) segue com 573 seguidores (+5 em 7 dias) e, sem novos posts/reels, passou de 377 para 488 views (+29,4%), alcance de 95 para 138 (+45,3%) e contas engajadas de 12 para 23 (+91,7%) entre 22/12 e 23/12. Agenda dela também zerada de 24/12 a 24/01.",
+      acao: "Casar a sequência de Réveillon e Casa de Praia com a oferta de combos práticos para casa de praia, viagens e mesa de Réveillon, destacando itens 100% sem glúten, sem leite e sem açúcar refinado. Manter a cliente NutriMaster no radar de reposição B2B. Agendar também o mínimo na @arianefaleiro.",
+      passo: "Alinhar a oferta de combos com a grade 26–30/12 nas duas marcas do Metricool.",
       especialista: "Estrategista · Lucra Gooki",
-      medir: "Pedidos de venda direta/pronta-entrega entre 23 e 30/12 e avanço sobre os R$ 3.801,91 restantes da meta."
+      medir: "Pedidos de combo entre 25/12 e 31/12 e grade mínima agendada nas duas marcas."
     },
     {
       id: "grade",
@@ -297,8 +297,8 @@
       impacto: "Alto",
       esforco: "Médio",
       titulo: "4. Grade única de produção por lote e janelas de entrega",
-      resumo: "Consolidar pedidos de todos os canais em fila única no restante do pico (23–24/12).",
-      dado: "Leitura de 23/12/2026: o pico de 21–24/12 ainda está em curso. Os pedidos seguem espalhados em vários canais (WhatsApp, loja, Poke e a cliente NutriMaster). Organizar a cozinha por lote de receita/forno e agrupar entregas de motoboy por janela/região (junto com rotas recorrentes como Poke e entregas da cliente NutriMaster) reduz atraso, troca de pedido e retrabalho nestes dois dias finais do pico.",
+      resumo: "Consolidar pedidos de todos os canais em fila única na véspera de Natal (24/12).",
+      dado: "Leitura de 24/12/2026: a véspera de Natal ainda pede fila única. Os pedidos seguem espalhados em vários canais (WhatsApp, loja, Poke e a cliente NutriMaster). Organizar a cozinha por lote de receita/forno e agrupar entregas de motoboy por janela/região (junto com rotas recorrentes como Poke e entregas da cliente NutriMaster) reduz atraso, troca de pedido e retrabalho neste dia.",
       acao: "Consolidar todos os pedidos confirmados até 24/12 com data, janela de horário, retirada ou motoboy e variação de receita, usando essa lista como fila única da cozinha e da etiquetagem (BarTender).",
       passo: "Montar a lista única de pedidos confirmados até 24/12 com data, janela e tipo de entrega.",
       especialista: "Cláudia",
@@ -314,7 +314,7 @@
       esforco: "Médio",
       titulo: "5. Medição completa após liberar gooki.com.br",
       resumo: "UTM em todos os links, GA4 e Pixel da Meta com evento de compra.",
-      dado: "Leitura de 23/12/2026 (Digi): nos últimos 7 dias (16–22/12) o @amo.gooki teve 4.385 views e 2.020 de alcance, mas as visualizações diárias caíram 95,6% depois de 3 dias sem publicação. Sem UTM, GA4 e Pixel, esse alcance não vira venda mensurável. Liberar o site depende de aprovação da Ariane.",
+      dado: "Leitura de 24/12/2026 (Digi): em 23/12 o @amo.gooki teve 427 views e 187 de alcance depois da publicação das 20h30, mas o Reel teve 0 comentários e a agenda segue zerada. Sem UTM, GA4 e Pixel, esse alcance não vira venda mensurável. Liberar o site depende de aprovação da Ariane.",
       acao: "Depois da aprovação da Ariane para liberar gooki.com.br: colocar UTM em todos os links (bio, stories, WhatsApp e campanhas) e instalar o GA4 e o Pixel da Meta com o evento de compra.",
       passo: "Após a liberação do site, marcar os links com UTM e instalar GA4 e Pixel da Meta.",
       especialista: "Digi",
@@ -329,13 +329,13 @@
       impacto: "Alto",
       esforco: "—",
       alerta: true,
-      titulo: "Alertas sinceros da equipe (23/12)",
-      resumo: "4 avisos: jejum de 3 dias nas redes, 0 posts agendados, faltam R$ 3.801,91 e pico até 24/12.",
-      dado: "1. @amo.gooki ficou 3 dias seguidos sem publicação (20–22/12) e as views diárias caíram 95,6% (de 1.416 em 19/12 para 62 em 22/12). 2. Há 0 posts agendados para 23–30/12 nas marcas Gooki e @arianefaleiro. 3. Faturamento B2B até 22/12: R$ 32.198,09 (89,4% da meta); faltam R$ 3.801,91. 4. O pico de 21–24/12 ainda pede fila única de produção, inclusive nas entregas da cliente NutriMaster.",
-      acao: "Publicar hoje no @amo.gooki (18h–20h), agendar o mínimo de Réveillon/férias e usar venda direta/pronta-entrega para fechar a meta.",
-      passo: "Rever estes alertas depois da publicação de hoje e no próximo consenso da equipe.",
+      titulo: "Alertas sinceros da equipe (24/12)",
+      resumo: "4 avisos: agenda zerada até 24/01, Reel de 23/12 sem comentários, meta de R$ 36.000 e véspera de Natal.",
+      dado: "1. A quebra do jejum em 23/12 às 20h30 devolveu views (+518,8% vs 22/12), mas o Reel teve 0 comentários, sem CTA de pergunta. 2. Agenda Metricool de 24/12 a 24/01: 0 posts agendados nas marcas Gooki e @arianefaleiro. 3. Meta de dezembro: R$ 36.000; faltam R$ 570,02 na Biblioteca de NFs até 23/12. 4. A véspera de Natal ainda pede fila única de produção, inclusive nas entregas da cliente NutriMaster.",
+      acao: "Agendar a sequência de Réveillon e Casa de Praia (26–30/12) às 20h com CTA de comentário/WhatsApp e abrir a oferta de combos de 25–31/12.",
+      passo: "Rever estes alertas depois de agendar a grade e no próximo consenso da equipe.",
       especialista: "Estrategista · Lucra Gooki · Digi · Cláudia",
-      medir: "Jejum quebrado, grade 24–30/12 agendada e avanço sobre os R$ 3.801,91 restantes."
+      medir: "Grade 26–30/12 agendada, CTA nos Reels e avanço sobre a meta de R$ 36.000."
     }
   ];
 
@@ -1129,7 +1129,7 @@
     var marca = MARCAS[ctx.marca], met = metricasDe(ctx.store, ctx.marca), h = "", gooki = marca.id === "9014316";
     h += '<section><h2>Redes sociais</h2>';
     h += '<p class="radar-tag">' + esc(RADAR_ATUALIZADO) + "</p>";
-    h += '<p class="nota">Leitura de ' + LEITURA + ". Metricool 12/12 a 22/12/2026. Só a Gooki e @arianefaleiro.</p>";
+    h += '<p class="nota">Leitura de ' + LEITURA + ". Metricool até 23/12/2026, com Story de 24/12. Só a Gooki e @arianefaleiro.</p>";
     h += '<div class="chips" role="tablist" aria-label="Marca">';
     ORDEM_MARCAS.forEach(function (id) {
       var m = MARCAS[id];
@@ -1140,37 +1140,36 @@
     h += '<p class="sub">Identificador ' + esc(marca.id) + " · " + esc(marca.arroba) + "</p>";
     h += '<p>Redes conectadas: ' + esc(marca.redes.join(", ")) + ".</p></div>";
     if (gooki) {
-      h += '<div class="scard nv-vermelho"><span class="tt"><span class="ponto-alerta pulso" aria-hidden="true"></span>3 dias sem publicação · 0 posts agendados</span>';
-      h += '<span class="sub">20–22/12 no @amo.gooki, na semana de pico do Natal. Agenda vazia de ' + LEITURA + " a " + AGENDA_ATE + ".</span>";
-      h += '<span class="sub">Visualizações diárias caíram 95,6%: de 1.416 em 19/12 para 62 em 22/12 (alcance de 689 para 33).</span></div>';
-      h += '<div class="box-suave"><p class="lead">Instagram · @amo.gooki</p>';
-      h += '<div class="lin"><span>Seguidores em 22/12/2026</span><b>4.141</b></div>';
-      h += '<div class="lin"><span>Desde 16/12 (4.133)</span><b>+8 · pico de +5 em 19/12</b></div>';
-      h += '<div class="lin"><span>12–16/12 (5 dias)</span><b>5.690 views · 2.600 alcance</b></div>';
-      h += '<div class="lin"><span>17–22/12 (6 dias)</span><b>3.315 views · 1.437 alcance · −41,7% views</b></div>';
-      h += '<div class="lin"><span>Últimos 7 dias (16–22/12)</span><b>4.385 views · 2.020 alcance</b></div>';
-      h += '<div class="lin"><span>Conteúdo nos 7 dias</span><b>2 Reels · 6 Stories · 114 interações</b></div>';
-      h += '<p class="nota">TikTok @amo.gooki: 3 seguidores, 0 vídeos publicados no período.</p></div>';
-      h += '<div class="box-suave"><p class="lead">Reels recentes</p>';
-      h += '<div class="lin"><span>18/12 · Férias combina com praticidade… 5 opções saudáveis</span><b>654 views · 397 alcance · 64 interações · 16,1%</b></div>';
-      h += '<div class="lin"><span>16/12 · Quem disse que comer bem precisa ser sem graça?</span><b>479 views · 293 alcance · 50 interações · 17,1%</b></div></div>';
+      h += '<div class="scard nv-vermelho"><span class="tt"><span class="ponto-alerta pulso" aria-hidden="true"></span>Agenda zerada · Reel de 23/12 sem comentários</span>';
+      h += '<span class="sub">Jejum quebrado em 23/12 às 20h30: 1 Reel + 2 Stories, e 1 Story em 24/12. Agenda Metricool vazia de ' + LEITURA + " a " + AGENDA_ATE + ".</span>";
+      h += '<span class="sub">23/12: 427 views (+518,8% vs 22/12), 187 alcance (+434,3%), 18 engajadas (6x). O Reel teve 0 comentários.</span></div>';
+      h += '<div class="box-suave"><p class="lead">Instagram · @amo.gooki · 17–23/12</p>';
+      h += '<div class="lin"><span>17/12</span><b>4.133 seg · 411 views · 191 alcance · 11 engajadas</b></div>';
+      h += '<div class="lin"><span>18/12 · 1 Reel + 2 Stories</span><b>4.134 seg · 843 views · 287 alcance · 39 engajadas</b></div>';
+      h += '<div class="lin"><span>19/12 · 3 Stories</span><b>4.139 seg · 1.416 views · 689 alcance · 29 engajadas</b></div>';
+      h += '<div class="lin"><span>20/12</span><b>4.140 seg · 432 views · 187 alcance · 3 engajadas</b></div>';
+      h += '<div class="lin"><span>21/12</span><b>4.141 seg · 151 views · 50 alcance · 7 engajadas</b></div>';
+      h += '<div class="lin"><span>22/12 · piso após 3 dias sem postar</span><b>4.141 seg · 69 views · 35 alcance · 3 engajadas</b></div>';
+      h += '<div class="lin"><span>23/12 · +3 no dia · +11 em 7 dias</span><b>4.144 seg · 427 views · 187 alcance · 18 engajadas</b></div>';
+      h += '<p class="nota">TikTok @amo.gooki: 3 seguidores, 0 vídeos.</p></div>';
+      h += '<div class="box-suave"><p class="lead">Reels publicados no período</p>';
+      h += '<div class="lin"><span>23/12 · 20h30 · casa de praia / fim de ano</span><b>138 views · 85 alcance · 14 curtidas · 1 salvamento · 0 comentários · 15 interações · 17,65%</b></div>';
+      h += '<div class="lin"><span>18/12 · 20h29 · 5 opções para mala de férias</span><b>662 views · 403 alcance · 48 curtidas · 14 comentários · 2 salvamentos · 64 interações · 15,88%</b></div></div>';
       h += '<div class="box-suave"><p class="lead">Melhores horários no Instagram · Bahia</p>';
       h += "<p>" + esc(HORARIOS_GOOKI.join(" · ")) + ".</p>";
-      h += '<p class="nota">Faixa 18h–20h nesta leitura. Não é alcance.</p></div>';
+      h += '<p class="nota">Faixa 18h–20h na leitura anterior. A sequência 26–30/12 deve sair às 20h. Não é alcance.</p></div>';
     } else {
-      h += '<div class="scard nv-amarelo"><span class="tt"><span class="ponto-alerta pulso" aria-hidden="true"></span>0 posts/reels publicados · 0 agendados</span>';
-      h += '<span class="sub">De ' + LEITURA + " a " + AGENDA_ATE + " na @arianefaleiro.</span></div>";
+      h += '<div class="scard nv-amarelo"><span class="tt"><span class="ponto-alerta pulso" aria-hidden="true"></span>0 posts agendados</span>';
+      h += '<span class="sub">Agenda Metricool de ' + LEITURA + " a " + AGENDA_ATE + " na @arianefaleiro. Sem novos posts/reels em 22–23/12.</span></div>";
       h += '<div class="box-suave"><p class="lead">Instagram · @arianefaleiro</p>';
-      h += '<div class="lin"><span>Seguidores em 22/12/2026</span><b>573</b></div>';
-      h += '<div class="lin"><span>Desde 16/12 (568)</span><b>+5</b></div>';
-      h += '<div class="lin"><span>12–16/12 (5 dias)</span><b>2.131 views · 336 alcance</b></div>';
-      h += '<div class="lin"><span>17–22/12 (6 dias)</span><b>3.083 views · 694 alcance</b></div>';
-      h += '<div class="lin"><span>Variação 17–22/12</span><b>+44,7% views · +106,5% alcance</b></div>';
-      h += '<div class="lin"><span>Picos</span><b>18/12 · 953 views · 19/12 · 814 views</b></div>';
-      h += '<p class="nota">TikTok @arianefaleiro: 28 seguidores, 0 vídeos publicados.</p></div>';
+      h += '<div class="lin"><span>Seguidores</span><b>573 · +5 em 7 dias (568 → 573)</b></div>';
+      h += '<div class="lin"><span>Views 22/12 → 23/12</span><b>377 → 488 · +29,4%</b></div>';
+      h += '<div class="lin"><span>Alcance 22/12 → 23/12</span><b>95 → 138 · +45,3%</b></div>';
+      h += '<div class="lin"><span>Contas engajadas 22/12 → 23/12</span><b>12 → 23 · +91,7%</b></div>';
+      h += '<p class="nota">TikTok @arianefaleiro: 28 seguidores, estável.</p></div>';
       h += '<div class="box-suave"><p class="lead">Melhores horários no Instagram</p>';
       h += "<p>" + esc(HORARIOS_ARIANE.join(" · ")) + ".</p>";
-      h += '<p class="nota">Faixa 10h–12h nesta leitura. Não é alcance.</p></div>';
+      h += '<p class="nota">Faixa 10h–12h na leitura anterior. Não é alcance.</p></div>';
     }
     h += '<button type="button" class="scard nv-verde" data-act="metricas" style="width:100%"><span class="tt">Anotar métricas desta leitura</span>';
     h += '<span class="sub">Alcance: ' + esc(met && met.alcance ? met.alcance : "A preencher") + "</span>";
@@ -1198,7 +1197,7 @@
     var nacional = todos.filter(function (s) { return s.onde === "Nacional"; });
     var h = '<section><h2>Mercado e concorrência</h2>';
     h += '<p class="radar-tag">' + esc(RADAR_ATUALIZADO) + '</p>';
-    h += '<p class="nota">A NutriMaster é cliente e não entra como concorrente. Toque nos cards para preços, lacunas e fontes verificadas.</p>';
+    h += '<p class="nota">A NutriMaster é cliente e não entra como concorrente. Em 24/12/2026 não houve novos lançamentos nem mudança de preço de concorrentes diretos em Salvador/BA. Toque nos cards para preços, lacunas e fontes verificadas.</p>';
     h += '<div class="faixas" aria-label="Faixas de preço observadas">';
     h += '<p class="faixas-tt">Faixas de preço e lacunas verificadas</p>';
     FAIXAS_MERCADO.forEach(function (f) {
