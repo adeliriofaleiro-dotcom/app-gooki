@@ -700,6 +700,7 @@
     if (id === "fluxo:estoque") return "Abriu o passo Estoque e lote";
     if (id === "fluxo:etiquetas") return "Abriu o passo Etiquetas";
     if (id === "fluxo:entregas") return "Abriu o passo Entregas";
+    if (id === "sub:margem") return "Abriu Margem e Caixa";
     if (id === "fluxo:historico") return "Abriu o passo Histórico";
     if (id === "receita:pao") return "Abriu a ficha Pão Multigrãos sem açúcar refinado";
     if (id === "receita:brownie") return "Abriu a ficha Brownie Funcional sem açúcar refinado";
@@ -743,6 +744,8 @@
       status: ctx.status || "pendente",
       sub: ctx.sub || "operacional",
       pc: ctx.pc || null,
+      margem: ctx.margem || null,
+      k: ctx.k || "",
       nfFiltro: ctx.nfFiltro || "geradas",
       nfBusca: String(ctx.nfBusca || ""),
       nfCliente: ctx.nfCliente || "todas",
@@ -939,7 +942,11 @@
       return h;
     }
     if (id === "etiquetas") return '<p class="lead">Etiquetas 100×80</p><p>Arquivo PaoMultigraos.btw no BarTender 2016, impressora ELGIN L42PRO. Abre no computador da produção, não neste celular.</p><p class="nota">A etiqueta em uso é a do Pão Multigrãos sem açúcar refinado. O texto de rotulagem é o que já está nesse arquivo.</p>';
-    if (id === "entregas") return '<p class="lead">Entregas</p><p class="obs">O Painel de Entregas ainda vai para o tablet. Este passo não tem contagem automática. A preencher.</p>';
+    if (id === "entregas") {
+      h += '<p class="lead">Entregas</p><p class="obs">O Painel de Entregas está no App Gooki. A cozinha abre o mesmo link do tablet, sem PIN. O checklist de itens, entrega, pagamento e painel fica no aparelho.</p>';
+      if (ctx && ctx.k) h += '<a class="pill pri" href="entregas.html?k=' + esc(ctx.k) + '">Abrir Entregas</a>';
+      return h;
+    }
     return htmlTrilha((ctx && ctx.store && trilhaDe(ctx.store, "operacional")) || [], "Histórico operacional");
   }
   function htmlPopupReceita(id, store) {
@@ -1363,8 +1370,9 @@
       chips += chip("sub", "financeiro", "Financeiro", sub === "financeiro");
       chips += chip("sub", "nfs", "NF", sub === "nfs");
       chips += chip("sub", "pedidos", "Pedidos", sub === "pedidos");
+      chips += chip("sub", "margem", "Margem & Caixa", sub === "margem");
       chips += "</div>";
-      var miolo = sub === "financeiro" ? htmlFinanceiro(ctx) : sub === "nfs" ? htmlNFs(ctx) : sub === "pedidos" ? (root.GookiPedidosClientes ? root.GookiPedidosClientes.html(ctx.pc || {}) : "") : htmlOperacional(ctx);
+      var miolo = sub === "financeiro" ? htmlFinanceiro(ctx) : sub === "nfs" ? htmlNFs(ctx) : sub === "pedidos" ? (root.GookiPedidosClientes ? root.GookiPedidosClientes.html(ctx.pc || {}) : "") : sub === "margem" ? (root.GookiMargemCaixa ? root.GookiMargemCaixa.html({ store: ctx.margem }) : '<p class="nota">Módulo Margem & Caixa não carregado.</p>') : htmlOperacional(ctx);
       return '<div class="aba-corpo">' + chips + miolo + "</div>";
     }
     if (aba === "redes") return '<div class="aba-corpo">' + htmlRedes(ctx) + "</div>";
