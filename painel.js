@@ -185,9 +185,9 @@
   var MAPA = [
     {
       id: "entregas", nome: "Painel de Entregas", horizonte: "30", area: "Operação", prioridade: "alta", marco: true,
-      agora: "Colocar no tablet",
-      porque: "O desenho já foi aprovado. Falta a versão no tablet, com aviso quando o pedido passa da hora.",
-      etapas: ["feito", "feito", "agora", "espera"]
+      agora: "No tablet",
+      porque: "A equipe abre Entregas no mesmo link do App Gooki, com checklist de itens, entrega, pagamento e painel.",
+      etapas: ["feito", "feito", "feito", "agora"]
     },
     {
       id: "redes", nome: "Painel de Redes Sociais", horizonte: "30", area: "Digital", prioridade: "media",
@@ -299,7 +299,7 @@
   var SOLUCOES = [
     { id: "nm", nome: "Pedidos NutriMaster", status: "noar", tipo: "nm", quem: "A Ariane lança. A cozinha pesa e conta no tablet.", oQue: "Pedido de cada loja, peso ou quantidade recebida e o que já está na caixa.", dados: "Na planilha do estoque, na parte de pedidos da NutriMaster." },
     { id: "estoque", nome: "Controle de Estoque", status: "noar", tipo: "estoque", quem: "A Ariane vê o armário, a entrada e a compra. A cozinha só baixa o que pegou.", oQue: "Saldo do armário de matéria-prima, com o que está ok, em atenção ou acabando.", dados: "Na planilha do estoque, na aba de insumos." },
-    { id: "pedidos", nome: "Pedidos dos Clientes", status: "noar", tipo: "pedidos", quem: "Cozinha e Ariane.", oQue: "Pedidos do dia a dia dos clientes, no painel que o tablet já abre.", dados: "No painel de pedidos, com a planilha de pedidos por trás." },
+    { id: "pedidos", nome: "Pedidos dos Clientes", status: "noar", tipo: "pedidos", quem: "Cozinha e Ariane.", oQue: "Pedidos do dia a dia e o Painel de Entregas, no mesmo App Gooki do tablet.", dados: "Na planilha de pedidos. A tela de Entregas abre dentro do App Gooki." },
     { id: "lucra", nome: "Aba Relatório Lucra", status: "noar", tipo: "lucra", quem: "Só a Ariane. A cozinha não vê esta aba.", oQue: "Conferência do pedido com o que a cozinha registrou, para emitir a nota.", dados: "Nos mesmos pedidos da NutriMaster. Não aparece no tablet da cozinha." },
     { id: "planilha", nome: "Planilha Base", status: "noar", tipo: "url", url: "https://docs.google.com/spreadsheets/d/18TD6pMZ3z3mx8TwFOh45HhVIKK_Bq6vHaF3YDflSeFo", quem: "Ariane.", oQue: "A planilha que guarda o estoque e os pedidos da NutriMaster.", dados: "No Google Planilhas, na conta da Gooki." },
     { id: "plano", nome: "Plano Sistema Próprio Gooki", status: "andamento", tipo: "url", url: "https://docs.google.com/document/d/19v9NjxnGdR5LN7GNi83g3_NRWjL0AGvTwmW9Eq_eSSY", quem: "Ariane e quem constrói o sistema.", oQue: "O plano para o sistema da Gooki crescer, inclusive o que fica no lugar do Omie.", dados: "Num documento do Google, na conta da Gooki." },
@@ -322,7 +322,7 @@
     if (s.tipo === "nm") return "nutrimaster.html?k=" + k + "&v=20261217a";
     if (s.tipo === "lucra") return "nutrimaster.html?k=" + k + "&aba=relatorio&v=20261217a";
     if (s.tipo === "estoque") return "index.html?k=" + k + "#inicio";
-    if (s.tipo === "pedidos") return ctx.pedidosUrl || "";
+    if (s.tipo === "pedidos") return "entregas.html?k=" + k;
     if (s.tipo === "url") return s.url || "";
     return "";
   }
@@ -364,7 +364,8 @@
   var SINAIS_URL = "https://sinais.gooki.com.br";
   var K = "";
   try { K = new URLSearchParams(location.search).get("k") || ""; } catch (e) { K = ""; }
-  var estado = { perfil: null, pedidosUrl: "", nm: false, estoque: null, estoqueErro: null, estoqueAviso: null, pedidos: null, nmErro: null, nmAviso: null, filtroH: "30", filtroA: "todas", modal: null, carregando: false, aba: "geral", eixo: "todos", swot: "todas", stSug: "pendente", subOp: "operacional", nfFiltro: "geradas", nfBusca: "", nfCliente: "todas", marca: "9014316", store: null, sinaisRemotos: [], sinaisErro: "", fotoPendente: null, fotoBlobUrls: [] };
+  var estado = { perfil: null, pedidosUrl: "", nm: false, estoque: null, estoqueErro: null, estoqueAviso: null, pedidos: null, nmErro: null, nmAviso: null, filtroH: "30", filtroA: "todas", modal: null, carregando: false, aba: "geral", eixo: "todos", swot: "todas", stSug: "pendente", subOp: "operacional", nfFiltro: "geradas", nfBusca: "", nfCliente: "todas", marca: "9014316", store: null, margem: null, sinaisRemotos: [], sinaisErro: "", fotoPendente: null, fotoBlobUrls: [] };
+  if (root.GookiMargemCaixa) estado.margem = root.GookiMargemCaixa.lerStore(localStorage);
   if (root.GookiComandoRegras) estado.store = root.GookiComandoRegras.lerStore(localStorage);
   try {
     var salvo = JSON.parse(sessionStorage.getItem("gooki_painel_filtro") || "null");
@@ -375,7 +376,7 @@
     var abaSalva = sessionStorage.getItem("gooki_painel_aba");
     if (["geral", "sugestoes", "operacao", "redes", "mercado"].indexOf(abaSalva) >= 0) estado.aba = abaSalva;
     var subSalva = sessionStorage.getItem("gooki_painel_sub");
-    if (["operacional", "financeiro", "nfs", "pedidos"].indexOf(subSalva) >= 0) estado.subOp = subSalva;
+    if (["operacional", "financeiro", "nfs", "pedidos", "margem"].indexOf(subSalva) >= 0) estado.subOp = subSalva;
   } catch (e3) {}
 
   function $(id) { return document.getElementById(id); }
@@ -570,6 +571,7 @@
     return {
       store: estado.store || (C ? C.vazio() : null),
       eixo: estado.eixo, swot: estado.swot, status: estado.stSug, sub: estado.subOp, pc: ctxPedidosClientes(), nfFiltro: estado.nfFiltro, nfBusca: estado.nfBusca, nfCliente: estado.nfCliente, marca: estado.marca,
+      margem: estado.margem, k: K,
       estoque: est, pedidos: ped, estoqueErro: estado.estoqueErro || "", nmErro: estado.nmErro || "",
       sinaisRemotos: estado.sinaisRemotos || [], sinaisErro: estado.sinaisErro || "",
       links: {
@@ -649,6 +651,51 @@
     }
     return true;
   }
+  function tratarMargem(a, t) {
+    var M = root.GookiMargemCaixa;
+    if (!M || String(a).indexOf("mc-") !== 0) return false;
+    if (!estado.margem) estado.margem = M.lerStore(localStorage);
+    if (a === "mc-canal") {
+      estado.margem.canal = t.getAttribute("data-qual") === "varejo" ? "varejo" : "b2b";
+      estado.margem = M.salvarStore(localStorage, estado.margem);
+      render();
+      return true;
+    }
+    if (a === "mc-prod") {
+      estado.margem.produtoId = t.getAttribute("data-id") || estado.margem.produtoId;
+      estado.margem = M.salvarStore(localStorage, estado.margem);
+      render();
+      return true;
+    }
+    if (a === "mc-salvar-prod") {
+      estado.margem = M.atualizarProduto(estado.margem, t.getAttribute("data-id"), {
+        custo: campoValor("mc-custo"),
+        precoB2B: campoValor("mc-b2b"),
+        precoVarejo: campoValor("mc-varejo")
+      });
+      estado.margem = M.salvarStore(localStorage, estado.margem);
+      render();
+      return true;
+    }
+    if (a === "mc-salvar-caixa") {
+      var cen = M.parseValor(campoValor("mc-cenario"));
+      var desp = M.parseValor(campoValor("mc-desp"));
+      var res = M.parseValor(campoValor("mc-reserva"));
+      var cx = M.parseValor(campoValor("mc-caixa"));
+      estado.margem.cenarioMensal = campoValor("mc-cenario") ? cen : null;
+      if (desp != null) estado.margem.despesasFixas = desp;
+      estado.margem.reserva = campoValor("mc-reserva") ? res : null;
+      estado.margem.caixaReal = campoValor("mc-caixa") ? cx : null;
+      estado.margem = M.salvarStore(localStorage, estado.margem);
+      render();
+      return true;
+    }
+    if (a === "mc-det") {
+      abrirModal("mc:meta", "Meta de dezembro", M.htmlPopupMeta(), M.metaDezembro().bateu ? "verde" : "amarelo");
+      return true;
+    }
+    return true;
+  }
   function render() {
     renderNav();
     renderAbas();
@@ -695,7 +742,7 @@
     if (a === "filtro-swot") { estado.swot = qual || "todas"; render(); return true; }
     if (a === "filtro-status") { estado.stSug = qual || "pendente"; render(); return true; }
     if (a === "sub") {
-      if (["operacional", "financeiro", "nfs", "pedidos"].indexOf(qual) < 0) return true;
+      if (["operacional", "financeiro", "nfs", "pedidos", "margem"].indexOf(qual) < 0) return true;
       estado.subOp = qual;
       if (qual === "pedidos") carregarPedidosClientes();
       try { sessionStorage.setItem("gooki_painel_sub", qual); } catch (e) {}
@@ -1299,6 +1346,7 @@
     if (t.hasAttribute("data-act")) {
       var a = t.getAttribute("data-act");
       if (tratarPedidosClientes(a, t)) return;
+      if (tratarMargem(a, t)) return;
       if (tratarComando(a, t)) return;
       if (a === "fechar") fecharModal();
       else if (a === "dispositivos") abrirDispositivos();
