@@ -91,7 +91,7 @@ assert.ok(msg.toLowerCase().indexOf("fornecedor") < 0);
 assert.ok(msg.indexOf("16/12/2026") >= 0);
 
 assert.strictEqual(R.proximoMarco().id, "entregas");
-assert.strictEqual(R.proximoMarco().agora, "Colocar no tablet");
+assert.strictEqual(R.proximoMarco().agora, "No tablet");
 var trinta = R.filtrarMapa(null, "30", "todas").map(function (m) { return m.id; });
 assert.deepStrictEqual(trinta, ["entregas", "painel", "redes"]);
 assert.deepStrictEqual(R.filtrarMapa(null, "espera", "Financeiro").map(function (m) { return m.id; }), ["omie"]);
@@ -99,7 +99,7 @@ assert.strictEqual(R.filtrarMapa(null, "30", "Vendas").length, 0);
 assert.ok(R.filtrarMapa(null, "30", "Digital").some(function (m) { return m.id === "redes" && m.etapas[0] === "agora"; }));
 
 var ctx = { k: "chave teste", pedidosUrl: "" };
-assert.strictEqual(R.hrefSolucao(R.acharSolucao("pedidos"), ctx), "");
+assert.ok(R.hrefSolucao(R.acharSolucao("pedidos"), ctx).indexOf("entregas.html?k=") >= 0);
 assert.ok(R.hrefSolucao(R.acharSolucao("lucra"), ctx).indexOf("aba=relatorio") >= 0);
 assert.ok(R.hrefSolucao(R.acharSolucao("estoque"), ctx).indexOf("#inicio") >= 0);
 assert.strictEqual(R.hrefSolucao(R.acharSolucao("metricool"), ctx), "https://app.metricool.com/");
@@ -128,6 +128,7 @@ var index = fs.readFileSync("index.html", "utf8");
 var home = index.split("function homeHtml")[1].split("function itemBtn")[0];
 assert.ok(home.indexOf("Baixar estoque") >= 0);
 assert.ok(home.indexOf("Pedidos dos clientes") >= 0);
+assert.ok(home.indexOf("Entregas") >= 0);
 assert.ok(home.indexOf("Painel") < 0);
 assert.ok(home.indexOf("fornecedor") < 0);
 var navPos = index.indexOf("if(S.perfil!=='ariane' || !S.paired)");

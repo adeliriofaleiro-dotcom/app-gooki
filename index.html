@@ -196,6 +196,7 @@ function nav(){
   if(S.secure||S.adm) tabs.push(['aparelhos','🔐 Aparelhos']);
   n.innerHTML = '<a class="pill pri" href="painel.html?k='+encodeURIComponent(K)+'">📊 Painel</a>'+
     tabs.map(function(t){ return '<button class="pill'+(S.tela===t[0]?' on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>'; }).join('')+
+    '<button class="pill" data-act="entregas" id="navEnt">🚚 Entregas</button>'+
     (S.pedidosUrl?'<button class="pill" data-act="pedidos" id="navPed">📋 Pedidos dos clientes</button>':'')+
     (S.nm?'<button class="pill" data-act="nm" id="navNm">🥖 Pedidos NutriMaster</button>':'');
 }
@@ -222,6 +223,7 @@ function bannerHtml(){
 function homeHtml(){
   return '<div class="home"><h2>O que você vai fazer?</h2>'+
     '<button class="pill pri big" data-act="goSaida">⬇️ Baixar estoque</button>'+
+    '<button class="pill big" data-act="entregas">🚚 Entregas</button>'+
     '<button class="pill big" data-act="pedidos">📋 Pedidos dos clientes</button>'+
     (S.nm?'<button class="pill big nmBtn" data-act="nm" id="btnNm"><img src="nutrimaster-logo.png" alt="" class="nmLogo"> Pedidos NutriMaster</button>':'')+'</div>'+ bannerHtml();
 }
@@ -423,7 +425,7 @@ document.addEventListener('click', function(ev){
   else if(a==='goSaida'){ S.tela='saida'; S.sel=null; S.filtro=''; render(); }
   else if(a==='home'){ S.tela='home'; S.sel=null; render(); }
   else if(a==='nm'){ location.href='nutrimaster.html?k='+encodeURIComponent(K)+'&v=20261217a'; }
-  else if(a==='pedidos'){ if(S.pedidosUrl) location.href=S.pedidosUrl; else toast('Link do painel de pedidos não configurado.'); }
+  else if(a==='entregas'||a==='pedidos'){ location.href='entregas.html?k='+encodeURIComponent(K); }
   else if(a==='pick'){ var it=byId(id); S.sel=id; S.q=stepOf(it); if(S.msg&&!(Date.now()<S.undoUntil)) S.msg=null; render(); window.scrollTo(0,0); }
   else if(a==='menos'||a==='mais'){ var it2=byId(S.sel), st=stepOf(it2), cur=readQ('qtd')||0; cur = a==='mais'? cur+st : Math.max(0, cur-st); S.q=Math.round(cur*1000)/1000; $('qtd').value=fmt(S.q); }
   else if(a==='cancel'){ S.sel=null; render(); }

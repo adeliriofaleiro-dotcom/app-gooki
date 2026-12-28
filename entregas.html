@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Entregas · App Gooki</title>
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#F58444">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="App Gooki">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600&display=swap">
+<script src="config.js?v=20261215b"></script>
+<style>
+:root{--or:#F58444;--am:#F2B140;--ink:#3A2412;--muted:#7A5A3C;--paper:#FFFBF6;--card:#FFFDF9;--chip:#EDE2D3;--linha:rgba(58,36,18,.12);--vermelho:#B8382B;--vermelho-bg:#FDF2F0;--vermelho-bd:#E8B4AD;--amarelo:#9A6B00;--amarelo-bg:#FEF8E7;--amarelo-bd:#E8CE82;--verde:#3E6B12;--verde-bg:#F2F8EA;--verde-bd:#C2D99B;--azul:#1F5B8C;--azul-bg:#EFF5FB;--azul-bd:#BDD3EA}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'Josefin Sans','Century Gothic','Trebuchet MS',sans-serif;font-size:17px;font-weight:400;line-height:1.5}
+button,a{font-family:inherit}
+header{position:sticky;top:0;z-index:4;background:var(--card);border-bottom:2px solid var(--linha);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{margin:0;font-size:24px;font-weight:600;color:var(--ink)}
+header p{margin:2px 0 0;font-size:15px;font-weight:400;color:var(--muted)}
+.en-net{font-size:14px;font-weight:500;background:var(--chip);color:var(--ink);border:1.5px solid var(--linha);border-radius:999px;padding:8px 12px;min-height:44px;display:inline-flex;align-items:center}
+.en-net.off{background:var(--vermelho-bg);color:var(--vermelho);border-color:var(--vermelho-bd)}
+.en-voltar{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--or);background:var(--card);color:var(--ink);font-size:16px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center}
+#prevAviso{margin:10px 14px 0;padding:12px 14px;border-radius:12px;background:var(--azul-bg);border:1px solid var(--azul-bd);color:var(--ink);font-size:15px}
+.en-board{padding:12px 12px 28px}
+.en-aviso{margin:0 0 12px;padding:12px 14px;border-radius:12px;background:var(--vermelho-bg);border:1px solid var(--vermelho-bd);color:var(--vermelho);font-size:16px;font-weight:500}
+.en-cols{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:10px;align-items:start}
+.en-col{background:var(--card);border:2px solid var(--linha);border-radius:16px;min-height:180px;display:flex;flex-direction:column}
+.en-col-h{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;font-size:18px;font-weight:600;border-bottom:1px solid var(--linha)}
+.en-col-h b{min-width:32px;min-height:32px;border-radius:999px;background:var(--chip);display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:600}
+.en-col-recebido .en-col-h{background:var(--azul-bg);color:var(--azul)}
+.en-col-producao .en-col-h{background:var(--amarelo-bg);color:var(--amarelo)}
+.en-col-pronto .en-col-h{background:#FFF4E8;color:var(--ink)}
+.en-col-entregue .en-col-h{background:var(--verde-bg);color:var(--verde)}
+.en-col-cancelado{border-color:var(--vermelho-bd);background:var(--vermelho-bg)}
+.en-col-cancelado .en-col-h{background:var(--vermelho);color:#fff}
+.en-col-nota,.en-vazio{margin:0;padding:10px 14px;font-size:14px;font-weight:400;color:var(--muted)}
+.en-cards{display:flex;flex-direction:column;gap:10px;padding:10px}
+.en-card{background:var(--paper);border:2px solid var(--linha);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.en-card.late{border-color:var(--vermelho);background:var(--vermelho-bg)}
+.en-card.next{border-color:var(--or)}
+.en-card.cancelado .en-who,.en-card.cancelado .en-itens{text-decoration:line-through}
+.en-who{margin:0;font-size:20px;font-weight:600;line-height:1.25}
+.en-itens,.en-meta,.en-cancel{margin:0;font-size:16px;font-weight:400;color:var(--ink)}
+.en-meta,.en-cancel{color:var(--muted)}
+.en-atraso,.en-proximo,.en-selo{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:14px;font-weight:500}
+.en-atraso{background:var(--vermelho-bg);color:var(--vermelho);border:1px solid var(--vermelho-bd)}
+.en-proximo{background:var(--chip);color:var(--ink)}
+.en-verde{background:var(--verde-bg);color:var(--verde)}
+.en-amarelo{background:var(--amarelo-bg);color:var(--amarelo)}
+.en-vermelho{background:var(--vermelho-bg);color:var(--vermelho)}
+.en-checklista{display:flex;flex-direction:column;gap:8px}
+.en-check,.en-btn,.en-volta,.en-pag-btn{min-height:44px;border-radius:12px;font-size:16px;font-weight:500;cursor:pointer}
+.en-check{border:2px solid var(--linha);background:var(--card);color:var(--ink);text-align:left;padding:8px 12px}
+.en-check.on{border-color:var(--verde);background:var(--verde-bg);color:var(--verde)}
+.en-pag{display:flex;flex-direction:column;gap:6px;padding:8px;border:1px solid var(--linha);border-radius:12px;background:var(--card)}
+.en-pag-lab{font-size:14px;font-weight:500;color:var(--muted)}
+.en-pag-btns{display:flex;flex-direction:column;gap:6px}
+.en-pag-btn{border:1.5px solid var(--linha);background:var(--paper);color:var(--ink);padding:8px 12px;width:100%;text-align:left}
+.en-pag-btn.on{border-color:var(--ink);background:var(--chip)}
+.en-btn{border:none;color:#fff;width:100%}
+.en-btn-recebido{background:var(--azul)}
+.en-btn-producao{background:#9A6B00}
+.en-btn-pronto{background:var(--verde)}
+.en-volta{border:1.5px solid var(--linha);background:transparent;color:var(--muted);width:100%}
+.en-status{min-height:44px;border-radius:12px;background:var(--chip);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:500}
+.en-pulso{width:10px;height:10px;border-radius:50%;background:var(--vermelho);display:inline-block;animation:enPulso 1.8s ease-in-out infinite}
+@keyframes enPulso{0%,100%{box-shadow:0 0 0 0 rgba(184,56,43,.45);opacity:1}50%{box-shadow:0 0 0 6px rgba(184,56,43,0);opacity:.65}}
+@media (prefers-reduced-motion:reduce){.en-pulso{animation:none}}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--vermelho-bg);color:var(--vermelho);border:1.5px solid var(--vermelho-bd);padding:12px 16px;border-radius:12px;font-weight:500;font-size:15px;z-index:20;max-width:92vw}
+@media (max-width:900px){
+  .en-cols{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:8px}
+  .en-col{flex:0 0 86vw;scroll-snap-align:start}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Entregas</h1>
+    <p>Tablet da cozinha · um link só, sem PIN</p>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+    <a class="en-voltar" id="voltar" href="index.html">← App Gooki</a>
+    <span class="en-net" id="net">…</span>
+  </div>
+</header>
+<p id="prevAviso" hidden>Prévia local com pedidos de exemplo. No tablet, esta tela lê os pedidos reais.</p>
+<main id="board"><p class="en-vazio">Carregando pedidos…</p></main>
+<div id="toast" hidden></div>
+<script>
+(function(){
+  var k = new URLSearchParams(location.search).get("k") || "";
+  var a = document.getElementById("voltar");
+  if (a && k) a.href = "index.html?k=" + encodeURIComponent(k);
+})();
+</script>
+<script src="entregas.js?v=20261225a"></script>
+</body>
+</html>

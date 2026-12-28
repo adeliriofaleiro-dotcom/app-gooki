@@ -278,6 +278,28 @@ textarea{min-height:96px}
 .pc-erro{color:#B8382B;font-size:15px;margin:0}
 .pc-aviso{background:#FFF6DC;border:1px solid #E8D28A;border-radius:12px;padding:10px 12px;font-size:15px;margin:0}
 .pc-nota{font-size:14px;color:var(--muted,#7A5A3C);margin:0}
+
+/* Margem & Caixa */
+.mc{display:flex;flex-direction:column;gap:14px}
+.mc h3{margin:0 0 6px;font-size:18px;font-weight:600;color:var(--ink)}
+.mc-kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mc-kpi,.mc-item,.mc-bloco,.mc-edit{background:var(--card);border:1px solid var(--linha);border-radius:14px;padding:14px;color:var(--ink)}
+.mc-kpi{display:flex;flex-direction:column;gap:4px;text-align:left;font:inherit;cursor:pointer;min-height:44px}
+.mc-kpi b,.mc-item b{font-size:22px;font-weight:600;line-height:1.2}
+.mc-lab,.mc-fonte,.mc-item span{font-size:14px;font-weight:400;color:var(--muted);line-height:1.45}
+.mc-bloco,.mc-edit{display:flex;flex-direction:column;gap:10px}
+.mc-lista{display:flex;flex-direction:column;gap:8px}
+.mc-item{font:inherit;text-align:left;display:flex;flex-direction:column;gap:4px;cursor:pointer;min-height:44px}
+.mc-item.on{border-color:var(--or)}
+.mc-nome{font-size:16px;font-weight:500;color:var(--ink)}
+.mc-alerta{font-size:14px;font-weight:500;color:var(--amarelo)}
+.mc-item.nv-vermelho .mc-alerta{color:var(--vermelho)}
+.mc-flag{margin:0;padding:10px 12px;border-radius:12px;background:var(--amarelo-bg);border:1px solid var(--amarelo-bd);color:var(--ink);font-size:15px;font-weight:500}
+.mc-kpi.nv-amarelo,.mc-item.nv-amarelo{background:var(--amarelo-bg);border-color:var(--amarelo-bd)}
+.mc-kpi.nv-verde,.mc-item.nv-verde{background:var(--verde-bg);border-color:var(--verde-bd)}
+.mc-kpi.nv-azul,.mc-item.nv-azul{background:var(--azul-bg);border-color:var(--azul-bd)}
+.mc-item.nv-vermelho{background:var(--vermelho-bg);border-color:var(--vermelho-bd)}
+@media(max-width:700px){.mc-kpis{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -328,7 +350,8 @@ textarea{min-height:96px}
 <script src="dispositivos.js?v=20261217f"></script>
 <script src="nf-biblioteca-data.js?v=20261217a"></script>
 <script src="pedidos-clientes.js?v=20261218a"></script>
-<script src="comando.js?v=20261218a"></script>
-<script src="painel.js?v=20261218a"></script>
+<script src="margem-caixa.js?v=20261225a"></script>
+<script src="comando.js?v=20261225a"></script>
+<script src="painel.js?v=20261225a"></script>
 </body>
 </html>
