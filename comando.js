@@ -14,9 +14,10 @@
     "9014755": { id: "9014755", chave: "arianefaleiro", nome: "@arianefaleiro", arroba: "arianefaleiro", redes: ["Instagram", "TikTok"] }
   };
   var ORDEM_MARCAS = ["9014316", "9014755"];
-  var LEITURA = "17/12/2026";
-  var AGENDA_ATE = "17/01/2027";
-  var HORARIOS_GOOKI = [20, 19, 18];
+  var LEITURA = "28/12/2026";
+  var AGENDA_ATE = "26/01/2027";
+  var HORARIOS_GOOKI = ["Sáb 19h", "18h–20h", "12h"];
+  var HORARIOS_ARIANE = ["Sex 10h", "Qua 10h", "Qui 10h"];
   var ESPECIALISTAS = ["Estrategista", "Cláudia", "Lucra Gooki", "Digi", "Tom Designer", "Renato Vale", "Renato Cozinha"];
   var EIXOS = ["Vendas", "Operação", "Finanças", "Digital"];
   var SWOTS = ["Forças", "Fraquezas", "Oportunidades", "Ameaças"];
@@ -37,7 +38,7 @@
     { id: "entregas", nome: "Entregas" },
     { id: "historico", nome: "Histórico" }
   ];
-  var RADAR_ATUALIZADO = "Atualizado em 17/12/2026 · Radar diário ativo";
+  var RADAR_ATUALIZADO = "Atualizado em 28/12/2026 · Radar diário ativo";
   var SWOT_EQUIPE = [
     {
       id: "forcas", nome: "Forças", nivel: "verde", dono: "Estrategista · Renato Cozinha",
@@ -45,17 +46,17 @@
       pontos: [
         "Produção própria em Stella Maris 100% sem glúten, sem leite (laudo ≤0,1 g/100 g de lactose) e sem açúcar refinado.",
         "Distribuição B2B já validada com a cliente NutriMaster (Pituba, Barra e Alphaville) + linha diária de pães multigrãos, pizzas e brownies.",
-        "Crescimento orgânico real no @amo.gooki (Metricool 9014316): 4.133 seguidores em 16/12/2026, 5.690 visualizações e +99 seguidores líquidos em 5 dias (12–16/12).",
+        "Crescimento orgânico real no @amo.gooki (Metricool 9014316): 4.143 seguidores na leitura de 28/12/2026. No consolidado de 24/12: 639 views, 215 de alcance e 45 contas engajadas.",
         "Autoridade clínica da Ariane como nutricionista para educar e diferenciar a marca."
       ]
     },
     {
       id: "fraquezas", nome: "Fraquezas", nivel: "vermelho", dono: "Digi · Cláudia",
-      resumo: "Site trancado (0 visitas), loja sem estoque de Natal e WhatsApp com respostas lentas.",
+      resumo: "O @amo.gooki esfriou depois do Natal e segue com a agenda do Metricool vazia até 10/01/2027.",
       pontos: [
         "gooki.com.br trancado pelo plugin Force Login: 0 visitas em 30 dias, 20 em todo 2026 e 0 cliques vindos do Instagram.",
         "loja.gooki.com.br sem panetone nem chocotone em estoque (3 rascunhos, Chocotone 380g esgotado e 4 pedidos pendentes somando R$ 468,70).",
-        "Agenda do Metricool vazia (0 posts agendados até 17/01/2027) mesmo com alta entrega de Reels.",
+        "Agenda do Metricool do @amo.gooki vazia até 10/01/2027, com o Réveillon dentro dessa janela. Em 26/12 não houve conteúdo (100 visualizações, 1 conta engajada); em 27/12 saiu apenas 1 story (243 visualizações, 4 contas engajadas). A @arianefaleiro tem 1 post agendado para 28/12 às 10h.",
         "4 projetos internos ainda em migração no Trello (Painel de Pedidos, WooCommerce, Entregas e substituição do Omie).",
         "Consenso de 17/12/2026 (Digi): respostas demoradas no WhatsApp, com clientes perguntando preço e esperando horas, enquanto o link da bio não leva direto a uma venda.",
         "Consenso de 17/12/2026 (Cláudia): pedidos espalhados em vários canais (WhatsApp, loja, Poke e NutriMaster) e sem fila única de produção por lote."
@@ -63,23 +64,24 @@
     },
     {
       id: "oportunidades", nome: "Oportunidades", nivel: "amarelo", dono: "Lucra Gooki · Estrategista",
-      resumo: "Vazio de Natal sem glúten em Salvador e lista pronta de 18 parceiros B2B.",
+      resumo: "Lacuna de Natal inclusivo em Salvador e expansão nacional de panetones com restrição.",
       pontos: [
-        "Vitrine editorial de Natal 2026 em Salvador (BN Hall, 16/12/2026): 0 de 13 confeitarias artesanais listam panetone 100% sem glúten, sem leite e sem açúcar refinado.",
-        "Lista de 18 potenciais parceiros B2B pronta no Trello (com Raquel) + portfólio definitivo e tabela regressiva já atualizados.",
-        "Converter o tráfego orgânico de Reels do @amo.gooki (5.690 views em 5 dias) direto para pedidos no site e WhatsApp.",
-        "Referência de preços em Salvador (fatia funcional a R$ 28,90; panetones artesanais de R$ 38 a R$ 229) confirma espaço para margem saudável."
+        "Guia do BN Hall / Bahia Notícias (16/12/2026): 13 estabelecimentos de Salvador para encomendas de última hora; nenhum é 100% sem glúten, sem leite e sem açúcar refinado. Oportunidade de assessoria/PR local para Réveillon e Páscoa 2027.",
+        "Estadão Paladar (20/12/2026) avaliou 5 marcas de panetones para restrições alimentares, com estreia da Trattoria Avidità (Duplo Chocolate sem glúten a R$ 99 / 650g) e entrada inédita de grandes marcas.",
+        "Em 27/12 a Schär divulgou sobremesas sem glúten e sem leite para o Réveillon (Ric.com.br), confirmando o tema em alta. O Reel de 18/12 (Férias — 5 opções saudáveis) lidera alcance e comentários: 672 views, 414 de alcance, 14 comentários. Foco em encomendas para a mesa do Réveillon.",
+        "Tortarelli, na pauta de Salvador, publicou panetones de R$ 38 a R$ 159,90 em 250g–500g.",
+        "Lista de 18 potenciais parceiros B2B pronta no Trello (com Raquel) + portfólio definitivo e tabela regressiva já atualizados."
       ]
     },
     {
       id: "ameacas", nome: "Ameaças", nivel: "amarelo", dono: "Estrategista · Renato Vale",
-      resumo: "Caixa de dezembro justo, pico de 21–24/12 e concorrentes em pontos nobres.",
+      resumo: "Faltam R$ 345,92 para a meta, com 4 dias, e o @amo.gooki segue com a agenda vazia até 10/01/2027.",
       pontos: [
         "Mairoca inaugurou loja física no Corredor da Vitória (mar/2025), opera delivery na Pituba e lançou menu de Natal com 23 itens sem contaminação cruzada.",
         "Caco & Tal já ocupa vitrines B2B de shoppings em Salvador (Tea Shop no Salvador Shopping e Mundo Verde no Shopping Barra).",
-        "Janela de encomendas de Natal em Salvador fecha entre 20/12 e 21/12/2026 — atraso na publicação custa a receita sazonal.",
+        "O @amo.gooki esfriou depois do Natal: em 26/12, sem conteúdo, 100 visualizações e 1 conta engajada; em 27/12, apenas 1 story, 243 visualizações e 4 contas engajadas. A agenda do Metricool segue vazia até 10/01/2027, com o Réveillon dentro dessa janela.",
         "Vencimentos fiscais imediatos na HubNexxo em 18/12/2026 (INSS/IRRF da matriz e 13º INSS).",
-        "Consenso de 17/12/2026 (Lucra Gooki): folga de caixa justa, com sobra prevista de apenas R$ 2.099,41 (despesas de R$ 33.900,59 para meta de R$ 36.000) e a NF 265 cancelada (R$ 3.250,33) ainda em Contas a Receber no Omie.",
+        "Faturamento B2B na Biblioteca de NFs com as NFs 276 (R$ 149,40) e 277 (R$ 74,70) de 24/12: R$ 35.654,08 em 19 NFs válidas (99,04% da meta de R$ 36.000). Faltam R$ 345,92. Cliente Nutrimaster: 15 NFs / R$ 34.706,08. Poke Boss: 4 NFs / R$ 948,00.",
         "Consenso de 17/12/2026 (Cláudia + Estrategista): risco de travar no pico de 21–24/12 por falta de embalagem, insumo-chave ou gás, e gargalo de tempo da Ariane até o fim do estágio em 18/12."
       ]
     }
@@ -87,14 +89,14 @@
   var FAIXAS_MERCADO = [
     {
       rotulo: "Panetones artesanais em Salvador (13 casas · 16/12/2026)",
-      faixa: "R$ 38 – R$ 229",
-      detalhe: "0 de 13 oferecem versão 100% sem glúten, sem leite e sem açúcar refinado",
+      faixa: "R$ 38 – R$ 159,90",
+      detalhe: "0 de 13 oferecem versão 100% sem glúten, sem leite e sem açúcar refinado · Tortarelli R$ 38–159,90 em 250g–500g",
       pct: 92, destaque: true
     },
     {
-      rotulo: "Panetones nacionais com restrição (400g–500g · nov–dez/2026)",
-      faixa: "R$ 44,90 – R$ 119,90",
-      detalhe: "Mundo Verde R$ 44,90 · Belive R$ 74,90 · Di Mangiare R$ 74,95 · Biscoitê R$ 89,90 · Ofner R$ 119,90",
+      rotulo: "Panetone inclusivo nacional (Estadão Paladar · 20/12/2026)",
+      faixa: "R$ 99 / 650g",
+      detalhe: "Trattoria Avidità · Duplo Chocolate sem glúten · estreia elogiada no sabor, com ressalva de massa quebradiça",
       pct: 64, destaque: false
     },
     {
@@ -106,7 +108,7 @@
   ];
   var SINAIS_EXEMPLO = [
     {
-      id: "merc-mairoca", exemplo: false, prioridade: true, onde: "Salvador/BA",
+      id: "merc-mairoca", exemplo: false, prioridade: false, onde: "Salvador/BA",
       coleta: "17/12/2026",
       titulo: "Mairoca — loja no Corredor da Vitória + ceia natalina",
       resumo: "100% sem glúten/lactose, nutricionista à frente, 23 itens de Natal e delivery na Pituba.",
@@ -125,16 +127,16 @@
     },
     {
       id: "merc-natal-ssa", exemplo: false, prioridade: true, onde: "Salvador/BA",
-      coleta: "17/12/2026",
-      titulo: "Vitrine de Natal 2026 em Salvador sem opção inclusiva",
-      resumo: "13 confeitarias no BN Hall (16/12/2026) de R$ 38 a R$ 229 — 0 sem glúten e sem leite.",
-      posicionamento: "Levantamento editorial do Bahia Notícias (16/12/2026) reunindo 13 confeitarias artesanais de Salvador para encomendas de última hora de panetones e chocotones.",
-      mix: "Panetones tradicionais, trufados, brownietones e cookietones (Tortarelli, Isola, Coffeetown, Almacen Pepe, CamuCaju, Le Lapin, Priscilla Diniz, Craquelatto, entre outras).",
-      precos: "R$ 38 a R$ 229 (Tortarelli R$ 38–159,90; Isola R$ 100–120/500g; Coffeetown R$ 74,90–219; Almacen Pepe chocotone R$ 149,90/kg e pão doce diet R$ 209,90/kg; Le Lapin R$ 120–185).",
-      canais: "WhatsApp, sites próprios e retirada em loja; encomendas fecham entre 20/12 e 21/12/2026.",
-      forcas: "Presença na imprensa local e pedidos abertos até 20–21/12 com entrega rápida.",
-      lacuna: "Nenhuma das 13 casas listadas anuncia panetone/chocotone 100% sem glúten, sem leite e sem açúcar refinado — janela imediata para a Gooki publicar o Chocotone 380g e comunicar no Instagram.",
-      nota: "Em 16/12/2026 o BN Hall listou 13 casas de panetone artesanal em Salvador (R$ 38 a R$ 229), nenhuma 100% sem glúten, sem leite e sem açúcar refinado. Encomendas fecham em 20–21/12.",
+      coleta: "28/12/2026",
+      titulo: "Réveillon: sobremesas sem glúten e sem leite em alta",
+      resumo: "Em 27/12 a Schär divulgou sobremesas sem glúten e sem leite para o Réveillon (Ric.com.br), confirmando o tema em alta.",
+      posicionamento: "Guia do BN Hall / Bahia Notícias (16/12/2026) com 13 estabelecimentos de Salvador para encomendas de última hora de panetones artesanais.",
+      mix: "Panetones artesanais de última hora, com exemplos citados: Tortarelli, Craquelatto, Le Lapin na Pituba e Nanica.",
+      precos: "Tortarelli R$ 38–159,90 em 250g–500g.",
+      canais: "Pauta editorial local de Natal 2026. Nenhum dos 13 estabelecimentos listados é 100% sem glúten, sem leite e sem açúcar refinado.",
+      forcas: "A pauta já ocupou a imprensa local no pico do Natal, com lista prática de encomenda.",
+      lacuna: "Nenhum dos 13 estabelecimentos é 100% sem glúten, sem leite e sem açúcar refinado — oportunidade clara de assessoria/PR local para datas sazonais (Réveillon e Páscoa 2027).",
+      nota: "Leitura de 28/12/2026: em 27/12 a Schär divulgou sobremesas sem glúten e sem leite para o Réveillon (Ric.com.br), confirmando o tema em alta. No pós-Natal (25–26/12) não houve novos lançamentos nem alteração de preço verificados em concorrentes diretos sem glúten, sem leite e sem açúcar refinado em Salvador/BA. Em 16/12/2026 o BN Hall / Bahia Notícias listou 13 estabelecimentos de Salvador para encomendas de última hora de panetones artesanais (ex.: Tortarelli R$ 38–159,90 em 250g–500g; Craquelatto; Le Lapin na Pituba; Nanica). Nenhum deles é 100% sem glúten, sem leite e sem açúcar refinado.",
       fontes: [
         { nome: "Bahia Notícias / BN Hall — Panetones Natal 2026 Salvador (16/12/2026)", url: "https://www.bahianoticias.com.br/bnhall/noticia/11548-deixou-para-a-ultima-hora-confira-locais-para-encomendar-panetones-para-o-natal-em-salvador" }
       ]
@@ -172,22 +174,20 @@
       ]
     },
     {
-      id: "merc-panetone-br", exemplo: false, prioridade: false, onde: "Nacional",
-      coleta: "17/12/2026",
-      titulo: "Benchmark nacional de panetones com restrição (2026)",
-      resumo: "R$ 44,90 a R$ 119,90 (Mundo Verde, Belive, Di Mangiare, Biscoitê, Ofner e Schär).",
-      posicionamento: "Referências nacionais avaliadas no Folha Prova (26/11/2026) e varejo online de panetones para dietas com restrição alimentar.",
-      mix: "Panetones e chocotones 400g–500g com restrições de glúten, lactose e/ou sem açúcar refinado (incluindo fermentação natural da Schär, destaque em 10/12/2026).",
-      precos: "Mundo Verde R$ 44,90 (400g) · Belive R$ 74,90 (420g sem glúten/lactose/açúcar refinado) · Di Mangiare R$ 74,95 (500g sem glúten/leite) · Biscoitê R$ 89,90 (400g) · Ofner R$ 119,90 (500g, favorito da degustação).",
-      canais: "Redes próprias, empórios funcionais, Amazon BR e e-commerce nacional.",
-      forcas: "Distribuição nacional e referência clara de preço e qualidade sensorial (umidade da massa e equilíbrio do chocolate foram os critérios decisivos no Folha Prova).",
-      lacuna: "A maioria das grandes marcas corta só 1 ou 2 alergênicos ou perde umidade na massa; a Gooki reúne os três pilares (sem glúten, sem leite e sem açúcar refinado) com produção artesanal fresca em Salvador.",
-      nota: "Preços nacionais de panetones com restrição em nov–dez/2026 vão de R$ 44,90 (Mundo Verde) a R$ 119,90 (Ofner), com Belive (420g) a R$ 74,90 e Di Mangiare (500g) a R$ 74,95.",
+      id: "merc-panetone-br", exemplo: false, prioridade: true, onde: "Nacional",
+      coleta: "26/12/2026",
+      titulo: "Expansão de panetones inclusivos no Natal 2026",
+      resumo: "Estadão Paladar (20/12) avaliou 5 marcas, com estreia da Avidità; Donas do Fuê no Correio Braziliense (19/12).",
+      posicionamento: "No Natal 2026, a imprensa nacional passou a tratar panetone inclusivo como pauta de ceia: degustação às cegas do Estadão Paladar (20/12/2026) e destaque da Donas do Fuê no Correio Braziliense (19/12/2026).",
+      mix: "Estadão Paladar avaliou 5 marcas de panetones para restrições alimentares, com estreia da Trattoria Avidità no Duplo Chocolate sem glúten. Donas do Fuê (Brasília) posiciona ceia e festa sem renúncia: sem glúten, sem leite, sem ovo e sem açúcar refinado.",
+      precos: "Trattoria Avidità Duplo Chocolate sem glúten: R$ 99 / 650g.",
+      canais: "Pauta nacional em Estadão Paladar e Correio Braziliense.",
+      forcas: "Entrada inédita de grandes marcas e prova de sabor em degustação às cegas; a Avidità foi elogiada no sabor, com ressalva de massa quebradiça.",
+      lacuna: "A Gooki reúne os três pilares (sem glúten, sem leite e sem açúcar refinado) com produção artesanal em Salvador e pode ocupar a mesma pauta sazonal com assessoria/PR para Réveillon e Páscoa 2027.",
+      nota: "Degustação às cegas do Estadão Paladar (20/12/2026) avaliou 5 marcas de panetones para restrições alimentares (ex.: estreia da Trattoria Avidità com Duplo Chocolate sem glúten a R$ 99 / 650g, elogiado no sabor com ressalva de massa quebradiça) e apontou entrada inédita de grandes marcas. No Correio Braziliense (19/12/2026), a Donas do Fuê (Brasília) ganhou destaque com posicionamento de ceia e festa sem renúncia (sem glúten, sem leite, sem ovo e sem açúcar refinado).",
       fontes: [
-        { nome: "Guia Folha — Degustação Panetones com restrição (26/11/2026)", url: "https://guia.folha.uol.com.br/guloseimas/2026/11/panetones-sem-acucar-ou-lactose-surpreendem-no-sabor-e-disfarcam-restricoes-em-degustacao.shtml" },
-        { nome: "Empório Quatro Estrelas — Belive 420g (R$ 74,90)", url: "https://www.emporioquatroestrelas.com.br/products/panettone-zero-acucar-sem-gluten-e-lactose-com-frutas-cristalizadas-420g-belive17988-1" },
-        { nome: "Amazon BR — Di Mangiare 500g (R$ 74,95)", url: "https://www.amazon.com.br/Panetone-500g-Sem-Gl%C3%BAten-Leite/dp/B0CM7WJBLP" },
-        { nome: "Curitiba Honesta — Panettone Schär (10/12/2026)", url: "https://curitibahonesta.com.br/panettone-sem-gluten-e-sem-lactose-da-schar-e-elaborado-com-fermentacao-natural/" }
+        { nome: "Estadão Paladar — Degustação de panetones para restrições alimentares (20/12/2026)", url: "https://www.estadao.com.br/paladar/comida/sem-gluten-sem-lactose-sem-acucar-mas-com-sabor-assista-ao-video-da-degustacao-as-cegas/" },
+        { nome: "Correio Braziliense — Donas do Fuê, ceia e festa sem renúncia (19/12/2026)", url: "https://blogs.correiobraziliense.com.br/marcas-e-negocios/2026/12/19/sabores-sem-gluten-acucar-leite-e-ovo/" }
       ]
     },
     {
@@ -225,11 +225,11 @@
     }
   ];
   var NOME_SUG = {
-    teto: "do teto de produção e do funil de Natal",
-    caixa: "do caixa B2B e do Omie",
-    ofensiva: "da ofensiva relâmpago de Natal",
+    teto: "do fechamento da meta de dezembro",
+    caixa: "de destravar a agenda de Réveillon e Casa de Praia",
+    ofensiva: "dos combos de casa de praia e Réveillon",
     grade: "da grade única de produção",
-    medicao: "da medição após liberar o site",
+    medicao: "da medição do alcance após o jejum de posts",
     alertas: "dos alertas sinceros da equipe",
     site: "do site trancado",
     natal: "de Natal da loja",
@@ -244,33 +244,33 @@
       id: "teto",
       selo: "Prioridade 1 · Urgente",
       nivel: "vermelho",
-      eixos: ["Operação", "Vendas", "Digital"],
+      eixos: ["Finanças", "Vendas", "Operação"],
       swot: "Ameaças",
       impacto: "Alto",
       esforco: "Baixo",
-      titulo: "1. Travar teto de produção e desviar o funil de Natal",
-      resumo: "Hoje (17–20/12): confirmar estoque antes de divulgar e levar a bio do @amo.gooki direto ao WhatsApp.",
-      dado: "Consenso de 17/12/2026 (Cláudia + Estrategista + Digi): não divulgar antes de confirmar o estoque físico e a capacidade real. Há itens críticos de operação e compra em aberto (papel manteiga, embalagens para pastel e bolo, caixa para salgado, stevia, extrato de panetone, forma de muffin 60 e gás). A loja está com o Chocotone 380g esgotado e 4 pedidos pendentes somando R$ 468,70. Enquanto gooki.com.br segue trancado pelo Force Login (0 visitas vindas do Instagram, com 5.690 views recentes no @amo.gooki), cada clique que vai para o site se perde. A Digi também apontou clientes perguntando preço no WhatsApp e esperando horas.",
-      acao: "Fazer hoje ou amanhã cedo uma checagem física rápida de insumos de Natal, embalagens e gás para definir o teto máximo de unidades produzíveis até 21/12 e decidir se repõe ou mantém pausado o Chocotone 380g na loja. Em paralelo, hoje: trocar o link da bio do @amo.gooki por WhatsApp direto (wa.me/5571999331838) com mensagem pronta de encomenda de Natal, ativar respostas rápidas salvas com cardápio e preços (meta de resposta em até 1 hora), retomar os 4 pedidos pendentes e, com aprovação da Ariane, liberar gooki.com.br (tirar o Force Login ou redirecionar para loja.gooki.com.br).",
-      passo: "Checagem física com a Cláudia e troca do link da bio para o WhatsApp hoje, antes de qualquer divulgação.",
-      especialista: "Cláudia · Estrategista · Digi",
-      medir: "Teto de produção até 21/12 definido, decisão sobre o Chocotone 380g registrada, bio apontando para o WhatsApp, respostas em até 1 hora e 4 pedidos pendentes retomados."
+      titulo: "1. Publicar hoje ou amanhã encomendas para a mesa do Réveillon",
+      resumo: "Publicar hoje (28/12) ou amanhã (29/12) 1 Reel ou story da Gooki com encomendas para a mesa do Réveillon, com prazo para pedir.",
+      dado: "Leitura de 28/12/2026: o @amo.gooki esfriou depois do Natal. Em 26/12 não houve conteúdo (100 visualizações, 1 conta engajada) e em 27/12 saiu apenas 1 story (243 visualizações, 4 contas engajadas), com 4.143 seguidores. A agenda do Metricool está vazia até 10/01/2027, e o Réveillon está dentro dessa janela. Em 27/12 a Schär divulgou sobremesas sem glúten e sem leite para o Réveillon (Ric.com.br), confirmando o tema em alta.",
+      acao: "Publicar hoje (28/12) ou amanhã (29/12) 1 Reel ou story da Gooki com encomendas para a mesa do Réveillon: sobremesas sem glúten, sem leite e sem açúcar refinado, com prazo para pedir.",
+      passo: "Publicar o Reel ou o story com o prazo de encomenda para a mesa do Réveillon.",
+      especialista: "Digi · Estrategista",
+      medir: "1 Reel ou story da Gooki publicado em 28/12 ou 29/12 com encomendas para a mesa do Réveillon e prazo para pedir."
     },
     {
       id: "caixa",
       selo: "Prioridade 2 · Urgente",
       nivel: "vermelho",
-      eixos: ["Finanças"],
+      eixos: ["Digital", "Vendas"],
       swot: "Ameaças",
       impacto: "Alto",
       esforco: "Baixo",
-      titulo: "2. Destravar caixa B2B e limpar distorção no Omie",
-      resumo: "Sobra prevista de dezembro: apenas R$ 2.099,41. NF 265 cancelada ainda aparece em Contas a Receber.",
-      dado: "Consenso de 17/12/2026 (Lucra Gooki): a folga de caixa de dezembro é justa. O orçamento no Omie prevê R$ 33.900,59 de despesas (já incluindo R$ 8.000 de distribuição de lucros) para uma meta de R$ 36.000 (mínimo R$ 34.000), deixando sobra prevista de apenas R$ 2.099,41. A divergência fiscal de NCM/CFOP dos panetones e chocotones 120g (R$ 24,90 na cliente NutriMaster) gerou pendência nas NFs 256, 263, 264 e 265. A NF 265 cancelada (R$ 3.250,33) ainda aparece em aberto em Contas a Receber no Omie. Não dá para misturar faturado com dinheiro recebido.",
-      acao: "Alinhar com o contador a divergência de NCM/CFOP dos panetones e chocotones 120g (NFs 256, 263, 264 e 265), emitir a NF 267/1 Alphaville (R$ 3.304,19) assim que Sebrae/SEFAZ normalizar, definir o rascunho de R$ 99,60 e limpar no Omie a NF 265 cancelada (R$ 3.250,33) para não gerar falsa sensação de meta batida ou caixa disponível.",
-      passo: "Falar com o contador sobre NCM/CFOP e conferir no Omie a baixa da NF 265 cancelada.",
+      titulo: "2. Fechar a meta de dezembro: faltam R$ 345,92",
+      resumo: "Biblioteca de NFs: R$ 35.654,08 de R$ 36.000,00 (99,04%). Faltam R$ 345,92 e restam 4 dias.",
+      dado: "Leitura de 28/12/2026: a Biblioteca de NFs soma R$ 35.654,08 de R$ 36.000,00 (99,04%), em 19 NFs válidas, com as NFs 276 (R$ 149,40) e 277 (R$ 74,70) de 24/12. Faltam R$ 345,92 e restam 4 dias. Cliente Nutrimaster: 15 NFs / R$ 34.706,08. Poke Boss: 4 NFs / R$ 948,00. Não misturar faturado com dinheiro recebido.",
+      acao: "Até 31/12, fechar os R$ 345,92 restantes com encomendas para a mesa do Réveillon, sem glúten, sem leite e sem açúcar refinado. Manter a cliente Nutrimaster e o Poke Boss no radar B2B.",
+      passo: "Conferir a Biblioteca de NFs e definir a oferta que cobre os R$ 345,92.",
       especialista: "Lucra Gooki",
-      medir: "Pendência de NCM/CFOP resolvida, NF 267/1 emitida, rascunho de R$ 99,60 definido e NF 265 cancelada fora de Contas a Receber no Omie."
+      medir: "Faturamento de dezembro chega a R$ 36.000, com os R$ 345,92 restantes registrados em NF válida."
     },
     {
       id: "ofensiva",
@@ -280,13 +280,13 @@
       swot: "Oportunidades",
       impacto: "Alto",
       esforco: "Médio",
-      titulo: "3. Ofensiva relâmpago de Natal (18–21/12)",
-      resumo: "Só depois de confirmar o teto com a Cláudia: venda direta com margem cheia + reposição para clientes B2B.",
-      dado: "Consenso de 17/12/2026 (Estrategista + Lucra Gooki): a janela de encomendas de Natal fecha em 20–21/12. No levantamento do BN Hall (16/12/2026), 0 de 13 confeitarias artesanais de Salvador oferecem panetone 100% sem glúten, sem leite e sem açúcar refinado. A venda direta tem margem maior do que o atacado/B2B e ajuda a fechar a meta de R$ 36.000 sem comprimir o resultado. O Estrategista alertou: fazer campanha enquanto o Chocotone 380g está zerado e gooki.com.br dá Force Login queima demanda e frustra cliente.",
-      acao: "Só após confirmar o teto de produção com a Cláudia: capturar margem cheia na venda direta (@amo.gooki + WhatsApp), destacando o diferencial exclusivo de panetone 100% sem glúten, sem leite e sem açúcar refinado, e oferecer reforço de reposição de Natal para clientes B2B (incluindo a cliente NutriMaster). A execução deve depender o mínimo possível da Ariane, que está na reta final do estágio até 18/12.",
-      passo: "Aguardar o teto confirmado na Prioridade 1 e então preparar a comunicação de venda direta e a oferta de reposição B2B, com aprovação da Ariane.",
+      titulo: "3. Combos de casa de praia, viagem e mesa de Réveillon",
+      resumo: "Oferta até 31/12 com combos práticos sem glúten, sem leite e sem açúcar refinado, alinhada à sequência de conteúdo.",
+      dado: "Leitura de 28/12/2026: em 27/12 a Schär divulgou sobremesas sem glúten e sem leite para o Réveillon (Ric.com.br), confirmando o tema em alta. No BN Hall / Bahia Notícias (16/12/2026), 0 de 13 estabelecimentos de Salvador são 100% sem glúten, sem leite e sem açúcar refinado. A @arianefaleiro teve 470 visualizações em 26/12 e 366 em 27/12, e tem 1 post agendado para 28/12 às 10h.",
+      acao: "Casar a sequência de Réveillon e Casa de Praia com a oferta de combos práticos para casa de praia, viagens e mesa de Réveillon, destacando itens 100% sem glúten, sem leite e sem açúcar refinado. Manter a cliente NutriMaster no radar de reposição B2B. Agendar também o mínimo na @arianefaleiro.",
+      passo: "Alinhar a oferta de combos com a grade 26–30/12 nas duas marcas do Metricool.",
       especialista: "Estrategista · Lucra Gooki",
-      medir: "Pedidos de Natal na venda direta e reposições B2B confirmadas entre 18 e 21/12, dentro do teto de produção."
+      medir: "Pedidos de combo entre 25/12 e 31/12 e grade mínima agendada nas duas marcas."
     },
     {
       id: "grade",
@@ -297,8 +297,8 @@
       impacto: "Alto",
       esforco: "Médio",
       titulo: "4. Grade única de produção por lote e janelas de entrega",
-      resumo: "Consolidar pedidos de todos os canais em fila única até 24/12.",
-      dado: "Consenso de 17/12/2026 (Cláudia): os pedidos estão espalhados em vários canais (WhatsApp, loja, Poke e NutriMaster) e há itens fora do padrão (\"Outro\" ou receita específica). Organizar a cozinha por lote de receita/forno e agrupar entregas de motoboy por janela/região (junto com rotas recorrentes como Poke e entregas da cliente NutriMaster) reduz atraso, troca de pedido e retrabalho no pico de 21–24/12.",
+      resumo: "Consolidar pedidos de todos os canais em fila única na semana de Réveillon e Casa de Praia.",
+      dado: "Leitura de 28/12/2026: a janela de Réveillon e Casa de Praia ainda pede fila única. Os pedidos seguem espalhados em vários canais (WhatsApp, loja, Poke e a cliente NutriMaster). Organizar a cozinha por lote de receita/forno e agrupar entregas de motoboy por janela/região reduz atraso, troca de pedido e retrabalho.",
       acao: "Consolidar todos os pedidos confirmados até 24/12 com data, janela de horário, retirada ou motoboy e variação de receita, usando essa lista como fila única da cozinha e da etiquetagem (BarTender).",
       passo: "Montar a lista única de pedidos confirmados até 24/12 com data, janela e tipo de entrega.",
       especialista: "Cláudia",
@@ -314,7 +314,7 @@
       esforco: "Médio",
       titulo: "5. Medição completa após liberar gooki.com.br",
       resumo: "UTM em todos os links, GA4 e Pixel da Meta com evento de compra.",
-      dado: "Consenso de 17/12/2026 (Digi): o alcance está crescendo, mas o caminho até a venda está quebrado e as 5.690 views recentes do @amo.gooki não viram venda que dê para medir. Liberar o site depende de aprovação da Ariane.",
+      dado: "Leitura de 28/12/2026 (Digi): o @amo.gooki esfriou depois do Natal, com 100 visualizações e 1 conta engajada em 26/12 e 243 visualizações e 4 contas engajadas em 27/12. A agenda do Metricool segue vazia até 10/01/2027. Sem UTM, GA4 e Pixel, esse alcance não vira venda mensurável. Liberar o site depende de aprovação da Ariane.",
       acao: "Depois da aprovação da Ariane para liberar gooki.com.br: colocar UTM em todos os links (bio, stories, WhatsApp e campanhas) e instalar o GA4 e o Pixel da Meta com o evento de compra.",
       passo: "Após a liberação do site, marcar os links com UTM e instalar GA4 e Pixel da Meta.",
       especialista: "Digi",
@@ -329,13 +329,13 @@
       impacto: "Alto",
       esforco: "—",
       alerta: true,
-      titulo: "Alertas sinceros da equipe (17/12)",
-      resumo: "4 avisos: não divulgar antes de consertar, caixa justo, WhatsApp lento e pico de 21–24/12.",
-      dado: "1. Não divulgar antes de consertar estoque e site (Estrategista): campanha com o Chocotone 380g zerado e gooki.com.br em Force Login queima demanda e frustra cliente. 2. Folga de caixa de apenas R$ 2.099,41 e NF 265 cancelada (R$ 3.250,33) ainda em Contas a Receber no Omie (Lucra Gooki). 3. Respostas demoradas no WhatsApp estão perdendo venda: clientes perguntando preço e esperando horas (Digi). 4. Risco de travar no pico de 21–24/12 por falta de embalagem, insumo-chave ou gás (Cláudia), somado ao gargalo de tempo da Ariane na reta final do estágio até 18/12 (Estrategista).",
-      acao: "Resolver primeiro as Prioridades 1 e 2 antes de ampliar a divulgação de Natal.",
-      passo: "Rever estes alertas no consenso semanal da equipe, às quartas-feiras.",
+      titulo: "Alertas sinceros da equipe (28/12)",
+      resumo: "4 avisos: publicar encomendas de Réveillon hoje ou amanhã, faltam R$ 345,92 com 4 dias, @amo.gooki esfriou e agenda vazia até 10/01.",
+      dado: "1. Prioridade: publicar hoje (28/12) ou amanhã (29/12) 1 Reel ou story da Gooki com encomendas para a mesa do Réveillon (sobremesas sem glúten, sem leite e sem açúcar refinado), com prazo para pedir. 2. Meta de dezembro: R$ 35.654,08 de R$ 36.000,00 (99,04%). Faltam R$ 345,92 e restam 4 dias. 3. O @amo.gooki esfriou depois do Natal: 26/12 sem conteúdo (100 visualizações, 1 conta engajada) e 27/12 apenas 1 story (243 visualizações, 4 contas engajadas), com 4.143 seguidores. Agenda do Metricool vazia até 10/01, com o Réveillon dentro dessa janela. 4. A @arianefaleiro teve 470 visualizações em 26/12 e 366 em 27/12, com 1 post agendado para 28/12 às 10h.",
+      acao: "Publicar hoje (28/12) ou amanhã (29/12) 1 Reel ou story da Gooki com encomendas para a mesa do Réveillon e prazo para pedir, e fechar os R$ 345,92 até 31/12.",
+      passo: "Rever estes alertas depois de fechar a oferta da meta e agendar a grade.",
       especialista: "Estrategista · Lucra Gooki · Digi · Cláudia",
-      medir: "Alertas resolvidos ou reavaliados na próxima rodada de consenso."
+      medir: "Meta de R$ 36.000 fechada e grade 26–30/12 agendada no Metricool."
     }
   ];
 
@@ -804,7 +804,7 @@
     var vis = filtrarSugestoes(lista, { status: ctx.status, eixo: ctx.eixo, swot: ctx.swot });
     var pulsa = pulsosSugestao(vis), h = "", i, s;
     h += '<section><h2>Sugestões estratégicas</h2>';
-    h += '<p class="radar-tag">' + esc(RADAR_ATUALIZADO) + ' · 1ª Rodada de Consenso da Equipe Gooki (17/12/2026)</p>';
+    h += '<p class="radar-tag">' + esc(RADAR_ATUALIZADO) + ' · Leitura de ' + esc(LEITURA) + '</p>';
     h += '<p class="nota">Toque na SWOT ou num card para abrir os dados completos. A decisão fica neste celular.</p>';
     h += htmlSwotResumo();
     h += htmlSemaforo(semaforo(lista), ctx.eixo);
@@ -1133,8 +1133,10 @@
     return h;
   }
   function htmlRedes(ctx) {
-    var marca = MARCAS[ctx.marca], met = metricasDe(ctx.store, ctx.marca), h = "";
-    h += '<section><h2>Redes sociais</h2><p class="nota">Leitura de ' + LEITURA + ". Só a Gooki e @arianefaleiro.</p>";
+    var marca = MARCAS[ctx.marca], met = metricasDe(ctx.store, ctx.marca), h = "", gooki = marca.id === "9014316";
+    h += '<section><h2>Redes sociais</h2>';
+    h += '<p class="radar-tag">' + esc(RADAR_ATUALIZADO) + "</p>";
+    h += '<p class="nota">Leitura de ' + LEITURA + " · 08h27 America/Bahia. Metricool de 26/12 e 27/12. Só a Gooki e @arianefaleiro.</p>";
     h += '<div class="chips" role="tablist" aria-label="Marca">';
     ORDEM_MARCAS.forEach(function (id) {
       var m = MARCAS[id];
@@ -1144,19 +1146,40 @@
     h += '<div class="box-suave"><p class="lead">' + esc(marca.nome) + "</p>";
     h += '<p class="sub">Identificador ' + esc(marca.id) + " · " + esc(marca.arroba) + "</p>";
     h += '<p>Redes conectadas: ' + esc(marca.redes.join(", ")) + ".</p></div>";
-    h += '<div class="scard nv-amarelo"><span class="tt"><span class="ponto-alerta pulso" aria-hidden="true"></span>0 posts agendados</span>';
-    h += "<span class=\"sub\">De " + LEITURA + " a " + AGENDA_ATE + ".</span></div>";
-    if (marca.id === "9014316") {
-      h += '<div class="box-suave"><p class="lead">Melhores horários no Instagram · Bahia</p><div class="horas">';
-      HORARIOS_GOOKI.forEach(function (hora, i) {
-        var alt = [64, 44, 28][i], cor = ["#C4B09A", "#DDD0C2", "#EFE6DC"][i];
-        h += '<div class="hora"><i style="height:' + alt + "px;background:" + cor + '"></i><span>' + hora + "h</span></div>";
-      });
-      h += '</div><p class="nota">A altura mostra só a ordem desta leitura (20h, depois 19h, depois 18h). Não é alcance.</p></div>';
+    if (gooki) {
+      h += '<div class="scard nv-vermelho"><span class="tt"><span class="ponto-alerta pulso" aria-hidden="true"></span>Agenda Metricool vazia até 10/01</span>';
+      h += '<span class="sub">Agenda do Metricool do @amo.gooki vazia até 10/01, com o Réveillon dentro dessa janela.</span>';
+      h += '<span class="sub">Esfriou depois do Natal: 26/12 sem conteúdo (100 visualizações, 1 conta engajada); 27/12 apenas 1 story (243 visualizações, 4 contas engajadas).</span></div>';
+      h += '<div class="box-suave"><p class="lead">Instagram · @amo.gooki</p>';
+      h += '<div class="lin"><span>24/12 consolidado · seguidores</span><b>4.142 · +2/−1</b></div>';
+      h += '<div class="lin"><span>24/12 · views · alcance · engajadas</span><b>639 (antes 621) · 215 (antes 205) · 45 (antes 42)</b></div>';
+      h += '<div class="lin"><span>24/12 · conteúdos</span><b>4 · 1 Reel + 3 Stories</b></div>';
+      h += '<div class="lin"><span>28/12 · seguidores</span><b>4.143</b></div>';
+      h += '<div class="lin"><span>26/12 · sem conteúdo · visualizações · contas engajadas</span><b>100 · 1</b></div>';
+      h += '<div class="lin"><span>27/12 · apenas 1 story · visualizações · contas engajadas</span><b>243 · 4</b></div>';
+      h += '<p class="nota">TikTok @amo.gooki: 3 seguidores, 0 vídeos.</p></div>';
+      h += '<div class="box-suave"><p class="lead">Reels atualizados</p>';
+      h += '<div class="lin"><span>24/12 · Feliz Natal</span><b>291 views · 194 alcance · 56 interações · 45 curtidas · 8 comentários · 2 salvamentos · 1 compartilhamento · 28,87%</b></div>';
+      h += '<div class="lin"><span>23/12 · Casa de Praia</span><b>414 views · 128 alcance · 23 interações · 20 curtidas · 1 comentário · 2 salvamentos · 17,97%</b></div>';
+      h += '<div class="lin"><span>18/12 · Férias — 5 opções saudáveis</span><b>672 views · 414 alcance · 66 interações · 50 curtidas · 14 comentários · 2 salvamentos · 15,94% · líder</b></div></div>';
+      h += '<div class="box-suave"><p class="lead">Melhor horário no Instagram · America/Bahia</p>';
+      h += "<p>Pico às 19h aos sábados (2.250). Janela forte 18h–20h e 12h.</p>";
+      h += '<p class="nota">O número 2.250 é o índice de melhor horário do Metricool. Não é alcance.</p></div>';
     } else {
-      h += '<div class="box-suave"><p class="lead">Melhores horários</p><p class="obs">A coletar na próxima leitura.</p></div>';
+      h += '<div class="scard nv-amarelo"><span class="tt"><span class="ponto-alerta pulso" aria-hidden="true"></span>1 post agendado</span>';
+      h += '<span class="sub">1 post agendado para 28/12 às 10h na @arianefaleiro.</span></div>';
+      h += '<div class="box-suave"><p class="lead">Instagram · @arianefaleiro</p>';
+      h += '<div class="lin"><span>24/12 consolidado · seguidores</span><b>573</b></div>';
+      h += '<div class="lin"><span>24/12 · views · alcance · engajadas</span><b>645 (antes 582) · 89 (antes 83) · 47 (antes 43)</b></div>';
+      h += '<div class="lin"><span>26/12 · visualizações</span><b>470</b></div>';
+      h += '<div class="lin"><span>27/12 · visualizações</span><b>366</b></div>';
+      h += '<div class="lin"><span>Agenda</span><b>1 post agendado para 28/12 às 10h</b></div>';
+      h += '<p class="nota">TikTok @arianefaleiro: 28 seguidores, 0 vídeos.</p></div>';
+      h += '<div class="box-suave"><p class="lead">Melhores horários no Instagram</p>';
+      h += "<p>" + esc(HORARIOS_ARIANE.join(" · ")) + ".</p>";
+      h += '<p class="nota">Faixa 10h–12h na leitura anterior. Não é alcance.</p></div>';
     }
-    h += '<button type="button" class="scard nv-verde" data-act="metricas"><span class="tt">Métricas da semana</span>';
+    h += '<button type="button" class="scard nv-verde" data-act="metricas" style="width:100%"><span class="tt">Anotar métricas desta leitura</span>';
     h += '<span class="sub">Alcance: ' + esc(met && met.alcance ? met.alcance : "A preencher") + "</span>";
     h += '<span class="sub">Seguidores: ' + esc(met && met.seguidores ? met.seguidores : "A preencher") + "</span>";
     h += '<span class="sub">Cliques / UTM: ' + esc(met && met.cliques ? met.cliques : "A preencher") + "</span></button>";
@@ -1182,7 +1205,7 @@
     var nacional = todos.filter(function (s) { return s.onde === "Nacional"; });
     var h = '<section><h2>Mercado e concorrência</h2>';
     h += '<p class="radar-tag">' + esc(RADAR_ATUALIZADO) + '</p>';
-    h += '<p class="nota">A NutriMaster é cliente e não entra como concorrente. Toque nos cards para preços, lacunas e fontes verificadas.</p>';
+    h += '<p class="nota">A NutriMaster é cliente e não entra como concorrente. Em 27/12 a Schär divulgou sobremesas sem glúten e sem leite para o Réveillon (Ric.com.br), confirmando o tema em alta. Toque nos cards para preços, lacunas e fontes verificadas.</p>';
     h += '<div class="faixas" aria-label="Faixas de preço observadas">';
     h += '<p class="faixas-tt">Faixas de preço e lacunas verificadas</p>';
     FAIXAS_MERCADO.forEach(function (f) {
@@ -1203,9 +1226,10 @@
     });
     h += '</div><h3 class="sub-sec">Referências nacionais · Benchmarks Brasil</h3><div class="grade">';
     nacional.forEach(function (s) {
-      h += '<button type="button" class="scard nv-verde" data-act="sinal" data-id="' + esc(s.id) + '">';
-      h += '<span class="selo swot">' + esc(s.onde) + '</span>';
-      h += '<span class="tt">' + esc(s.titulo) + '</span>';
+      var nv = s.prioridade ? "vermelho" : "verde";
+      h += '<button type="button" class="scard nv-' + nv + '" data-act="sinal" data-id="' + esc(s.id) + '">';
+      h += '<span class="selo swot">' + (s.prioridade ? "Prioridade · " : "") + esc(s.onde) + '</span>';
+      h += '<span class="tt">' + (s.prioridade ? '<span class="ponto-alerta pulso" aria-hidden="true"></span>' : "") + esc(s.titulo) + '</span>';
       h += '<span class="sub">' + esc(s.resumo || s.onde) + '</span></button>';
     });
     h += '</div><h3 class="sub-sec">Seus sinais para a equipe</h3>';
