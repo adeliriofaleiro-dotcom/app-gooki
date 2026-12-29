@@ -42,7 +42,7 @@ assert.strictEqual(res.canceladas, 2);
 assert.strictEqual(res.ativas, B.NOTAS.length - 2);
 
 // Filtros e busca
-assert.ok(B.buscar(B.NOTAS, "267", "todas").length === 1);
+assert.ok(B.buscar(B.NOTAS, "267", "todas").some(function (x) { return Number(x.numero) === 267; }));
 assert.ok(B.buscar(B.NOTAS, "", "alphaville").every(function (x) { return /alphaville/i.test(x.cliente); }));
 assert.ok(B.buscar(B.NOTAS, "", "pituba").every(function (x) { return /nutrimaster pituba/i.test(x.cliente); }));
 assert.ok(B.buscar(B.NOTAS, "", "barra").every(function (x) { return /nutrimaster barra/i.test(x.cliente); }));
