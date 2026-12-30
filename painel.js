@@ -196,6 +196,18 @@
       etapas: ["agora", "espera", "espera", "espera"]
     },
     {
+      id: "psiconutricao", nome: "Psiconutrição — Plano PDCA", horizonte: "30", area: "Digital", prioridade: "media",
+      agora: "Em planejamento",
+      porque: "Plano PDCA da venda de conteúdos de psiconutrição, com Ariane e André como formandos.",
+      etapas: ["agora", "espera", "espera", "espera"]
+    },
+    {
+      id: "automacao-ia", nome: "Automação com IA para Pequenos Negócios — Plano PDCA", horizonte: "30", area: "Digital", prioridade: "media",
+      agora: "Em planejamento",
+      porque: "Plano PDCA da oferta de automatizar o negócio com IA, com meta mensal de faturamento.",
+      etapas: ["agora", "espera", "espera", "espera"]
+    },
+    {
       id: "painel", nome: "Painel Geral", horizonte: "30", area: "Operação", prioridade: "alta",
       agora: "Acompanhar o uso",
       porque: "A Ariane vê pedidos, estoque, recompra e o mapa num relance, no celular.",
@@ -289,6 +301,8 @@
       if (resto === "nm" || resto === "pedidos") return "Abriu Pedidos NutriMaster";
       if (resto === "lucra") return "Abriu o Relatório Lucra";
       if (resto === "estoque") return "Abriu o Controle de Estoque";
+      if (resto === "psiconutricao") return "Abriu Psiconutrição — Plano PDCA";
+      if (resto === "automacao-ia") return "Abriu Automação com IA para Pequenos Negócios — Plano PDCA";
       sol = acharSolucao(resto);
       if (sol) return "Abriu o detalhe da ferramenta " + sol.nome;
       return "Abriu um link";
@@ -308,7 +322,9 @@
     { id: "bartender", nome: "BarTender e impressora", status: "noar", tipo: "local", obs: "Arquivo PaoMultigraos.btw, impressora ELGIN L42PRO. Abre no computador da produção, não no celular.", quem: "Quem imprime a etiqueta na produção.", oQue: "Etiqueta do pão multigrãos no programa BarTender 2016.", dados: "No computador da produção, no arquivo PaoMultigraos.btw." },
     { id: "sebrae", nome: "Emissor NF-e Sebrae", status: "noar", tipo: "url", url: "https://emissornfe.sebrae.com.br/", quem: "Ariane, na hora de emitir a nota.", oQue: "Onde a nota da NutriMaster é emitida, com os nomes do Relatório Lucra.", dados: "No emissor do Sebrae, na conta da empresa." },
     { id: "omie", nome: "Omie", status: "andamento", tipo: "url", url: "https://app.omie.com.br/", obs: "Ainda é o sistema de hoje. A troca está em espera, no mapa.", quem: "Ariane e o financeiro.", oQue: "O sistema que a Gooki usa hoje, enquanto o sistema próprio espera.", dados: "Na conta Omie da Gooki." },
-    { id: "trello", nome: "Trello", status: "noar", tipo: "url", url: "https://trello.com/", quem: "Ariane e a equipe.", oQue: "Quadros de tarefas da Gooki.", dados: "Na conta Trello da Gooki." }
+    { id: "trello", nome: "Trello", status: "noar", tipo: "url", url: "https://trello.com/", quem: "Ariane e a equipe.", oQue: "Quadros de tarefas da Gooki.", dados: "Na conta Trello da Gooki." },
+    { id: "psiconutricao", nome: "Psiconutrição — Plano PDCA", status: "andamento", tipo: "psico", quem: "Ariane e André.", oQue: "Plano PDCA da venda de conteúdos de psiconutrição: público, campanhas, métricas e revisão.", dados: "Nesta página estática da Gestão. Anotações de CHECK, ACT e cronograma ficam neste celular." },
+    { id: "automacao-ia", nome: "Automação com IA para Pequenos Negócios — Plano PDCA", status: "andamento", tipo: "auto", quem: "Ariane.", oQue: "Plano PDCA da oferta de automatizar o negócio com IA: mercado, campanhas, métricas e revisão.", dados: "Nesta página estática da Gestão. Anotações de CHECK, ACT e cronograma ficam neste celular." }
   ];
   function acharSolucao(id) {
     var i;
@@ -323,6 +339,8 @@
     if (s.tipo === "lucra") return "nutrimaster.html?k=" + k + "&aba=relatorio&v=20261217a";
     if (s.tipo === "estoque") return "index.html?k=" + k + "#inicio";
     if (s.tipo === "pedidos") return "entregas.html?k=" + k;
+    if (s.tipo === "psico") return "psiconutricao.html?k=" + k;
+    if (s.tipo === "auto") return "automacao-ia.html?k=" + k;
     if (s.tipo === "url") return s.url || "";
     return "";
   }
@@ -452,6 +470,8 @@
     var k = encodeURIComponent(K);
     var links = [
       ["painel.html?k=" + k, "📊 Painel", true],
+      ["psiconutricao.html?k=" + k, "Psiconutrição", false],
+      ["automacao-ia.html?k=" + k, "Automação IA", false],
       ["index.html?k=" + k + "#inicio", "Estoque", false],
       ["index.html?k=" + k + "#entrada", "Entrada", false],
       ["index.html?k=" + k + "#comprar", "Comprar", false],
