@@ -19,7 +19,8 @@ assert.strictEqual(M.META_DEZ, 36000);
 
 var meta = M.metaDezembro();
 assert.strictEqual(meta.faturamento.valor, soma);
-assert.strictEqual(meta.falta, Math.round((36000 - soma) * 100) / 100);
+assert.strictEqual(meta.falta, Math.max(0, Math.round((36000 - soma) * 100) / 100));
+assert.strictEqual(meta.bateu, soma >= 36000);
 assert.ok(meta.pct > 90);
 
 var store = M.vazio();
