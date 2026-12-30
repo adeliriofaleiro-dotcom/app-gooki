@@ -16,9 +16,26 @@
     "2026-11": "https://drive.google.com/drive/folders/1kJ9XZ-2K1A_bC2VPCINtuSLRW8coxYF-",
     "2026-12": "https://drive.google.com/drive/folders/1Sr3Cn9eTKMwNu9_Fbw8UYoaZWtR7Tb7D"
   };
-  var UPDATED_AT = "29/12/2026";
+  var UPDATED_AT = "30/12/2026";
 
   var NOTAS = [
+  {
+    "numero": 280,
+    "serie": "1",
+    "data": "30/12/2026",
+    "dataIso": "2026-12-30",
+    "mes": "2026-12",
+    "cliente": "Nutrimaster Alphaville",
+    "grupo": "Nutrimaster",
+    "cnpj": "13.784.362/0004-05",
+    "valor": 1073.81,
+    "itens": 7,
+    "status": "gerada",
+    "chave": "29261248080107000113550010000002801300002507",
+    "pdfId": "1fLPZ_mOIcr86fog60riDi0Gj5slxRKaC",
+    "xmlId": "1m3qt39XMRfQy6Sjy1QqW1wCZSYOF3yNj",
+    "obs": ""
+  },
   {
     "numero": 279,
     "serie": "1",
