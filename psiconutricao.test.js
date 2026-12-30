@@ -200,7 +200,7 @@ assert.ok(html.indexOf("font-size:16px") >= 0);
 var painel = fs.readFileSync("painel.js", "utf8");
 assert.ok(painel.indexOf("psiconutricao.html?k=") >= 0);
 assert.ok(painel.indexOf("Psiconutrição — Plano PDCA") >= 0);
-assert.ok(fs.readFileSync("painel.html", "utf8").indexOf("painel.js?v=20261230b") >= 0);
+assert.ok(fs.readFileSync("painel.html", "utf8").indexOf("painel.js?v=20261230c") >= 0);
 
 Object.keys(D.FONTES).forEach(function (id) {
   assert.ok(/^https:\/\//.test(D.FONTES[id].url), id);

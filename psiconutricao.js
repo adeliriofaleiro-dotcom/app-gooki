@@ -521,7 +521,8 @@
     var k = encodeURIComponent(kAtual());
     var links = [
       [hrefPainel(), "Painel", false],
-      ["psiconutricao.html" + (kAtual() ? "?k=" + k : ""), "Psiconutrição", true]
+      ["psiconutricao.html" + (kAtual() ? "?k=" + k : ""), "Psiconutrição", true],
+      ["automacao-ia.html" + (kAtual() ? "?k=" + k : ""), "Automação IA", false]
     ];
     $("nav").innerHTML = links.map(function (L) {
       return '<a class="pill' + (L[2] ? " on" : "") + '" href="' + esc(L[0]) + '">' + esc(L[1]) + "</a>";
