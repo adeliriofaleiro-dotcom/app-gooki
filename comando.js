@@ -39,50 +39,47 @@
     { id: "historico", nome: "Histórico" }
   ];
   var RADAR_ATUALIZADO = "Atualizado em 28/12/2026 · Radar diário ativo";
+  var CONSENSO_ATUALIZADO = "Atualizado em 30/12/2026 · Consenso Semanal da Equipe Gooki";
   var SWOT_EQUIPE = [
     {
-      id: "forcas", nome: "Forças", nivel: "verde", dono: "Estrategista · Renato Cozinha",
-      resumo: "Cozinha inclusiva dedicada, B2B validado e tração orgânica no Instagram.",
+      id: "forcas", nome: "Forças", nivel: "verde", dono: "Lucra Gooki · Estrategista",
+      resumo: "Dezembro em R$ 39.587,21, 110% da meta, puxado pelo B2B. R$ 37.224,46 recebidos.",
       pontos: [
-        "Produção própria em Stella Maris 100% sem glúten, sem leite (laudo ≤0,1 g/100 g de lactose) e sem açúcar refinado.",
-        "Distribuição B2B já validada com a cliente NutriMaster (Pituba, Barra e Alphaville) + linha diária de pães multigrãos, pizzas e brownies.",
-        "Crescimento orgânico real no @amo.gooki (Metricool 9014316): 4.143 seguidores na leitura de 28/12/2026. No consolidado de 24/12: 639 views, 215 de alcance e 45 contas engajadas.",
-        "Autoridade clínica da Ariane como nutricionista para educar e diferenciar a marca."
+        "Faturamento de dezembro, fonte oficial Lucra Gooki: R$ 39.587,21 em 21 NFs ativas até a NF 279 (cliente Nutrimaster Pituba, R$ 2.671,59, de 29/12), ou 110% da meta de R$ 36.000.",
+        "Dezembro puxado pelo B2B, com a cliente Nutrimaster e o Poke no radar de reposição.",
+        "Recebido em dinheiro de 01 a 29/12: R$ 37.224,46. Não misturar faturado com dinheiro recebido.",
+        "Saldo do Inter em 29/12: R$ 4.416,94, depois de aplicar R$ 10.000 em CDB."
       ]
     },
     {
-      id: "fraquezas", nome: "Fraquezas", nivel: "vermelho", dono: "Digi · Cláudia",
-      resumo: "O @amo.gooki esfriou depois do Natal e segue com a agenda do Metricool vazia até 10/01/2027.",
+      id: "fraquezas", nome: "Fraquezas", nivel: "vermelho", dono: "Cláudia · Digi",
+      resumo: "Tudo depende da Ariane (Trello parado, 0 sinais, cards vencidos). Conteúdo em picos e queda de 58% nas visualizações.",
       pontos: [
-        "gooki.com.br trancado pelo plugin Force Login: 0 visitas em 30 dias, 20 em todo 2026 e 0 cliques vindos do Instagram.",
-        "loja.gooki.com.br sem panetone nem chocotone em estoque (3 rascunhos, Chocotone 380g esgotado e 4 pedidos pendentes somando R$ 468,70).",
-        "Agenda do Metricool do @amo.gooki vazia até 10/01/2027, com o Réveillon dentro dessa janela. Em 26/12 não houve conteúdo (100 visualizações, 1 conta engajada); em 27/12 saiu apenas 1 story (243 visualizações, 4 contas engajadas). A @arianefaleiro tem 1 post agendado para 28/12 às 10h.",
-        "4 projetos internos ainda em migração no Trello (Painel de Pedidos, WooCommerce, Entregas e substituição do Omie).",
-        "Consenso de 17/12/2026 (Digi): respostas demoradas no WhatsApp, com clientes perguntando preço e esperando horas, enquanto o link da bio não leva direto a uma venda.",
-        "Consenso de 17/12/2026 (Cláudia): pedidos espalhados em vários canais (WhatsApp, loja, Poke e NutriMaster) e sem fila única de produção por lote."
+        "Tudo depende da Ariane: Trello GOOKI 2026 sem atividade de 23 a 30/12, 0 sinais registrados pela Ariane na semana e cards vencidos.",
+        "Card \"Atualizar modo de preparo dos produtos da Nutrimaster\" vencido desde 21/12. \"Estudar a terceirização de um produto\" vencido desde 27/11. 4 cards sem prazo.",
+        "@amo.gooki de 23 a 29/12: 4.149 seguidores (+8), 1.842 visualizações (−58% frente às 4.392 da semana anterior), 10 conteúdos concentrados em 23 e 24/12.",
+        "@arianefaleiro: 572 seguidores, 2.630 visualizações, 1 conteúdo. As duas marcas têm 0 posts agendados de 30/12 a 06/01.",
+        "Cobrança de Natal em aberto: cliente Iara, R$ 272,40, lembrete enviado em 29/12 e sem resposta."
       ]
     },
     {
-      id: "oportunidades", nome: "Oportunidades", nivel: "amarelo", dono: "Lucra Gooki · Estrategista",
-      resumo: "Lacuna de Natal inclusivo em Salvador e expansão nacional de panetones com restrição.",
+      id: "oportunidades", nome: "Oportunidades", nivel: "amarelo", dono: "Digi · Lucra Gooki",
+      resumo: "Tema de Ano-Novo e volta à rotina. Plano de 90 dias do @arianefaleiro pronto. Repassar os 2% para a tabela de 2027.",
       pontos: [
-        "Guia do BN Hall / Bahia Notícias (16/12/2026): 13 estabelecimentos de Salvador para encomendas de última hora; nenhum é 100% sem glúten, sem leite e sem açúcar refinado. Oportunidade de assessoria/PR local para Réveillon e Páscoa 2027.",
-        "Estadão Paladar (20/12/2026) avaliou 5 marcas de panetones para restrições alimentares, com estreia da Trattoria Avidità (Duplo Chocolate sem glúten a R$ 99 / 650g) e entrada inédita de grandes marcas.",
-        "Em 27/12 a Schär divulgou sobremesas sem glúten e sem leite para o Réveillon (Ric.com.br), confirmando o tema em alta. O Reel de 18/12 (Férias — 5 opções saudáveis) lidera alcance e comentários: 672 views, 414 de alcance, 14 comentários. Foco em encomendas para a mesa do Réveillon.",
-        "Tortarelli, na pauta de Salvador, publicou panetones de R$ 38 a R$ 159,90 em 250g–500g.",
-        "Lista de 18 potenciais parceiros B2B pronta no Trello (com Raquel) + portfólio definitivo e tabela regressiva já atualizados."
+        "Tema de Ano-Novo e volta à rotina na semana de 30/12 a 06/01, com a agenda vazia nas duas marcas.",
+        "A revisão de janeiro do @arianefaleiro está pronta e aguarda o ok da Ariane. O plano de 90 dias do @arianefaleiro está pronto.",
+        "Aprovar a revisão de janeiro do Digi para liberar a fila, com 3 a 4 posts por semana no @amo.gooki, bem distribuídos.",
+        "Na tabela de preços de 2027, incluir os 2% de desconto da cliente Nutrimaster."
       ]
     },
     {
-      id: "ameacas", nome: "Ameaças", nivel: "amarelo", dono: "Estrategista · Renato Vale",
-      resumo: "Faltam R$ 345,92 para a meta, com 4 dias, e o @amo.gooki segue com a agenda vazia até 10/01/2027.",
+      id: "ameacas", nome: "Ameaças", nivel: "amarelo", dono: "Lucra Gooki · Estrategista",
+      resumo: "Janeiro fraco junto com a mudança e a colação. Multa e juros se o Simples atrasar. Custo das antecipações.",
       pontos: [
-        "Mairoca inaugurou loja física no Corredor da Vitória (mar/2025), opera delivery na Pituba e lançou menu de Natal com 23 itens sem contaminação cruzada.",
-        "Caco & Tal já ocupa vitrines B2B de shoppings em Salvador (Tea Shop no Salvador Shopping e Mundo Verde no Shopping Barra).",
-        "O @amo.gooki esfriou depois do Natal: em 26/12, sem conteúdo, 100 visualizações e 1 conta engajada; em 27/12, apenas 1 story, 243 visualizações e 4 contas engajadas. A agenda do Metricool segue vazia até 10/01/2027, com o Réveillon dentro dessa janela.",
-        "Vencimentos fiscais imediatos na HubNexxo em 18/12/2026 (INSS/IRRF da matriz e 13º INSS).",
-        "Faturamento B2B na Biblioteca de NFs com as NFs 276 (R$ 149,40) e 277 (R$ 74,70) de 24/12: R$ 35.654,08 em 19 NFs válidas (99,04% da meta de R$ 36.000). Faltam R$ 345,92. Cliente Nutrimaster: 15 NFs / R$ 34.706,08. Poke Boss: 4 NFs / R$ 948,00.",
-        "Consenso de 17/12/2026 (Cláudia + Estrategista): risco de travar no pico de 21–24/12 por falta de embalagem, insumo-chave ou gás, e gargalo de tempo da Ariane até o fim do estágio em 18/12."
+        "Janeiro de 2027: colação de grau, mudança para Florianópolis e CRN da Ariane. Janeiro costuma ser um mês fraco.",
+        "O parcelamento do Simples Nacional vence hoje, 30/12, e ainda não há comprovante. Multa e juros se o Simples atrasar.",
+        "Antecipações custaram R$ 360,20 em taxas em dezembro, além de 2% de desconto em todas as notas da cliente Nutrimaster.",
+        "Nubank PJ no Omie com R$ 3.570,00 sem conferência."
       ]
     }
   ];
@@ -225,6 +222,11 @@
     }
   ];
   var NOME_SUG = {
+    simples: "do pagamento do Simples Nacional",
+    agenda: "da agenda vazia nas duas marcas",
+    janeiro: "do calendário de janeiro e da reposição B2B",
+    processos: "dos 5 processos críticos e do modo de preparo",
+    precos: "da tabela de 2027 e da conciliação semanal",
     teto: "do fechamento da meta de dezembro",
     caixa: "de destravar a agenda de Réveillon e Casa de Praia",
     ofensiva: "dos combos de casa de praia e Réveillon",
@@ -241,84 +243,86 @@
   };
   var SUGESTOES = [
     {
-      id: "teto",
-      selo: "Prioridade 1 · Urgente",
+      id: "simples",
+      selo: "Urgente",
       nivel: "vermelho",
-      eixos: ["Finanças", "Vendas", "Operação"],
+      pulsa: true,
+      eixos: ["Finanças"],
       swot: "Ameaças",
       impacto: "Alto",
       esforco: "Baixo",
-      titulo: "1. Publicar hoje ou amanhã encomendas para a mesa do Réveillon",
-      resumo: "Publicar hoje (28/12) ou amanhã (29/12) 1 Reel ou story da Gooki com encomendas para a mesa do Réveillon, com prazo para pedir.",
-      dado: "Leitura de 28/12/2026: o @amo.gooki esfriou depois do Natal. Em 26/12 não houve conteúdo (100 visualizações, 1 conta engajada) e em 27/12 saiu apenas 1 story (243 visualizações, 4 contas engajadas), com 4.143 seguidores. A agenda do Metricool está vazia até 10/01/2027, e o Réveillon está dentro dessa janela. Em 27/12 a Schär divulgou sobremesas sem glúten e sem leite para o Réveillon (Ric.com.br), confirmando o tema em alta.",
-      acao: "Publicar hoje (28/12) ou amanhã (29/12) 1 Reel ou story da Gooki com encomendas para a mesa do Réveillon: sobremesas sem glúten, sem leite e sem açúcar refinado, com prazo para pedir.",
-      passo: "Publicar o Reel ou o story com o prazo de encomenda para a mesa do Réveillon.",
-      especialista: "Digi · Estrategista",
-      medir: "1 Reel ou story da Gooki publicado em 28/12 ou 29/12 com encomendas para a mesa do Réveillon e prazo para pedir."
-    },
-    {
-      id: "caixa",
-      selo: "Prioridade 2 · Urgente",
-      nivel: "vermelho",
-      eixos: ["Digital", "Vendas"],
-      swot: "Ameaças",
-      impacto: "Alto",
-      esforco: "Baixo",
-      titulo: "2. Fechar a meta de dezembro: faltam R$ 345,92",
-      resumo: "Biblioteca de NFs: R$ 35.654,08 de R$ 36.000,00 (99,04%). Faltam R$ 345,92 e restam 4 dias.",
-      dado: "Leitura de 28/12/2026: a Biblioteca de NFs soma R$ 35.654,08 de R$ 36.000,00 (99,04%), em 19 NFs válidas, com as NFs 276 (R$ 149,40) e 277 (R$ 74,70) de 24/12. Faltam R$ 345,92 e restam 4 dias. Cliente Nutrimaster: 15 NFs / R$ 34.706,08. Poke Boss: 4 NFs / R$ 948,00. Não misturar faturado com dinheiro recebido.",
-      acao: "Até 31/12, fechar os R$ 345,92 restantes com encomendas para a mesa do Réveillon, sem glúten, sem leite e sem açúcar refinado. Manter a cliente Nutrimaster e o Poke Boss no radar B2B.",
-      passo: "Conferir a Biblioteca de NFs e definir a oferta que cobre os R$ 345,92.",
+      titulo: "1. Pagar hoje a parcela do Simples Nacional",
+      resumo: "Vence em 30/12 e ainda não há comprovante. O Inter tem R$ 4.416,94.",
+      dado: "Consenso Semanal de 30/12/2026 (Lucra Gooki): o parcelamento do Simples Nacional vence hoje, 30/12, e ainda não há comprovante. Saldo do Inter em 29/12: R$ 4.416,94, depois de aplicar R$ 10.000 em CDB. Multa e juros se o Simples atrasar.",
+      acao: "Pagar hoje a parcela do Simples Nacional, que vence em 30/12, e guardar o comprovante. O Inter tem R$ 4.416,94.",
+      passo: "Pagar hoje o Simples Nacional e guardar o comprovante.",
       especialista: "Lucra Gooki",
-      medir: "Faturamento de dezembro chega a R$ 36.000, com os R$ 345,92 restantes registrados em NF válida."
+      medir: "Parcela do Simples Nacional paga em 30/12/2026, com o comprovante guardado."
     },
     {
-      id: "ofensiva",
-      selo: "Sugestão 3 · Alta",
+      id: "agenda",
+      selo: "Prioridade",
       nivel: "amarelo",
-      eixos: ["Vendas"],
-      swot: "Oportunidades",
+      pulsa: true,
+      eixos: ["Digital"],
+      swot: "Fraquezas",
+      impacto: "Alto",
+      esforco: "Baixo",
+      titulo: "2. Liberar a agenda vazia de 30/12 a 06/01 nas duas marcas",
+      resumo: "0 posts agendados na semana de Ano-Novo e volta à rotina. A revisão de janeiro do Digi aguarda o ok da Ariane.",
+      dado: "Consenso Semanal de 30/12/2026 (Digi): as duas marcas têm 0 posts agendados de 30/12 a 06/01, na semana de Ano-Novo e volta à rotina. @amo.gooki de 23 a 29/12: 4.149 seguidores (+8), 1.842 visualizações (−58% frente às 4.392 da semana anterior), 10 conteúdos concentrados em 23 e 24/12. @arianefaleiro: 572 seguidores, 2.630 visualizações, 1 conteúdo. A revisão de janeiro do @arianefaleiro está pronta e aguarda o ok da Ariane.",
+      acao: "Aprovar a revisão de janeiro do Digi para liberar a fila, com 3 a 4 posts por semana no @amo.gooki, bem distribuídos, no tema de Ano-Novo e volta à rotina, com itens sem glúten, sem leite e sem açúcar refinado.",
+      passo: "Pedir o ok da Ariane na revisão de janeiro do Digi e agendar 3 a 4 posts bem distribuídos no @amo.gooki.",
+      especialista: "Digi",
+      medir: "Revisão de janeiro aprovada e 3 a 4 posts por semana agendados no @amo.gooki, bem distribuídos, a partir de 30/12."
+    },
+    {
+      id: "janeiro",
+      selo: "Prioridade",
+      nivel: "amarelo",
+      eixos: ["Vendas", "Operação"],
+      swot: "Ameaças",
       impacto: "Alto",
       esforco: "Médio",
-      titulo: "3. Combos de casa de praia, viagem e mesa de Réveillon",
-      resumo: "Oferta até 31/12 com combos práticos sem glúten, sem leite e sem açúcar refinado, alinhada à sequência de conteúdo.",
-      dado: "Leitura de 28/12/2026: em 27/12 a Schär divulgou sobremesas sem glúten e sem leite para o Réveillon (Ric.com.br), confirmando o tema em alta. No BN Hall / Bahia Notícias (16/12/2026), 0 de 13 estabelecimentos de Salvador são 100% sem glúten, sem leite e sem açúcar refinado. A @arianefaleiro teve 470 visualizações em 26/12 e 366 em 27/12, e tem 1 post agendado para 28/12 às 10h.",
-      acao: "Casar a sequência de Réveillon e Casa de Praia com a oferta de combos práticos para casa de praia, viagens e mesa de Réveillon, destacando itens 100% sem glúten, sem leite e sem açúcar refinado. Manter a cliente NutriMaster no radar de reposição B2B. Agendar também o mínimo na @arianefaleiro.",
-      passo: "Alinhar a oferta de combos com a grade 26–30/12 nas duas marcas do Metricool.",
+      titulo: "3. Janeiro de transição: calendário B2B e meta realista",
+      resumo: "Calendário fixo de reposição por loja (cliente Nutrimaster e Poke), com responsável e meta de janeiro realista.",
+      dado: "Consenso Semanal de 30/12/2026 (Estrategista, Lucra Gooki): janeiro de 2027 traz colação de grau, mudança para Florianópolis e CRN da Ariane. Janeiro costuma ser um mês fraco. Dezembro fechou em R$ 39.587,21, 110% da meta de R$ 36.000, puxado pelo B2B, com a cliente Nutrimaster e o Poke.",
+      acao: "Montar um calendário fixo de reposição B2B por loja (cliente Nutrimaster e Poke), com um responsável pela confirmação dos pedidos e da produção, e definir uma meta de janeiro realista.",
+      passo: "Definir o responsável pela confirmação dos pedidos e da produção e rascunhar a meta de janeiro.",
       especialista: "Estrategista · Lucra Gooki",
-      medir: "Pedidos de combo entre 25/12 e 31/12 e grade mínima agendada nas duas marcas."
+      medir: "Calendário fixo de reposição B2B por loja definido, responsável nomeado e meta de janeiro realista registrada."
     },
     {
-      id: "grade",
-      selo: "Sugestão 4 · Alta",
-      nivel: "amarelo",
+      id: "processos",
+      selo: "Oportuno",
+      nivel: "verde",
       eixos: ["Operação"],
       swot: "Fraquezas",
       impacto: "Alto",
       esforco: "Médio",
-      titulo: "4. Grade única de produção por lote e janelas de entrega",
-      resumo: "Consolidar pedidos de todos os canais em fila única na semana de Réveillon e Casa de Praia.",
-      dado: "Leitura de 28/12/2026: a janela de Réveillon e Casa de Praia ainda pede fila única. Os pedidos seguem espalhados em vários canais (WhatsApp, loja, Poke e a cliente NutriMaster). Organizar a cozinha por lote de receita/forno e agrupar entregas de motoboy por janela/região reduz atraso, troca de pedido e retrabalho.",
-      acao: "Consolidar todos os pedidos confirmados até 24/12 com data, janela de horário, retirada ou motoboy e variação de receita, usando essa lista como fila única da cozinha e da etiquetagem (BarTender).",
-      passo: "Montar a lista única de pedidos confirmados até 24/12 com data, janela e tipo de entrega.",
+      titulo: "4. Documentar os 5 processos críticos e fechar o modo de preparo",
+      resumo: "Pedido B2B, produção, NF, estoque e entrega, mais a ficha técnica padrão da cliente Nutrimaster.",
+      dado: "Consenso Semanal de 30/12/2026 (Cláudia): tudo depende da Ariane. Trello GOOKI 2026 sem atividade de 23 a 30/12. Card \"Atualizar modo de preparo dos produtos da Nutrimaster\" vencido desde 21/12. \"Estudar a terceirização de um produto\" vencido desde 27/11. 4 cards sem prazo. 0 sinais registrados pela Ariane na semana. Completar o painel de pedidos da cozinha com campos de valor, forma de pagamento, endereço e observações e cadastrar os produtos de Natal, que entraram como \"Outro\".",
+      acao: "Documentar os 5 processos críticos (pedido B2B, produção, NF, estoque e entrega) e fechar o atrasado modo de preparo da cliente Nutrimaster como ficha técnica padrão, para a operação rodar sem depender da Ariane. Completar o painel de pedidos da cozinha com campos de valor, forma de pagamento, endereço e observações e cadastrar os produtos de Natal, que entraram como \"Outro\".",
+      passo: "Fechar o modo de preparo da cliente Nutrimaster como ficha técnica padrão e listar os 5 processos críticos.",
       especialista: "Cláudia",
-      medir: "Fila única da cozinha em uso e entregas sem atraso de motoboy no pico de 21–24/12."
+      medir: "5 processos críticos documentados, modo de preparo da cliente Nutrimaster fechado como ficha técnica padrão, painel da cozinha com os campos novos e produtos de Natal cadastrados."
     },
     {
-      id: "medicao",
-      selo: "Sugestão 5 · Média",
+      id: "precos",
+      selo: "Oportuno",
       nivel: "verde",
-      eixos: ["Digital"],
-      swot: "Fraquezas",
+      eixos: ["Finanças"],
+      swot: "Oportunidades",
       impacto: "Médio",
-      esforco: "Médio",
-      titulo: "5. Medição completa após liberar gooki.com.br",
-      resumo: "UTM em todos os links, GA4 e Pixel da Meta com evento de compra.",
-      dado: "Leitura de 28/12/2026 (Digi): o @amo.gooki esfriou depois do Natal, com 100 visualizações e 1 conta engajada em 26/12 e 243 visualizações e 4 contas engajadas em 27/12. A agenda do Metricool segue vazia até 10/01/2027. Sem UTM, GA4 e Pixel, esse alcance não vira venda mensurável. Liberar o site depende de aprovação da Ariane.",
-      acao: "Depois da aprovação da Ariane para liberar gooki.com.br: colocar UTM em todos os links (bio, stories, WhatsApp e campanhas) e instalar o GA4 e o Pixel da Meta com o evento de compra.",
-      passo: "Após a liberação do site, marcar os links com UTM e instalar GA4 e Pixel da Meta.",
-      especialista: "Digi",
-      medir: "Vendas por origem (bio, stories, WhatsApp e campanhas) visíveis no GA4 e no Pixel da Meta."
+      esforco: "Baixo",
+      titulo: "5. Tabela de 2027, antecipação só se o caixa precisar e conciliação às segundas",
+      resumo: "Incluir os 2% da cliente Nutrimaster, evitar taxa de antecipação e conferir Inter e Nubank toda segunda.",
+      dado: "Consenso Semanal de 30/12/2026 (Lucra Gooki): faturamento de dezembro R$ 39.587,21; recebido em dinheiro de 01 a 29/12: R$ 37.224,46. Antecipações custaram R$ 360,20 em taxas em dezembro, além de 2% de desconto em todas as notas da cliente Nutrimaster. Saldo do Inter em 29/12: R$ 4.416,94, depois de aplicar R$ 10.000 em CDB. Nubank PJ no Omie com R$ 3.570,00 sem conferência. Cobrança de Natal em aberto: cliente Iara, R$ 272,40, lembrete enviado em 29/12 e sem resposta. Não misturar faturado com dinheiro recebido.",
+      acao: "Na tabela de preços de 2027, incluir os 2% de desconto da cliente Nutrimaster, só antecipar quando o caixa precisar e fazer a conciliação semanal toda segunda-feira (Inter e Nubank, incluindo os R$ 3.570,00 sem conferência). Cobrar a Iara (R$ 272,40).",
+      passo: "Anotar os 2% na tabela de 2027, marcar a conciliação de segunda e cobrar a Iara (R$ 272,40).",
+      especialista: "Lucra Gooki",
+      medir: "Tabela de 2027 com os 2% da cliente Nutrimaster, antecipação só quando o caixa precisar, conciliação de segunda feita no Inter e no Nubank e cobrança da Iara (R$ 272,40) retomada."
     },
     {
       id: "alertas",
@@ -329,13 +333,13 @@
       impacto: "Alto",
       esforco: "—",
       alerta: true,
-      titulo: "Alertas sinceros da equipe (28/12)",
-      resumo: "4 avisos: publicar encomendas de Réveillon hoje ou amanhã, faltam R$ 345,92 com 4 dias, @amo.gooki esfriou e agenda vazia até 10/01.",
-      dado: "1. Prioridade: publicar hoje (28/12) ou amanhã (29/12) 1 Reel ou story da Gooki com encomendas para a mesa do Réveillon (sobremesas sem glúten, sem leite e sem açúcar refinado), com prazo para pedir. 2. Meta de dezembro: R$ 35.654,08 de R$ 36.000,00 (99,04%). Faltam R$ 345,92 e restam 4 dias. 3. O @amo.gooki esfriou depois do Natal: 26/12 sem conteúdo (100 visualizações, 1 conta engajada) e 27/12 apenas 1 story (243 visualizações, 4 contas engajadas), com 4.143 seguidores. Agenda do Metricool vazia até 10/01, com o Réveillon dentro dessa janela. 4. A @arianefaleiro teve 470 visualizações em 26/12 e 366 em 27/12, com 1 post agendado para 28/12 às 10h.",
-      acao: "Publicar hoje (28/12) ou amanhã (29/12) 1 Reel ou story da Gooki com encomendas para a mesa do Réveillon e prazo para pedir, e fechar os R$ 345,92 até 31/12.",
-      passo: "Rever estes alertas depois de fechar a oferta da meta e agendar a grade.",
+      titulo: "Alertas sinceros da equipe (30/12)",
+      resumo: "4 avisos: Simples vence hoje, agenda vazia até 06/01, janeiro de transição e Iara em aberto (R$ 272,40).",
+      dado: "1. Urgente: o parcelamento do Simples Nacional vence hoje, 30/12, e ainda não há comprovante. O Inter tem R$ 4.416,94 (Lucra Gooki). 2. Prioridade: as duas marcas têm 0 posts agendados de 30/12 a 06/01. A revisão de janeiro do @arianefaleiro está pronta e aguarda o ok da Ariane (Digi). 3. Janeiro de 2027: colação de grau, mudança para Florianópolis e CRN da Ariane. Janeiro costuma ser um mês fraco. Tudo ainda depende da Ariane: Trello parado, 0 sinais e cards vencidos. 4. Cobrança de Natal em aberto: cliente Iara, R$ 272,40, lembrete enviado em 29/12 e sem resposta. Nubank PJ no Omie com R$ 3.570,00 sem conferência.",
+      acao: "Pagar hoje o Simples Nacional e guardar o comprovante, aprovar a revisão de janeiro do Digi e cobrar a Iara (R$ 272,40).",
+      passo: "Rever estes alertas no consenso semanal da equipe, às quartas-feiras.",
       especialista: "Estrategista · Lucra Gooki · Digi · Cláudia",
-      medir: "Meta de R$ 36.000 fechada e grade 26–30/12 agendada no Metricool."
+      medir: "Simples pago com comprovante, agenda das duas marcas liberada e alertas reavaliados na próxima rodada de consenso."
     }
   ];
 
@@ -513,7 +517,7 @@
     });
   }
   function pulsosSugestao(visiveis) {
-    return (visiveis || []).filter(function (s) { return s.nivel === "vermelho" && s.status === "pendente"; }).slice(0, 2).map(function (s) { return s.id; });
+    return (visiveis || []).filter(function (s) { return s.status === "pendente" && (s.pulsa || s.nivel === "vermelho"); }).slice(0, 2).map(function (s) { return s.id; });
   }
   function registrarDecisao(store, sugestao, status) {
     var next = clonar(normalizar(store)), id = sugestao.id, verbos;
@@ -793,7 +797,7 @@
   function htmlPopupSwot(q) {
     if (!q) return '<p class="aviso-bloco">Leitura SWOT não encontrada.</p>';
     var h = '<p class="lead">SWOT · ' + esc(q.nome) + ' · ' + esc(q.dono) + '</p>';
-    h += '<p class="nota">' + esc(RADAR_ATUALIZADO) + '</p>';
+    h += '<p class="nota">' + esc(CONSENSO_ATUALIZADO) + '</p>';
     h += '<ul class="swot-lista">';
     (q.pontos || []).forEach(function (p) { h += '<li>' + esc(p) + '</li>'; });
     h += '</ul>';
@@ -804,7 +808,7 @@
     var vis = filtrarSugestoes(lista, { status: ctx.status, eixo: ctx.eixo, swot: ctx.swot });
     var pulsa = pulsosSugestao(vis), h = "", i, s;
     h += '<section><h2>Sugestões estratégicas</h2>';
-    h += '<p class="radar-tag">' + esc(RADAR_ATUALIZADO) + ' · Leitura de ' + esc(LEITURA) + '</p>';
+    h += '<p class="radar-tag">' + esc(CONSENSO_ATUALIZADO) + '</p>';
     h += '<p class="nota">Toque na SWOT ou num card para abrir os dados completos. A decisão fica neste celular.</p>';
     h += htmlSwotResumo();
     h += htmlSemaforo(semaforo(lista), ctx.eixo);
@@ -1406,7 +1410,7 @@
 
   root.GookiComandoRegras = {
     STORE_KEY: STORE_KEY, META: META, MARCAS: MARCAS, RECEITAS: RECEITAS, CONTAS_BASE: CONTAS_BASE,
-    ESPECIALISTAS: ESPECIALISTAS, SUGESTOES: SUGESTOES, SWOT_EQUIPE: SWOT_EQUIPE, FAIXAS_MERCADO: FAIXAS_MERCADO, RADAR_ATUALIZADO: RADAR_ATUALIZADO, acharSwot: acharSwot, htmlPopupSwot: htmlPopupSwot,
+    ESPECIALISTAS: ESPECIALISTAS, SUGESTOES: SUGESTOES, SWOT_EQUIPE: SWOT_EQUIPE, FAIXAS_MERCADO: FAIXAS_MERCADO, RADAR_ATUALIZADO: RADAR_ATUALIZADO, CONSENSO_ATUALIZADO: CONSENSO_ATUALIZADO, acharSwot: acharSwot, htmlPopupSwot: htmlPopupSwot,
     vazio: vazio, lerStore: lerStore, salvarStore: salvarStore, normalizar: normalizar,
     moeda: moeda, parseValor: parseValor, marcaPermitida: marcaPermitida, filtrarMarcas: filtrarMarcas, marcasOficiais: marcasOficiais,
     textoOperacao: textoOperacao, montarSugestoes: montarSugestoes, acharSugestao: acharSugestao, filtrarSugestoes: filtrarSugestoes,
